@@ -93,7 +93,10 @@ export const pricing = {
   title:'料金と開発期間の目安',
   desc:'集客・営業・業務改善の支援例から、予算と期間の目安をご覧ください。ご相談後に作業範囲と納品物を整理し、個別にお見積もりします。',
   body:base+`<div class="gtc" id="gtc-pricing">${notice}
-    <h2>開発を依頼する</h2>
+    <h2>目的別の予算例</h2>
+    <p>対象業務や連携先の数によって費用は変わります。下記は支援範囲ごとの想定例で、実践記録の取引金額とは別です。</p>
+    ${[['sales','AI営業・新規顧客獲得支援','30〜80万円'],['seo','AIコンテンツ制作・SEO集客支援','30〜100万円'],['automation','AI導入・業務自動化','30〜100万円'],['development','Web・業務システム開発','50〜150万円'],['consulting','継続的な事業改善・AI活用支援','月額10〜30万円']].map(([slug,name,range])=>'<div class="gtc-item"><a href="/service/'+slug+'/">'+name+' ↗</a><b>'+range+'</b></div>').join('')}
+    <h2>個別の開発費と期間</h2>
     ${terms.projects.map(([name,price,min,max,note])=>`<div class="gtc-item"><div><strong>${name}</strong><small>${note}</small></div><b>${price}万円〜</b><span>${min}〜${max}日</span></div>`).join('')}
     <h2>継続的に相談する</h2>
     ${terms.retainers.map(([name,price,note])=>`<div class="gtc-item"><div><strong>${name}</strong><small>${note}</small></div><b>月額${price}万円〜</b></div>`).join('')}

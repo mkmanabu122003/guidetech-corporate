@@ -1,0 +1,89 @@
+.opening{min-height:min(740px,calc(100svh - 240px));padding-block:clamp(36px,4vw,70px)}
+.proofstrip{background:linear-gradient(110deg,#0b2354,#0d3697);color:white}
+.proofstrip .container{padding-block:32px;display:grid;grid-template-columns:1.2fr 1.65fr 1.6fr 1.35fr 1.1fr;align-items:center;gap:18px 0}
+.indexlabel{font:700 11px/1.8 Inter,sans-serif;letter-spacing:.12em;color:#a0dafa}
+.indexlabel strong{display:block;font-size:15px;letter-spacing:0;color:white}
+.proofstrip a{border-left:1px solid #ffffff38;color:white;padding-left:clamp(16px,2.2vw,40px);font-size:clamp(20px,2vw,34px);line-height:1.45;font-weight:700;letter-spacing:-.025em}
+.proofstrip a span{display:block;color:#ccddff;font-size:clamp(12px,1vw,15px);letter-spacing:0;font-weight:500;margin-top:5px}
+.proofstrip a:hover span{color:white;text-decoration:underline}
+.proofstrip .container>small{grid-column:2/-1;font-size:12px;line-height:1.7;color:#c3d6ff;padding-left:clamp(16px,2.2vw,40px)}
+.story.study{padding:0;overflow:hidden;align-items:stretch;background:var(--bg-page)}
+.studyhead{padding:24px 6%;background:#eaf2ff;color:#174fd5}
+.study.s1 .studyhead{background:#e0f7f1;color:#046e66}
+.study.s2 .studyhead{background:#eeeafe;color:#5834bd}
+.study.s3 .studyhead{background:#fff1df;color:#994217}
+.studyhead small,.record-label{font:700 12px/1.6 Inter,sans-serif;letter-spacing:.1em}
+.studyhead div{display:flex;align-items:center;justify-content:space-between;margin:10px 0 4px}
+.studyhead strong{font-size:clamp(27px,2.5vw,42px);line-height:1.45;letter-spacing:-.04em}
+.studyhead svg{width:28%;max-width:130px;height:auto}
+.studyhead span{font-size:13px}
+.studynote{display:flex;flex-direction:column;flex:1;padding:6%}
+.study .studynote h3{margin-top:0}
+.detail .record{max-width:805px;line-height:1.9}
+.record-label{color:var(--accent)}
+.evidence{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:16px 0 40px;border-block:1px solid var(--gtline);padding:24px 0}
+.evidence.e2,.evidence.e3{grid-template-columns:repeat(2,1fr)}
+.evidence div{display:flex;flex-direction:column;padding-inline:8px;text-align:center}
+.evidence div+div{border-left:1px solid var(--gtline)}
+.evidence b{color:var(--accent);font-size:clamp(20px,2.3vw,30px);letter-spacing:-.04em}
+.evidence span{font-size:13px}
+.report{background:#f5f8ff;color:#102756;padding:clamp(16px,3vw,34px);margin:36px 0;border-radius:18px;border:1px solid #dce6f9;--ink-head:#102756;--ink-muted:#42577a;--accent:#1351cc}
+.report figcaption{font-weight:700;font-size:clamp(18px,2vw,23px);margin-bottom:16px;line-height:1.55;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#112e63}
+.report small,.report .trendlabel{display:block;color:#486085;font-size:12px;line-height:1.8}
+.report .stage{display:grid;grid-template-columns:38px 1fr;gap:14px;padding-bottom:22px;position:relative;line-height:1.75;font-size:14px}
+.stage:not(:last-of-type):before{content:'';width:2px;position:absolute;background:#abc7fe;left:18px;top:31px;bottom:-5px}
+.stage>span{background:#1553db;color:white;display:grid;place-items:center;border-radius:100%;height:38px;font:600 16px Inter,sans-serif;position:relative}
+.stage:last-of-type>span{background:#06786d}
+.stage small{color:#0a55bb;font-weight:700}
+.stage strong{font-size:17px;display:block;margin:3px 0;color:#122550}
+.stage>div>div{color:#394f74}
+.report>small{border-top:1px solid #cfdbf2;padding-top:12px}
+.trendbox{scroll-margin-top:95px}
+.trendbox fieldset{border:0;padding:0;margin:0;min-width:0}
+.trendbox input,.trendbox legend{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.trendbox label{border-radius:30px;padding:8px 16px;background:white;color:#19468f;font-size:13px;cursor:pointer;display:inline-block;border:1px solid #cbdcfb;line-height:1.5}
+.trendbox input:focus-visible+label{outline:3px solid #196eff;outline-offset:3px}
+.trendbox input:checked+label{background:#174fee;border-color:#174fee;color:white}
+#mi:checked+label{background:#007662;border-color:#007662}
+.trend{display:none}
+#mi:checked~.impressions,#mc:checked~.clicks{display:block}
+.plot{height:clamp(195px,26vw,288px);position:relative;margin:20px 0 12px}
+.plot svg{width:100%;height:100%;position:absolute;inset:0}
+.plot span{width:11px;height:11px;transform:translate(-50%,-50%);border-radius:50%;background:white;position:absolute;border:3px solid currentColor}
+.plot b,.plot small{position:absolute;translate:-50% 0;font:700 15px/1.3 Inter,sans-serif}
+.plot b{white-space:nowrap;width:max-content;bottom:10px;left:50%}
+.plot small{top:95%;font-size:12px}
+.trendlabel{text-align:center}
+.detail .report p{font-size:14px;color:#143265;line-height:1.85;margin:12px 0}
+.trendbox details{padding:10px 0 16px;border:none}
+.trendbox summary{font-size:14px;color:#174093}
+.seriesgrid{display:grid;grid-template-columns:1.9fr repeat(7,1fr);font-size:14px;gap:4px;margin-top:12px;text-align:center}
+.seriesgrid span{background:white}
+.record blockquote{border-left:4px solid var(--accent);margin:20px 0;background:var(--bg-tint);padding:18px 25px}
+#logs .stories,.detail .stories{gap:26px}
+@media(max-width:960px){
+.proofstrip .container{grid-template-columns:repeat(2,1fr);gap:18px 10px}
+.indexlabel,.proofstrip .container>small{grid-column:1/-1;padding:0}
+.indexlabel strong{display:inline-block;margin-left:12px}
+.proofstrip a{padding-left:10px}
+}
+@media(max-width:740px){
+.opening{min-height:auto;padding-block:38px 22px}
+.proofstrip .container{padding-block:22px}
+.proofstrip a{font-size:clamp(16px,5vw,24px)}
+.proofstrip a span{font-size:11px}
+.proofstrip .container>small{font-size:11px}
+.evidence{grid-template-columns:1fr!important;gap:10px;padding:16px 0;margin-bottom:20px}
+.evidence div{flex-direction:row;justify-content:space-between;align-items:center}
+.evidence div+div{border:0}
+.evidence span{font-size:12px}
+.report .stage{gap:10px;grid-template-columns:28px 1fr}
+.stage>span{height:28px;font-size:14px}
+.stage:not(:last-of-type):before{left:13px;top:26px}
+.stage strong{font-size:16px}
+.seriesgrid{font-size:11px;gap:1px}
+.plot b{font-size:12px}
+.trendbox label{padding:8px 11px}
+}
+
+.plot span:last-of-type b{bottom:auto;top:10px}

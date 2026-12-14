@@ -52,6 +52,7 @@ ${opts.hide?'<meta name="robots" content="noindex">':''}
 <link rel="stylesheet" href="/assets/gt/desk.css">${home?'\n<link rel="stylesheet" href="/assets/gt/showroom.css">':''}
 <script defer src="${art}app.js"></script>
 <link rel="stylesheet" href="/assets/gt/strategy.css">
+<link rel="stylesheet" href="/assets/gt/results.css">
 </head>`;
  const intro=`<div class="intro"><div class="container"><nav aria-label="パンくず"><a href="/">ホーム</a> ／ ${opts.parent?'<a href="'+opts.parent[1].slice(base.length)+'">'+opts.parent[0]+'</a> ／ ':''}${label}</nav>
  <div class="intro-line"><div>${tag(label)}<h1>${title}</h1><p>${desc}</p></div>${opts.visual||''}</div></div></div>`;
@@ -69,7 +70,7 @@ const highlight=(url,title,desc,id='')=>`<a ${id?'id="'+id+'"':''} class="row" h
 const caseList=(count=6)=>works.slice(0,count).map((w,i)=>highlight(cases(w),w.title,w.desc,'case'+[3,0,5,4,1,2][i])).join('');
 const steps=[['業務を聞く','今の手順と、どこで何分かかるかを確認します。実データを送らず、例を一つお知らせください。'],['範囲と見積もりを決める','自動化する部分、人が確認する部分、納品物、費用、検収条件を整理してから契約します。'],['試作を確かめる','架空の入力例で画面や動きを試し、例外処理やエラー時の手順を調整します。'],['納品と引き継ぎ','合意した条件で動作を確認し、操作方法とアカウント管理を引き継ぎます。保守は必要な範囲で別途ご相談ください。']];
 const sequence=list=>'<ol class="sequence">'+list.map(([a,b],i)=>`<li><b>${num(i)}</b><h3>${a}</h3><p>${b}</p></li>`).join('')+'</ol>';
-const faq=[['集客や営業の相談もできますか？','はい。検索記事から相談に進むまでの経路や、提案を作成して返信を管理する手順を整理します。既存の営業資料や顧客リストを初回に送る必要はありません。'],['小さな作業一つでも相談できますか？','はい。たとえばExcelの集計や、フォームから帳票への転記など、一つの作業を起点にご相談ください。'],['生成AIを使う必要がありますか？','決まった計算や転記なら通常のプログラムが適しています。文章の分類や下書きなど、AIが役立つ工程だけに絞って検討します。'],['費用は何で決まりますか？','対象の業務数、連携先、権限設定、例外の種類、テスト範囲で変わります。開発費と月々の外部サービス利用料は分けて確認します。'],['顧客情報を渡さずに相談できますか？','はい。名前や金額を置き換えた入力例と、欲しい出力の形がわかれば検討できます。パスワードやAPIキーは送らないでください。'],['納品後に機能を追加できますか？','現在の仕様と変更したい点を確認し、追加作業の範囲と費用をお伝えします。']];
+const faq=[['掲載している数字はどの事業のものですか？','実践記録は運営者自身の事業での結果です。検索実績は月次集計、制作時間や自動化率は運営者による目安です。海外取引は外部手配費用を含む案件総額で、開発料金や利益とは異なります。'],['集客や営業の相談もできますか？','はい。検索記事から相談に進むまでの経路や、提案を作成して返信を管理する手順を整理します。既存の営業資料や顧客リストを初回に送る必要はありません。'],['小さな作業一つでも相談できますか？','はい。たとえばExcelの集計や、フォームから帳票への転記など、一つの作業を起点にご相談ください。'],['生成AIを使う必要がありますか？','決まった計算や転記なら通常のプログラムが適しています。文章の分類や下書きなど、AIが役立つ工程だけに絞って検討します。'],['費用は何で決まりますか？','対象の業務数、連携先、権限設定、例外の種類、テスト範囲で変わります。開発費と月々の外部サービス利用料は分けて確認します。'],['顧客情報を渡さずに相談できますか？','はい。名前や金額を置き換えた入力例と、欲しい出力の形がわかれば検討できます。パスワードやAPIキーは送らないでください。'],['納品後に機能を追加できますか？','現在の仕様と変更したい点を確認し、追加作業の範囲と費用をお伝えします。']];
 const answers=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 const profile='GuideTechは、AIとシステム開発で集客・営業・業務改善を支援する個人事業の屋号です。ご相談を受けたエンジニアが、設計から実装まで担当します。';
 const personal='自分で事業を立ち上げ、検索からの集客や新規営業に取り組んできました。作ったものが問い合わせや受注にどうつながるのか。導入後、担当者の手間がどれだけ減るのか。開発に入る前に、まずその確かめ方を一緒に決めます。';
@@ -86,7 +87,7 @@ const toolsList=highlight('/tools/roi-calculator/',roi.title,roi.desc)+highlight
 const feature=(t,desc,body)=>({title:t,desc,body});
 const blocks=sections({page,btn,highlight,section,sequence,img,base,feature,readMore:a=>highlight(post(a),a.title,a.desc),columns,caseList});
 
-page('/profile/',feature('運営者情報',profile,`<h2>開発者からのメッセージ</h2><p>${personal}</p><p>たとえば請求書を作るなら、転記と金額の計算はプログラムに任せ、契約条件や例外の判断は担当者が行う。そうした役割分担まで一緒に考えます。</p><h2>事業概要</h2><table><tbody><tr><th>屋号</th><td>GuideTech（ガイドテック）</td></tr><tr><th>事業形態</th><td>個人事業</td></tr><tr><th>主な業務</th><td>SEO・集客支援、営業支援、AI導入・業務自動化、Webシステム開発</td></tr><tr><th>技術領域</th><td>JavaScript、ExcelJS、Notion API、生成AI、Webアプリ開発</td></tr></tbody></table><h2>情報の取り扱い</h2><p>初回は架空のデータで手順を確認します。業務データが必要になる場合は、利用目的、保管場所、アクセス権限、削除時期を相談して決めます。</p>${btn('/works/','実践記録と開発事例を見る')}`),'PROFILE',{visual:img(2)});
+page('/profile/',feature('運営者情報',profile,`<h2>開発者からのメッセージ</h2><p>${personal}</p><p>自社では、検索データを使った多言語の記事制作や、海外企業への提案にAIを活用してきました。企画の承認や取引条件の調整を自分で担った経験から、どこを人が判断するかを設計の段階で決めています。</p><h2>事業運営の実践記録</h2>${blocks.featured([1,0])}<h2>事業概要</h2><table><tbody><tr><th>屋号</th><td>GuideTech（ガイドテック）</td></tr><tr><th>事業形態</th><td>個人事業</td></tr><tr><th>主な業務</th><td>SEO・集客支援、営業支援、AI導入・業務自動化、Webシステム開発</td></tr><tr><th>技術領域</th><td>JavaScript、ExcelJS、Notion API、生成AI、Webアプリ開発</td></tr></tbody></table><h2>情報の取り扱い</h2><p>初回は架空のデータで手順を確認します。業務データが必要になる場合は、利用目的、保管場所、アクセス権限、削除時期を相談して決めます。</p>${btn('/works/','実践記録と開発事例を見る')}`),'PROFILE',{visual:img(2)});
 page('/flow/',feature('ご依頼の流れ','集客目標や業務の悩みを聞き、試す範囲と成果の確かめ方を決めます。',sequence(steps)+btn('/pricing/','費用の目安')),'FLOW');
 page('/faq/',feature('よくある質問','ご依頼の範囲、見積もり、情報管理についてお答えします。',answers),'FAQ');
 page('/demo/',feature('自動化を体験する','架空のデータで試せる4つのデモです。入力した内容はブラウザの中だけで処理します。',demosList),'DEMO');
@@ -95,14 +96,14 @@ page('/pricing/',pricing,'PRICING',{hide:!terms.approved});
 page('/tools/',feature('無料ツール','作業時間の削減効果と開発費を、条件を変えながら試算できます。',toolsList),'TOOLS');
 page('/tools/estimate/',estimate,'ESTIMATE',{hide:!terms.approved});
 page('/tools/roi-calculator/',roi,'ROI');
-page('/contact',feature('事業の課題を相談する','集客・営業・業務改善でお困りのことをお聞かせください。機密情報の記載はお控えください。＊は必須項目です。',tpl('contact')+'<script defer src="/assets/gt/calc.js"></script>'),'CONTACT',{noCTA:true});
+page('/contact',feature('事業の課題を相談する','集客・営業・業務改善でお困りのことをお聞かせください。機密情報の記載はお控えください。＊は必須項目です。',tpl('contact')+'<script defer src="/assets/gt/example.js"></script><script defer src="/assets/gt/calc.js"></script>'),'CONTACT',{noCTA:true});
 page('/thanks',feature('お問い合わせを受け付けました','内容を確認し、ご入力いただいたメールアドレスに返信します。',btn('/','ホームへ戻る')),'THANK YOU',{noCTA:true,hide:true});
 page('/privacy/',feature('個人情報の取り扱い','GuideTechでのご相談内容とサイトの利用状況の取り扱いについてご案内します。',tpl('privacy')),'PRIVACY');
 page('/404',feature('ページが見つかりません','URLが変わったか、ページが移動した可能性があります。',btn('/','ホームへ戻る')+btn('/service/','サービス一覧')),'404',{noCTA:true,hide:true});
 const readMore=(a)=>highlight(post(a),a.title,a.desc);
 for(const [i,s] of services.entries()){
  const related=columns.filter(a=>a.service===s.slug).slice(0,2);
- page(svc(s.slug),{...s,body:s.body+btn('/pricing/','費用と期間')+btn('/flow/','ご依頼の流れ')+'<h2>関連するコラム</h2>'+related.map(readMore).join('')},'SERVICE '+num(i),{visual:img(i),pic:art+'cover-'+(26+i)+'.jpg',type:'Service',topic:s.slug,parent:['サービス',base+'/service/']});
+ page(svc(s.slug),{...s,body:s.body+btn('/pricing/','費用と期間')+btn('/flow/','ご依頼の流れ')+'<h2>自社での実践記録</h2>'+blocks.featured([[3],[0],[1],[2]][i])+'<h2>関連するコラム</h2>'+related.map(readMore).join('')},['AI','SERVICE 03','SERVICE 04','ADVISORY'][i],{visual:img(i),pic:art+'cover-'+(26+i)+'.jpg',type:'Service',topic:s.slug,parent:['サービス',base+'/service/']});
 }
 for(const [i,w] of works.entries()){
  const topic=['automation','ai','automation','automation','ai','development'][i];
@@ -118,7 +119,7 @@ const cards=(list)=>'<div class="reading">'+list.map(a=>{
  return `<a class="journal" href="${post(a)}"><img class="coverart" src="/assets/gt/cover-${i}.jpg" width="1200" height="630" alt="" loading="lazy"><small>${group(a)}</small><h3>${a.title}</h3></a>`;
 }).join('')+'</div>';
 const indexLinks='<nav class="readnav">'+paths.map(([title],i)=>'<a href="#reading'+i+'">'+title+'</a>').join('')+'</nav>';
-page('/column/',feature('コラム','集客を増やすための準備から、AIと人の役割分担、外注費の見極め方まで。いま知りたいテーマから探せます。',indexLinks+paths.map(([title,ids],i)=>'<h2 id="reading'+i+'">'+title+'</h2>'+cards(ids.map(id=>columns[id]))).join('')+btn('/works/','実践記録も読む')),'COLUMN');
+page('/column/',feature('コラム','集客を増やすための準備から、AIと人の役割分担、外注費の見極め方まで。いま知りたいテーマから探せます。',indexLinks+'<h2>自社の取り組みを数字で読む</h2>'+blocks.featured([1,0])+paths.map(([title,ids],i)=>'<h2 id="reading'+i+'">'+title+'</h2>'+cards(ids.map(id=>columns[id]))).join('')+btn('/works/','実践記録も読む')),'COLUMN');
 for(const [i,a] of columns.entries()){
  const draft=i<20&&!reviews.has(a.slug);
  const related=columns.filter(b=>b!==a&&group(a)===group(b)).slice(0,2);
@@ -134,13 +135,14 @@ for(const [i,a] of columns.entries()){
  page(post(a),{...a,body:article+'<h2>同じテーマの記事</h2>'+related.map(readMore).join('')},group(a),{type:'Article',pic:art+'cover-'+i+'.jpg',hide:draft,topic,parent:['コラム',base+'/column/']});
 }
 const home=tpl('hero')+'<script type="application/json" id="plans">'+JSON.stringify(terms.projects)+'</script>'+
+blocks.results+
+section('logs','PROJECT LOG','集客と営業で、実際に試したこと',blocks.logs+btn('/works/','開発事例も見る'))+
 section('issues','SOLUTIONS','何を変えたいですか？',blocks.issues,'mist')+
-section('logs','PROJECT LOG','自分の事業で試し、受注につながったこと',blocks.logs+btn('/works/','開発事例も見る'))+
-section('service','SERVICES','集客から、受注後の業務まで',blocks.services+btn('/service/','サービス一覧'),'mist')+
-section('industry','INDUSTRIES','業界ごとの改善例',blocks.industry)+
-section('diagnosis','AUTOMATION PLANNER','日々の業務を、どこまで自動化できる？',tpl('diagnosis'),'mist')+
+section('service','SERVICES','集客から、受注後の業務まで',blocks.services+btn('/service/','サービス一覧'))+
+section('industry','INDUSTRIES','業界ごとの改善例',blocks.industry,'mist')+
+section('diagnosis','AUTOMATION PLANNER','日々の業務を、どこまで自動化できる？',tpl('diagnosis'))+
 section('demo','INTERACTIVE DEMOS','業務に合わせてデモを試す',demosList+btn('/demo/orders/','120通の受注処理を試す'))+
-section('pricing','PRICING','予算と効果を考える','<p>業務の一部を対象にした開発から、営業の仕組みづくり、継続的な運用まで。範囲を決めて個別にお見積もりします。</p>'+toolsList+btn('/pricing/','料金と期間の目安を見る'),'mist')+
+section('pricing','PRICING','予算と効果を考える','<p>営業・集客の仕組みづくりは30万円から、Webアプリ開発は50万円からを想定しています。プレビュー用の仮料金です。</p>'+toolsList+btn('/pricing/','料金と期間の目安を見る'),'mist')+
 section('insights','COLUMN','事業に活かす実践ガイド',cards([columns[23],columns[9],columns[3]])+btn('/column/','コラム一覧へ'))+
 section('profile','ABOUT','事業を運営するエンジニアが担当します','<p>'+personal+'</p>'+btn('/profile/','GuideTechについて')+btn('/flow/','相談から納品まで'),'mist')+
 section('faq','FAQ','よくある質問',answers)+contact();
