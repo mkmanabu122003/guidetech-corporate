@@ -96,3 +96,4 @@
 .opcase>div:last-of-type{background:#e2f8f3;border-color:#a6e1cf}
 .opcase>div b{display:block;font-size:13px;color:#1651bc;margin-bottom:4px}
 .opcase>div:last-of-type b{color:#006353}
+#deal{scroll-margin-top:96px}#deal>strong{font-size:clamp(22px,3vw,34px);color:#102756}

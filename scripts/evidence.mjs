@@ -57,7 +57,13 @@ const salesBody=`<h2>約20社に、何を提案したのか</h2>
 ${timeline}
 <h2>AIによる文案作成の後、商談で必要になったこと</h2>
 <p>見積もり依頼が届いた後の仕事は、希望条件の読み合わせでした。どこまでを基本料金に含めるか、変更が生じたときに何を再計算するか。特に、仕入れと支払いの通貨が異なるため、支払い済みの部分と未払いの部分を分けて説明しました。</p>
-<p>この案件で数百万円規模というのは、外部の手配費用を含む取引全体の基本額です。自社の報酬や利益を表す金額ではありません。初回の前受金については送金資料と着金確認を照合しました。全額入金済みという意味ではありません。</p>
+<p>連絡時のメールと見積もり資料で、基本取引額と初回の支払い条件を確認しました。前受金については送金資料と着金確認を照合しています。</p>
+<figure id="deal" class="report"><figcaption>基本取引額と前受金の内訳<small>外部手配費込み</small></figcaption>
+<strong>約4.75万ユーロ</strong>
+<div style="display:flex;gap:3px;margin:14px 0;font:bold 14px/42px sans-serif;text-align:center;color:white"><span style="flex:1;background:#007969;border-radius:8px 0 0 8px">20%</span><span style="flex:4;background:#244c98;border-radius:0 8px 8px 0">80%</span></div>
+<p><b>初回前受金　約9,500ユーロ（20%）</b><br>残額　約3.8万ユーロ（80%）</p>
+<small>前受金は取引額の一部です。着金を確認したのは初回分で、残額の入金状況は示していません。取引先保護のため金額は丸めています。</small></figure>
+<p>基本取引額には外部への手配費用も含まれます。自社の報酬や利益とは異なります。</p>
 <h2>同じ方法を試すときに残す記録</h2>
 <p>候補企業数、実際に連絡した企業数、返信、見積もり依頼、入金を別々に記録します。今回たどれたのは、そのうちの1案件です。約20社という概数から営業全体の成約率は算出していません。</p>
 <p>公開情報の収集や営業連絡を行う際には、対象サイトの利用条件、相手先の国や地域の法令、送信の可否や受信拒否の意思を確認する必要があります。</p>`;
@@ -83,7 +89,7 @@ ${flow('提案を読み直すための3つの視点',[
 export const bodies=[editorialBody,salesBody,socialBody,proposalBody];
 export const facts=[
  [['約90%','制作工程の自動化'],['10〜15分','記事1本の制作'],['0円','広告出稿費']],
- [['約20社','営業先の概数'],['2日後','見積もり依頼'],['数百万円規模','外部費用を含む総額']],
+ [['約20社','営業先の概数'],['2日後','見積もり依頼'],['約€47,500','外部費用込みの基本額']],
  [['100人未満','当時のフォロワー'],['2件','法人案件の受注']],
  [['30万円','1案件の受注額'],['作成・分析','AIを使った工程']]
 ];
@@ -95,9 +101,9 @@ const stamp=[
  '<g fill="currentColor"><rect x="20" y="4" width="47" height="50" rx="6" opacity=".25"/><rect x="33" y="9" width="47" height="50" rx="6"/><circle cx="95" cy="35" r="15"/></g><path d="M42 21H70M42 30H70M42 39H60M87 35L93 41L104 29" stroke="white" stroke-width="3" fill="none"/>'
 ];
 export function logCard(j,i){
- const headings=[['約4倍','月間クリック数のピーク／初月比'],['数百万円規模','海外法人との取引総額・外部費用込み'],['2件','SNS経由の法人案件'],['30万円','提案から受注した1案件の金額']];
+ const headings=[['約4倍','月間クリック数のピーク／初月比'],['約€47,500','海外法人との基本取引額・外部費用込み'],['2件','SNS経由の法人案件'],['30万円','提案から受注した1案件の金額']];
  return `<a class="story study s${i}" href="/works/${j.slug}/"><div class="studyhead"><small>0${i+1}　 /　 ${j.label}</small><div><strong>${headings[i][0]}</strong><svg viewBox="0 0 124 60" aria-hidden="true">${stamp[i]}</svg></div><span>${headings[i][1]}</span></div><div class="studynote"><h3>${j.title}</h3><p>${j.desc}</p><b>実践記録を読む　↗</b></div></a>`;
 }
 export const results=`<section class="proofstrip" aria-label="自社事業での実践"><div class="container"><div class="indexlabel">OUR RESULTS<strong>自社事業の実績</strong></div>
-<a href="/works/sales-writing/">数百万円規模<span>海外法人案件の総額¹</span></a><a href="/works/organic-search/#search-trend">約4倍<span>検索クリック数のピーク²</span></a><a href="/works/organic-search/">約90%<span>記事制作の自動化率³</span></a><a href="/works/organic-search/">0円<span>記事集客の広告費</span></a>
+<a href="/works/sales-writing/">約€47,500<span>海外法人案件の基本取引額¹</span></a><a href="/works/organic-search/#search-trend">約4倍<span>検索クリック数のピーク²</span></a><a href="/works/organic-search/">約90%<span>記事制作の自動化率³</span></a><a href="/works/organic-search/">0円<span>記事集客の広告費</span></a>
 <small>¹ 外部手配費を含む取引額　 ² 連続7か月の初月と5か月目を比較　 ³ 運営者による概算</small></div></section>`;
