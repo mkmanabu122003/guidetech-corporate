@@ -1,11 +1,34 @@
-<section class="desk-hero">
-  <div class="container desk-layout">
-    <div class="pitch">
-      <div class="cap">AI &amp; WORKFLOW AUTOMATION</div>
-      <h1>メールの山を、<br><em>使える台帳に。</em></h1>
-      <p>受注メールの転記、請求書の作成、問い合わせの仕分け。<br>いつもの仕事に合わせて、AIと業務ツールをつなぎます。</p>
-      <div><a class="go" href="/contact?topic=automation">業務自動化を相談する　↗</a><a class="text-link" href="/works/">開発事例を見る →</a></div>
-    </div>
-    {{orders}}
+<section class="flowhero">
+ <div class="container flowgrid">
+  <div class="promise">
+   <div class="eyeline">AI & WORKFLOW AUTOMATION</div>
+   <h1>その仕事、<br>もう手作業で<br>やらなくていい。</h1>
+   <p>メールを開く。Excelに写す。担当者に知らせる。<br>その繰り返しを、AIとシステム連携で自動化します。</p>
+   <div class="jump"><a href="#diagnosis">自分の業務を診断する　↘</a><a href="#demo">デモを試す　↓</a></div>
   </div>
+  <div class="machine">
+   <div class="machinetop"><b><i></i> 受注処理のシミュレーション</b><button type="button" id="pauseflow">Ⅱ　停止</button></div>
+   <div class="circuit">
+    <svg viewBox="0 0 600 340" aria-hidden="true">
+     <defs><g id="tracks" fill="none" stroke-width="2">
+      <path d="M95 80H155Q183 80 183 108V142Q183 170 211 170H300"/>
+      <path d="M95 260H155Q183 260 183 232V198Q183 170 211 170H300"/>
+      <path d="M300 170H390Q418 170 418 142V108Q418 80 446 80H505"/>
+      <path d="M300 170H390Q418 170 418 198V232Q418 260 446 260H505"/>
+     </g></defs>
+     <use href="#tracks" stroke="#99cbff" opacity=".68"/><use class="signal" href="#tracks" stroke="#a9fff8" stroke-linecap="round"/>
+    </svg>
+    <div class="station mail"><svg viewBox="0 0 32 28" aria-hidden="true"><path stroke="#4285f4" stroke-width="6" d="M4 26V6"/><path stroke="#34a853" stroke-width="6" d="M28 26V6"/><path fill="none" stroke="#ea4335" stroke-width="6" stroke-linejoin="round" d="M2 4L16 15 30 4"/></svg>注文メール<small>Gmail</small></div>
+    <div class="station pdf"><strong>PDF</strong>注文書<small>添付ファイル</small></div>
+    <div class="station brain"><svg viewBox="0 0 40 40" aria-hidden="true" fill="white"><path d="M18 2Q20 18 35 20Q20 22 18 38Q16 22 1 20Q16 18 18 2M33 0Q34 7 40 8Q34 9 33 15Q32 9 26 8Q32 7 33 0"/></svg>AIで読み取り<small>抽出・重複チェック</small></div>
+    <div class="station book"><strong>X</strong>台帳に登録<small>Excel</small></div>
+    <div class="station slack"><svg viewBox="0 0 32 32" aria-hidden="true" stroke-width="6" stroke-linecap="round"><path stroke="#36c5f0" d="M3 11H12M12 4h.1"/><path stroke="#2eb67d" d="M21 3V12M28 12v.1"/><path stroke="#ecb22e" d="M29 21H20M20 28h-.1"/><path stroke="#e01e5a" d="M11 29V20M4 20v-.1"/></svg>担当者に通知<small>Slack</small></div>
+   </div>
+   <div class="runline"><span id="runevent">注文メールを受信</span><b id="runcount">0 / 5 件</b></div>
+   <progress id="flowmeter" value="0" max="20" aria-label="処理の進み具合"></progress>
+   <div class="outcome">5件の処理例　<span>手作業 15分</span> → <b>確認のみ 3分</b></div>
+  </div>
+ </div>
 </section>
+<div class="toolstrip"><div class="container"><small>連携ツール例</small><b>Gmail</b><b>Excel</b><b>Google Sheets</b><b>Notion</b><b>Slack</b><b>LINE WORKS</b></div></div>
+<script defer src="/assets/gt/showroom.js"></script>

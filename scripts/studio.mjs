@@ -47,7 +47,7 @@ ${opts.hide?'<meta name="robots" content="noindex">':''}
 <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':graph})}</script>
 <link rel="stylesheet" href="${art}site.css">
 <link rel="stylesheet" href="${art}studio.css">
-<link rel="stylesheet" href="/assets/gt/desk.css">
+<link rel="stylesheet" href="/assets/gt/desk.css">${home?'\n<link rel="stylesheet" href="/assets/gt/showroom.css">':''}
 <script defer src="${art}app.js"></script>
 </head>`;
  const intro=`<div class="intro"><div class="container"><nav aria-label="パンくず"><a href="/">ホーム</a> ／ ${opts.parent?'<a href="'+opts.parent[1].slice(base.length)+'">'+opts.parent[0]+'</a> ／ ':''}${label}</nav>
@@ -124,9 +124,10 @@ for(const [i,a] of columns.entries()){
 }
 const problems=[['Excelの転記に毎日時間がかかる','/demo/data-converter/'],['メールの返信が追いつかない',post(columns[12])],['請求書を毎回手作りしている','/demo/invoice/'],['営業先の調査に手間がかかる','/works/sales/'],['同じ情報を何度も入力している','/service/automation/'],['AIをどこから導入するか迷う','/service/ai/']];
 const split=(src,html)=>'<div class="duo">'+src+'<div>'+html+'</div></div>';
-const home=tpl('hero').replace('{{orders}}',tpl('orders'))+
+const home=tpl('hero')+'<script type="application/json" id="plans">'+JSON.stringify(terms.projects)+'</script>'+
 section('about','PROBLEMS','こんなお悩みはありませんか？','<div class="questions">'+links(problems.map(([t,u])=>[u,t]))+'</div>')+
-section('demo','INTERACTIVE DEMOS','手作業がどう変わるか、試してみる',demosList+btn('/tools/roi-calculator/','削減できる時間を試算する'),'mist')+
+section('demo','LIVE DEMO','5通の注文メールを、一度に台帳へ。','<div class="trygrid"><div><b>BEFORE</b><h3>1通ずつ開いて、転記して、照合する。</h3><p>再送された注文を二重に数えたり、数量の書き忘れを見落としたりすることもあります。</p><b>AFTER</b><h3>人が見るのは、数量が抜けた1件だけ。</h3><p>重複は自動で除外。足りない数量を入力すると、金額を再計算してCSVで保存できます。</p><small>架空のメールを使ったルール処理のデモです。</small></div>'+tpl('orders')+'</div>'+demosList,'mist')+
+section('diagnosis','AUTOMATION PLANNER','あなたの業務なら、どこを自動化できる？',tpl('diagnosis'))+
 section('service','SERVICES','GuideTechにできること','<div id="services">'+svcList+'</div>')+
 section('works','WORKS','開発事例',caseList(3)+btn('/works/','6つの開発事例を見る'),'mist')+
 section('strengths','APPROACH','開発で大切にしていること',sequence([['開発者と直接話す','ご相談から実装まで同じ担当者が対応します。普段の作業をそのままお聞かせください。'],['一つの作業から試す','まず手間の多い一工程に絞り、試作品を使って改善点を確認します。'],['今の道具を活かす','使い慣れたExcelやNotionを残し、繰り返す入力や集計だけを自動化する方法を考えます。']]))+
