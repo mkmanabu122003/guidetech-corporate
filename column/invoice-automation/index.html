@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>請求書作成を自動化する方法。Excelの書式を残して転記を減らす | GuideTech ガイドテック</title>
+<meta name="description" content="現在の書式を維持したい場合は、入力用の売上表と出力用の請求書を分けます。月末にまとめて処理するときの集計、照合、再発行の手順を紹介します。">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://guidetech.jp/column/invoice-automation/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="請求書作成を自動化する方法。Excelの書式を残して転記を減らす | GuideTech">
+<meta property="og:description" content="現在の書式を維持したい場合は、入力用の売上表と出力用の請求書を分けます。月末にまとめて処理するときの集計、照合、再発行の手順を紹介します。">
+<meta property="og:url" content="https://guidetech.jp/column/invoice-automation/">
+<meta property="og:image" content="https://guidetech.jp/assets/gt/coast-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://guidetech.jp/column/invoice-automation/","name":"請求書作成を自動化する方法。Excelの書式を残して転記を減らす","description":"現在の書式を維持したい場合は、入力用の売上表と出力用の請求書を分けます。月末にまとめて処理するときの集計、照合、再発行の手順を紹介します。","image":"https://guidetech.jp/assets/gt/coast-share.jpg","headline":"請求書作成を自動化する方法。Excelの書式を残して転記を減らす","author":{"@type":"Organization","name":"GuideTech","url":"https://guidetech.jp/","description":"個人事業の屋号 GuideTech"},"publisher":{"@type":"Organization","name":"GuideTech","url":"https://guidetech.jp/","description":"個人事業の屋号 GuideTech"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://guidetech.jp/"},{"@type":"ListItem","position":2,"name":"コラム","item":"https://guidetech.jp/column/"},{"@type":"ListItem","position":3,"name":"請求書作成を自動化する方法。Excelの書式を残して転記を減らす","item":"https://guidetech.jp/column/invoice-automation/"}]}]}</script>
+<link rel="stylesheet" href="/assets/gt/site.css">
+
+<link rel="stylesheet" href="/assets/gt/studio.css">
+<script defer src="/assets/gt/app.js"></script>
+  <!-- analytics:start -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function(){
+      var stored = null;
+      try { stored = localStorage.getItem('gt-consent'); } catch (e) {}
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: stored === 'granted' ? 'granted' : 'denied',
+        wait_for_update: 500
+      });
+    })();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3S3JEC00N4"></script>
+  <script>
+    gtag('js', new Date());
+    gtag('config', 'G-3S3JEC00N4');
+  </script>
+  <script defer src="/assets/gt/consent-ja.js"></script>
+  <!-- analytics:end -->
+</head>
+<body><header class="site-header">
+    <div class="container header-inner">
+      <a href="/#top" class="brand-logo" aria-label="GuideTech ホーム">
+        <span class="brand-mark">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 12a6 6 0 1 1-2.2-4.6"></path>
+            <line x1="12" y1="12" x2="20" y2="12"></line>
+            <polyline points="16 8 20 12 16 16"></polyline>
+          </svg>
+        </span>
+        <span class="brand-wordmark">Guide<span>Tech</span></span>
+      </a>
+
+      <nav class="header-nav" aria-label="メインナビゲーション" id="navigation"><a href="/service/">サービス</a>
+<a href="/works/">開発事例</a>
+<a href="/pricing/">料金</a>
+<a href="/demo/">デモ</a>
+<a href="/column/">コラム</a>
+<a href="/profile/">運営者情報</a></nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="ダークモード切り替え">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <line x1="12" y1="2" x2="12" y2="4"></line>
+            <line x1="12" y1="20" x2="12" y2="22"></line>
+            <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line>
+            <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
+            <line x1="2" y1="12" x2="4" y2="12"></line>
+            <line x1="20" y1="12" x2="22" y2="12"></line>
+            <line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line>
+            <line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line>
+          </svg>
+        </button>
+        <a class="btn-primary-pill" href="/contact">相談する</a>
+      <button class="menu" aria-label="メニュー" aria-expanded="false" aria-controls="navigation">☰</button></div>
+    </div>
+  </header>
+<main id="top"><div class="intro"><div class="container"><nav aria-label="パンくず"><a href="/">ホーム</a> ／ <a href="/column/">コラム</a> ／ 業務自動化</nav>
+ <div class="intro-line"><div><div class="cap">業務自動化</div><h1>請求書作成を自動化する方法。Excelの書式を残して転記を減らす</h1><p>現在の書式を維持したい場合は、入力用の売上表と出力用の請求書を分けます。月末にまとめて処理するときの集計、照合、再発行の手順を紹介します。</p></div></div></div></div><div class="detail"><small class="draft">プレビュー用原稿・公開前確認中</small><article><h2>氏名や会社名だけでまとめない</h2>
+<p>同じ取引先でも部門ごとに請求先が異なる場合があります。たとえば本部と支店の両方へ納品した場合、会社名で合算すると一枚にまとまってしまいます。請求先ごとのコードを作り、対象年月と組み合わせて出力単位を決めます。</p>
+<div style="overflow-x:auto"><table class="company-table"><thead><tr><th scope="col">売上表に持つ列</th><th scope="col">目的</th></tr></thead><tbody><tr><td>明細ID</td><td>同じ取引の二重取り込みを防ぐ</td></tr><tr><td>請求先コード・対象年月</td><td>請求書を分ける</td></tr><tr><td>取引日・品目・数量・単価</td><td>明細を作る</td></tr><tr><td>税区分・値引き</td><td>税率別の集計と確認に使う</td></tr></tbody></table></div>
+<h2>最初の一枚を作る</h2>
+<ol><li>元のExcelを複製して、宛名、明細、合計の転記先を決める。</li><li>架空の請求先ごとに明細を集め、対象外の年月が混ざっていないか確認する。</li><li>売上表と請求書の税抜合計、税率別の税額、総額を照合する。</li><li>確認済みの帳票に発行番号と日時を記録する。</li></ol>
+<p>たとえば税抜単価3,000円を2点と税抜単価4,000円を1点、すべて標準税率10％と仮定すると、税抜合計は10,000円、税込総額は11,000円です。まずこのような手計算で確かめられる明細を使い、その後に複数税率、返品や端数を含む例を試します。</p>
+<h2>再発行と送付のルールを決める</h2>
+<p>同じ月に再実行したときは、前回発行したファイルを残して差分を確認します。修正前と修正後の対応関係を追えるようにし、宛先確認と送信は別の工程に分けます。</p>
+<p><a class="more" href="/demo/invoice/">架空データで請求書の作成を試す</a></p>
+<h2>よくある質問</h2><h3>このデモを適格請求書としてそのまま使えますか？</h3><p>デモは操作の確認用です。実務では登録番号、税率別の記載事項、端数処理などを国税庁の最新情報と照らし合わせ、必要に応じて税理士に確認してください。</p><h2>参考資料</h2><p><a class="more" href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/invoice.htm">国税庁「インボイス制度」 ↗</a></p></article><p>執筆　GuideTech</p><a class="go" href="/service/automation/">業務自動化・システム連携 <span aria-hidden="true">↗</span></a><h2>関連する記事</h2><a  class="row" href="/column/automation-outsourcing-cost/"><div><strong>業務自動化の外注費はいくら？ 月末の請求処理から予算を逆算する</strong><p>外注費の判断には、初期費用に運用費と社内の確認時間を加えます。月末の請求処理を例に、見積もりを頼む前に自社で計算できる予算の上限を紹介します。</p></div><span aria-hidden="true">↗</span></a><a  class="row" href="/column/gas-outsourcing/"><div><strong>GAS開発の外注費を左右する条件と、依頼書の書き方</strong><p>Google Apps Script（GAS）の開発費は、連携先の数に加え、権限設定や失敗後の再実行方法でも変わります。スプレッドシートの集計と通知を例に、依頼書を組み立てます。</p></div><span aria-hidden="true">↗</span></a></div><section id="contact" class="band night"><div class="container"><div class="cap">CONTACT</div><h2 class="section-title">どの作業に、時間がかかっていますか？</h2><p>普段使っているツールと、手間に感じることを教えてください。開発者が直接お答えします。</p><a class="go" href="/contact?topic=automation">業務自動化を相談する <span aria-hidden="true">↗</span></a></div></section></main><footer class="end"><div class="container"><div><a href="/" class="word">GuideTech</a><p>AI導入と業務自動化の開発パートナー</p></div><nav aria-label="サイトマップ"><a href="/service/">サービス</a>
+<a href="/works/">開発事例</a>
+<a href="/pricing/">料金</a>
+<a href="/demo/">デモ</a>
+<a href="/column/">コラム</a>
+<a href="/profile/">運営者情報</a>
+<a href="/tools/">無料ツール</a>
+<a href="/flow/">ご依頼の流れ</a>
+<a href="/faq/">よくある質問</a>
+<a href="/contact">お問い合わせ</a>
+<a href="/privacy/">個人情報の取り扱い</a>
+<a href="/japan-partner/">Japan Partner</a></nav><small>© GuideTech</small></div></footer></body></html>

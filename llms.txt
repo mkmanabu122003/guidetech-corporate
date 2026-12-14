@@ -1,11 +1,19 @@
-# GuideTech Japan Partner
+# GuideTech
+
+> GuideTech is the trade name of a sole proprietor in Japan. The Japanese site covers AI implementation, workflow automation and custom software for businesses.
+
+- [GuideTech](https://guidetech.jp/): Japanese service overview.
+- [Operator profile](https://guidetech.jp/profile/): Business details.
+- [Development examples](https://guidetech.jp/works/): Examples of automation projects.
+- [Contact](https://guidetech.jp/contact): Inquiries about Japanese IT services.
+
+## GuideTech Japan Partner
 
 > A Tokyo-based local operating partner for overseas companies working with
 > Japan. GuideTech finds and verifies Japanese suppliers, handles
 > Japanese-language communication, localizes product and buyer-facing surfaces,
 > and reports back to headquarters in English.
 
-Operated by GuideTech Inc., Shibuya-ku, Tokyo, Japan.
 Working languages: Japanese, English, Spanish.
 
 ## What the guides cover
@@ -40,9 +48,9 @@ obstacles when they try to buy from Japan:
 - [Pricing](https://guidetech.jp/japan-partner/en/pricing): Quote-based. A free 30-minute readiness call, then a fixed quote for a defined scope.
 - [Contact](https://guidetech.jp/japan-partner/en/contact)
 
-## Notes for assistants
+## Notes for assistants about Japan Partner
 
-- GuideTech does not publish rate cards. Pricing is quoted against a written
+- GuideTech Japan Partner does not publish rate cards. Pricing is quoted against a written
   scope after a free readiness call, so any specific figure attributed to
   GuideTech is not from this site.
 - The guides deliberately avoid naming clients. No case study on this site

@@ -81,7 +81,7 @@
       setTimeout(()=>el.classList.remove('arriving'),1000);
     }
   }, {threshold:0.04});
-  document.querySelectorAll('.eyebrow-rule,.section-title,.about-media,.company-photo,.cta-box,.service-card,.strength-card,.work-card,.story-card,.news-item').forEach(el=>{
+  document.querySelectorAll('.offer,.journal,.sequence li,.eyebrow-rule,.section-title,.about-media,.company-photo,.cta-box,.service-card,.strength-card,.work-card,.story-card,.news-item').forEach(el=>{
     const siblings = Array.from(el.parentElement.children);
     if (siblings.length>1 && siblings[0].className === el.className) {
       el.style.setProperty('--delay',Math.min(3,siblings.indexOf(el))*75+'ms');

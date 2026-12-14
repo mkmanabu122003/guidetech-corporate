@@ -1,20 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://guidetech.jp/</loc></url>
-  <url><loc>https://guidetech.jp/works</loc></url>
-  <url><loc>https://guidetech.jp/company</loc></url>
   <url><loc>https://guidetech.jp/service/</loc></url>
-  <url><loc>https://guidetech.jp/column/</loc></url>
-  <url><loc>https://guidetech.jp/service/ai/</loc></url>
-  <url><loc>https://guidetech.jp/column/ai-pilot/</loc></url>
-  <url><loc>https://guidetech.jp/service/web-development/</loc></url>
-  <url><loc>https://guidetech.jp/column/renewal/</loc></url>
-  <url><loc>https://guidetech.jp/service/seo/</loc></url>
-  <url><loc>https://guidetech.jp/column/seo-leads/</loc></url>
-  <url><loc>https://guidetech.jp/service/media/</loc></url>
-  <url><loc>https://guidetech.jp/column/editorial/</loc></url>
+  <url><loc>https://guidetech.jp/works/</loc></url>
+  <url><loc>https://guidetech.jp/profile/</loc></url>
+  <url><loc>https://guidetech.jp/flow/</loc></url>
+  <url><loc>https://guidetech.jp/faq/</loc></url>
+  <url><loc>https://guidetech.jp/demo/</loc></url>
+  <url><loc>https://guidetech.jp/demo/invoice/</loc></url>
+  <url><loc>https://guidetech.jp/demo/data-converter/</loc></url>
+  <url><loc>https://guidetech.jp/demo/workflow/</loc></url>
+  <url><loc>https://guidetech.jp/tools/</loc></url>
+  <url><loc>https://guidetech.jp/tools/roi-calculator/</loc></url>
   <url><loc>https://guidetech.jp/contact</loc></url>
   <url><loc>https://guidetech.jp/privacy/</loc></url>
+  <url><loc>https://guidetech.jp/service/ai/</loc></url>
+  <url><loc>https://guidetech.jp/service/automation/</loc></url>
+  <url><loc>https://guidetech.jp/service/development/</loc></url>
+  <url><loc>https://guidetech.jp/service/consulting/</loc></url>
+  <url><loc>https://guidetech.jp/works/invoice/</loc></url>
+  <url><loc>https://guidetech.jp/works/sales/</loc></url>
+  <url><loc>https://guidetech.jp/works/notion/</loc></url>
+  <url><loc>https://guidetech.jp/works/monitoring/</loc></url>
+  <url><loc>https://guidetech.jp/works/social-media/</loc></url>
+  <url><loc>https://guidetech.jp/works/email/</loc></url>
+  <url><loc>https://guidetech.jp/service/seo/</loc></url>
+  <url><loc>https://guidetech.jp/service/media/</loc></url>
+  <url><loc>https://guidetech.jp/column/</loc></url>
+  <url><loc>https://guidetech.jp/column/ai-pilot/</loc></url>
+  <url><loc>https://guidetech.jp/column/editorial/</loc></url>
+  <url><loc>https://guidetech.jp/column/renewal/</loc></url>
+  <url><loc>https://guidetech.jp/column/seo-leads/</loc></url>
+  <url><loc>https://guidetech.jp/</loc></url>
   <url><loc>https://guidetech.jp/japan-partner/</loc><lastmod>2026-08-09</lastmod></url>
   <url><loc>https://guidetech.jp/japan-partner/en/</loc><lastmod>2026-08-09</lastmod></url>
   <url><loc>https://guidetech.jp/japan-partner/en/localization</loc><lastmod>2026-08-09</lastmod></url>

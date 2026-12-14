@@ -84,7 +84,7 @@ const enPosts = [
       ["Choosing the right model", "Use an agency for controlled text work. Use a localization partner when Japan is a market entry project, not a content task. Many companies need both over time, but the early launch stage benefits from product-aware ownership."]
     ],
     faq: [
-      ["Is GuideTech a translation agency?", "No. GuideTech positions this offer as product-aware localization and Japan launch support operated by a Tokyo-based team."],
+      ["Is GuideTech a translation agency?", "No. GuideTech positions this offer as product-aware localization and Japan launch support operated by a Tokyo-based specialist."],
       ["Can an agency localize software?", "Some can, but you should verify UI review, product context, and post-launch support before assuming fit."],
       ["What should we localize first?", "Usually the website, sales deck, core onboarding, billing pages, support macros, and the product flows needed for pilot customers."]
     ]
@@ -246,7 +246,6 @@ function org() {
     url: "https://guidetech.jp",
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Shibuya-ku",
       addressRegion: "Tokyo",
       addressCountry: "JP"
     }
@@ -366,12 +365,12 @@ function footer(lang = "en") {
   return `<footer class="footer">
   <div class="wrap">
     <div class="footer-grid">
-      <div><h2>${serviceName}</h2><p>Your local partner in Japan for software launch, localization, supplier sourcing, and operations. Operated by <a href="https://guidetech.jp">GuideTech</a> in Tokyo, Shibuya.</p></div>
+      <div><h2>${serviceName}</h2><p>Your local partner in Japan for software launch, localization, supplier sourcing, and operations. Operated by <a href="https://guidetech.jp">GuideTech</a> in Tokyo.</p></div>
       <div><h3>Services</h3><div class="footer-links"><a href="${prefix}/launch-partner.html">Japan Launch Partner</a><a href="${prefix}/supplier-sourcing.html">Supplier Sourcing</a><a href="${prefix}/localization.html">Software Localization</a><a href="${prefix}/pricing.html">Pricing</a></div></div>
-      <div><h3>Company</h3><div class="footer-links"><a href="${prefix}/work.html">Work</a><a href="${prefix}/about.html">About</a><a href="${prefix}/contact.html">Contact</a></div></div>
+      <div><h3>GuideTech</h3><div class="footer-links"><a href="${prefix}/work.html">Work</a><a href="${prefix}/about.html">About</a><a href="${prefix}/contact.html">Contact</a></div></div>
       <div><h3>Languages</h3><div class="footer-links"><a href="/japan-partner/en/">English</a><a href="/japan-partner/es/">Español</a></div></div>
     </div>
-    <div class="footer-bottom">Operated by GuideTech. © 2026 GuideTech Inc.</div>
+    <div class="footer-bottom">© 2026 GuideTech</div>
   </div>
 </footer>
 <script src="/assets/japan-partner/script.js"></script>`;
@@ -522,7 +521,7 @@ write("japan-partner/en/launch-partner.html", page({
 <section class="section"><div class="wrap"><div class="section-head"><h2>Monthly operating scope</h2><p>Designed for overseas teams without Japan staff.</p></div>${cards([
   ["Japanese customer support", "Support macros, buyer questions, escalation summaries, and customer-facing Japanese communication."],
   ["Billing and invoices", "Japanese invoice wording, practical billing support, and internal notes for qualified invoice expectations."],
-  ["Local business contact", "A Tokyo-based team that can understand context and keep communication moving with customers and suppliers."],
+  ["Local business contact", "A Tokyo-based specialist that can understand context and keep communication moving with customers and suppliers."],
   ["Supplier sourcing", "Research, shortlist, contact, and coordinate Japanese suppliers, agencies, venues, implementation partners, and specialist vendors."],
   ["AI implementation", "Japanese training, use-case translation, workflow setup, and practical adoption support for customer teams."],
   ["Weekly reporting", "A simple weekly report covering tickets, sales friction, localization issues, and product feedback."],
@@ -588,12 +587,12 @@ write("japan-partner/en/about.html", page({
   file: "japan-partner/en/about.html",
   current: "about",
   title: "About GuideTech Japan Partner",
-  description: "GuideTech operates Japan localization and launch support from Tokyo, Shibuya for overseas AI and SaaS companies.",
+  description: "GuideTech operates Japan localization and launch support from Tokyo for overseas AI and SaaS companies.",
   canonical: "/japan-partner/en/about.html",
   schemas: [org(), breadcrumbs([{ name: "Home", url: "/" }, { name: "About", url: "/japan-partner/en/about.html" }])],
   body: `${hero("Operated by GuideTech in Tokyo.", "GuideTech runs AI implementation support for Japanese companies and Japan-based operations for overseas partners. This Japan Partner offer connects that practical background to overseas AI and SaaS teams entering Japan.", false)}
-<section class="section"><div class="wrap"><div class="operator-card"><div class="portrait-placeholder"><span>TODO: representative photo</span></div><div><p class="eyebrow">Operator profile</p><h2>Tokyo-based execution for overseas software teams.</h2><p>GuideTech is based in Shibuya, Tokyo. The Japan Partner service is designed around practical operating work: localizing product surfaces, coordinating Japanese suppliers, supporting customer communication, and turning AI or SaaS capabilities into usable workflows for Japanese organizations.</p><ul class="checks"><li>AI implementation and workflow support for Japanese companies</li><li>Japan-side supplier, support, and operational coordination</li><li>English and Japanese communication bridge for overseas teams</li><li>Conservative public claims until names, photos, and cases are approved</li></ul><p><a href="https://guidetech.jp">Visit GuideTech corporate site</a></p></div></div></div></section>
-<section class="section alt"><div class="wrap grid two"><div class="card"><h3>Company</h3><p>GuideTech Inc.<br>Tokyo, Shibuya-ku<br><a href="https://guidetech.jp">https://guidetech.jp</a></p></div><div class="card"><h3>Before publication</h3><p>TODO: Add approved representative name, title, photo, and any named client references only after factual review.</p></div></div></section>`
+<section class="section"><div class="wrap"><div class="operator-card"><div class="portrait-placeholder"><span>TODO: representative photo</span></div><div><p class="eyebrow">Operator profile</p><h2>Tokyo-based execution for overseas software teams.</h2><p>GuideTech is the trade name of a sole proprietor in Japan. The Japan Partner service is designed around practical operating work: localizing product surfaces, coordinating Japanese suppliers, supporting customer communication, and turning AI or SaaS capabilities into usable workflows for Japanese organizations.</p><ul class="checks"><li>AI implementation and workflow support for Japanese companies</li><li>Japan-side supplier, support, and operational coordination</li><li>English and Japanese communication bridge for overseas teams</li><li>Conservative public claims until names, photos, and cases are approved</li></ul><p><a href="https://guidetech.jp">Visit GuideTech</a></p></div></div></div></section>
+<section class="section alt"><div class="wrap grid two"><div class="card"><h3>Operator</h3><p>GuideTech<br>Sole proprietorship, Japan<br><a href="https://guidetech.jp">https://guidetech.jp</a></p></div><div class="card"><h3>Before publication</h3><p>TODO: Add approved representative name, title, photo, and any named client references only after factual review.</p></div></div></section>`
 }));
 
 write("japan-partner/en/contact.html", page({
@@ -783,12 +782,12 @@ write("japan-partner/es/about.html", page({
   lang: "es",
   current: "about",
   title: "About GuideTech Japan Partner",
-  description: "GuideTech opera partner local, localización y apoyo de lanzamiento en Japón desde Tokio, Shibuya.",
+  description: "GuideTech opera partner local, localización y apoyo de lanzamiento en Japón desde Tokio.",
   canonical: "/japan-partner/es/about.html",
   schemas: [org(), breadcrumbs([{ name: "Home", url: "/" }, { name: "About", url: "/japan-partner/es/about.html" }])],
   body: `${hero("Operado por GuideTech en Tokio.", "GuideTech apoya implementación de AI para empresas japonesas y operaciones locales para socios extranjeros. Esta oferta conecta esa experiencia con empresas SaaS que entran en Japón.", false)}
-<section class="section"><div class="wrap"><div class="operator-card"><div class="portrait-placeholder"><span>TODO: foto representante</span></div><div><p class="eyebrow">Perfil operativo</p><h2>Ejecución desde Tokio para equipos de software extranjeros.</h2><p>GuideTech está basado en Shibuya, Tokio. El servicio Japan Partner se centra en trabajo operativo: localizar superficies de producto, coordinar proveedores japoneses, apoyar comunicación con clientes y convertir capacidades AI o SaaS en flujos utilizables para organizaciones japonesas.</p><ul class="checks"><li>Implementación AI y soporte de workflows para empresas japonesas</li><li>Coordinación local de proveedores, soporte y operaciones</li><li>Puente de comunicación en inglés y japonés para equipos extranjeros</li><li>Claims públicos conservadores hasta aprobar nombres, fotos y casos</li></ul><p><a href="https://guidetech.jp">Ver sitio corporativo de GuideTech</a></p></div></div></div></section>
-<section class="section alt"><div class="wrap grid two"><div class="card"><h3>Empresa</h3><p>GuideTech Inc.<br>Tokio, Shibuya-ku<br><a href="https://guidetech.jp">https://guidetech.jp</a></p></div><div class="card"><h3>Antes de publicar</h3><p>TODO: Añadir nombre, cargo, foto y referencias de clientes solo después de revisión factual.</p></div></div></section>`
+<section class="section"><div class="wrap"><div class="operator-card"><div class="portrait-placeholder"><span>TODO: foto representante</span></div><div><p class="eyebrow">Perfil operativo</p><h2>Ejecución desde Tokio para equipos de software extranjeros.</h2><p>GuideTech es el nombre comercial de un profesional independiente en Japón. El servicio Japan Partner se centra en trabajo operativo: localizar superficies de producto, coordinar proveedores japoneses, apoyar comunicación con clientes y convertir capacidades AI o SaaS en flujos utilizables para organizaciones japonesas.</p><ul class="checks"><li>Implementación AI y soporte de workflows para empresas japonesas</li><li>Coordinación local de proveedores, soporte y operaciones</li><li>Puente de comunicación en inglés y japonés para equipos extranjeros</li><li>Claims públicos conservadores hasta aprobar nombres, fotos y casos</li></ul><p><a href="https://guidetech.jp">Visitar GuideTech</a></p></div></div></div></section>
+<section class="section alt"><div class="wrap grid two"><div class="card"><h3>Responsable del servicio</h3><p>GuideTech<br>Profesional independiente en Japón<br><a href="https://guidetech.jp">https://guidetech.jp</a></p></div><div class="card"><h3>Antes de publicar</h3><p>TODO: Añadir nombre, cargo, foto y referencias de clientes solo después de revisión factual.</p></div></div></section>`
 }));
 
 write("japan-partner/es/contact.html", page({

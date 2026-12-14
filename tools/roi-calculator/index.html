@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>業務自動化の費用対効果シミュレーター | GuideTech ガイドテック</title>
+<meta name="description" content="今の作業量と自動化にかかる費用から、削減できる時間と初年度の投資効果を試算します。各項目の初期値は架空の計算例です。">
+
+<link rel="canonical" href="https://guidetech.jp/tools/roi-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="業務自動化の費用対効果シミュレーター | GuideTech">
+<meta property="og:description" content="今の作業量と自動化にかかる費用から、削減できる時間と初年度の投資効果を試算します。各項目の初期値は架空の計算例です。">
+<meta property="og:url" content="https://guidetech.jp/tools/roi-calculator/">
+<meta property="og:image" content="https://guidetech.jp/assets/gt/coast-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","url":"https://guidetech.jp/tools/roi-calculator/","name":"業務自動化の費用対効果シミュレーター","description":"今の作業量と自動化にかかる費用から、削減できる時間と初年度の投資効果を試算します。各項目の初期値は架空の計算例です。","image":"https://guidetech.jp/assets/gt/coast-share.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://guidetech.jp/"},{"@type":"ListItem","position":2,"name":"業務自動化の費用対効果シミュレーター","item":"https://guidetech.jp/tools/roi-calculator/"}]}]}</script>
+<link rel="stylesheet" href="/assets/gt/site.css">
+
+<link rel="stylesheet" href="/assets/gt/studio.css">
+<script defer src="/assets/gt/app.js"></script>
+  <!-- analytics:start -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function(){
+      var stored = null;
+      try { stored = localStorage.getItem('gt-consent'); } catch (e) {}
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: stored === 'granted' ? 'granted' : 'denied',
+        wait_for_update: 500
+      });
+    })();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3S3JEC00N4"></script>
+  <script>
+    gtag('js', new Date());
+    gtag('config', 'G-3S3JEC00N4');
+  </script>
+  <script defer src="/assets/gt/consent-ja.js"></script>
+  <!-- analytics:end -->
+</head>
+<body><header class="site-header">
+    <div class="container header-inner">
+      <a href="/#top" class="brand-logo" aria-label="GuideTech ホーム">
+        <span class="brand-mark">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 12a6 6 0 1 1-2.2-4.6"></path>
+            <line x1="12" y1="12" x2="20" y2="12"></line>
+            <polyline points="16 8 20 12 16 16"></polyline>
+          </svg>
+        </span>
+        <span class="brand-wordmark">Guide<span>Tech</span></span>
+      </a>
+
+      <nav class="header-nav" aria-label="メインナビゲーション" id="navigation"><a href="/service/">サービス</a>
+<a href="/works/">開発事例</a>
+<a href="/pricing/">料金</a>
+<a href="/demo/">デモ</a>
+<a href="/column/">コラム</a>
+<a href="/profile/">運営者情報</a></nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="ダークモード切り替え">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <line x1="12" y1="2" x2="12" y2="4"></line>
+            <line x1="12" y1="20" x2="12" y2="22"></line>
+            <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line>
+            <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
+            <line x1="2" y1="12" x2="4" y2="12"></line>
+            <line x1="20" y1="12" x2="22" y2="12"></line>
+            <line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line>
+            <line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line>
+          </svg>
+        </button>
+        <a class="btn-primary-pill" href="/contact">相談する</a>
+      <button class="menu" aria-label="メニュー" aria-expanded="false" aria-controls="navigation">☰</button></div>
+    </div>
+  </header>
+<main id="top"><div class="intro"><div class="container"><nav aria-label="パンくず"><a href="/">ホーム</a> ／ ROI</nav>
+ <div class="intro-line"><div><div class="cap">ROI</div><h1>業務自動化の費用対効果シミュレーター</h1><p>今の作業量と自動化にかかる費用から、削減できる時間と初年度の投資効果を試算します。各項目の初期値は架空の計算例です。</p></div></div></div></div><div class="detail"><link rel="stylesheet" href="/assets/gt/calc.css"><script src="/assets/gt/calc.js" defer></script><div class="gtc" id="gtc-roi">
+    <div class="gtc-grid">
+      <form class="gtc-fields">
+        <label>1人あたりの作業時間<span><input name="minutes" type="number" inputmode="numeric" value="60" min="0" max="1440" step="1" required>分／日</span></label><label>作業人数<span><input name="people" type="number" inputmode="numeric" value="3" min="0" max="10000" step="1" required>人</span></label><label>月間稼働日数<span><input name="days" type="number" inputmode="numeric" value="20" min="0" max="31" step="1" required>日</span></label><label>時間単価<span><input name="rate" type="number" inputmode="numeric" value="2500" min="0" max="1000000" step="1" required>円</span></label><label>自動化できる割合<span><input name="percent" type="number" inputmode="numeric" value="80" min="0" max="100" step="1" required>％</span></label><label>初期開発費用<span><input name="initial" type="number" inputmode="numeric" value="300000" min="0" max="1000000000" step="1" required>円</span></label><label>月額運用費用<span><input name="running" type="number" inputmode="numeric" value="10000" min="0" max="100000000" step="1" required>円</span></label>
+        <button type="reset" class="gtc-quiet">計算例に戻す</button>
+      </form>
+      <div class="gtc-result" aria-live="polite"></div>
+    </div>
+    <p>削減相当額は、空いた時間を時間単価で換算した価値です。人件費や支出がそのまま減ることを意味しません。</p>
+    <div data-actions><button class="gtc-action" type="button" data-transfer>試算を添えて相談する　→</button><small>この端末で相談文に試算を転記します。送信前に編集できます。</small><div role="status" data-warning></div></div>
+    <details><summary>計算方法と前提</summary>
+      <p>月間作業時間は、1人の作業分数 × 人数 × 稼働日数 ÷ 60。自動化できる割合を掛けて削減時間を求め、時間単価を掛けて金額に換算します。</p>
+      <p>回収期間は初期開発費用 ÷（月間削減相当額 − 月額運用費用）。初年度ROIは（年間削減相当額 − 初年度総費用）÷ 初年度総費用 × 100です。初年度総費用には開発費と12か月分の運用費を含めます。</p>
+      <p>導入直後から毎月同じ効果を得ると仮定します。導入準備や人の確認にかかる費用は入力額に含めてください。表示時だけ金額を円単位に丸めます。</p>
+    </details></div></div><section id="contact" class="band night"><div class="container"><div class="cap">CONTACT</div><h2 class="section-title">どの作業に、時間がかかっていますか？</h2><p>普段使っているツールと、手間に感じることを教えてください。開発者が直接お答えします。</p><a class="go" href="/contact">業務自動化を相談する <span aria-hidden="true">↗</span></a></div></section></main><footer class="end"><div class="container"><div><a href="/" class="word">GuideTech</a><p>AI導入と業務自動化の開発パートナー</p></div><nav aria-label="サイトマップ"><a href="/service/">サービス</a>
+<a href="/works/">開発事例</a>
+<a href="/pricing/">料金</a>
+<a href="/demo/">デモ</a>
+<a href="/column/">コラム</a>
+<a href="/profile/">運営者情報</a>
+<a href="/tools/">無料ツール</a>
+<a href="/flow/">ご依頼の流れ</a>
+<a href="/faq/">よくある質問</a>
+<a href="/contact">お問い合わせ</a>
+<a href="/privacy/">個人情報の取り扱い</a>
+<a href="/japan-partner/">Japan Partner</a></nav><small>© GuideTech</small></div></footer></body></html>

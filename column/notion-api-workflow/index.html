@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notion APIで業務を自動化する方法｜問い合わせをタスクに変える | GuideTech ガイドテック</title>
+<meta name="description" content="フォームの回答をNotionに登録する手順を、受付番号の設計、権限設定、再送時の重複防止まで具体的に解説します。">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://guidetech.jp/column/notion-api-workflow/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Notion APIで業務を自動化する方法｜問い合わせをタスクに変える | GuideTech">
+<meta property="og:description" content="フォームの回答をNotionに登録する手順を、受付番号の設計、権限設定、再送時の重複防止まで具体的に解説します。">
+<meta property="og:url" content="https://guidetech.jp/column/notion-api-workflow/">
+<meta property="og:image" content="https://guidetech.jp/assets/gt/coast-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://guidetech.jp/column/notion-api-workflow/","name":"Notion APIで業務を自動化する方法｜問い合わせをタスクに変える","description":"フォームの回答をNotionに登録する手順を、受付番号の設計、権限設定、再送時の重複防止まで具体的に解説します。","image":"https://guidetech.jp/assets/gt/coast-share.jpg","headline":"Notion APIで業務を自動化する方法｜問い合わせをタスクに変える","author":{"@type":"Organization","name":"GuideTech","url":"https://guidetech.jp/","description":"個人事業の屋号 GuideTech"},"publisher":{"@type":"Organization","name":"GuideTech","url":"https://guidetech.jp/","description":"個人事業の屋号 GuideTech"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://guidetech.jp/"},{"@type":"ListItem","position":2,"name":"コラム","item":"https://guidetech.jp/column/"},{"@type":"ListItem","position":3,"name":"Notion APIで業務を自動化する方法｜問い合わせをタスクに変える","item":"https://guidetech.jp/column/notion-api-workflow/"}]}]}</script>
+<link rel="stylesheet" href="/assets/gt/site.css">
+
+<link rel="stylesheet" href="/assets/gt/studio.css">
+<script defer src="/assets/gt/app.js"></script>
+  <!-- analytics:start -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function(){
+      var stored = null;
+      try { stored = localStorage.getItem('gt-consent'); } catch (e) {}
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: stored === 'granted' ? 'granted' : 'denied',
+        wait_for_update: 500
+      });
+    })();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3S3JEC00N4"></script>
+  <script>
+    gtag('js', new Date());
+    gtag('config', 'G-3S3JEC00N4');
+  </script>
+  <script defer src="/assets/gt/consent-ja.js"></script>
+  <!-- analytics:end -->
+</head>
+<body><header class="site-header">
+    <div class="container header-inner">
+      <a href="/#top" class="brand-logo" aria-label="GuideTech ホーム">
+        <span class="brand-mark">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 12a6 6 0 1 1-2.2-4.6"></path>
+            <line x1="12" y1="12" x2="20" y2="12"></line>
+            <polyline points="16 8 20 12 16 16"></polyline>
+          </svg>
+        </span>
+        <span class="brand-wordmark">Guide<span>Tech</span></span>
+      </a>
+
+      <nav class="header-nav" aria-label="メインナビゲーション" id="navigation"><a href="/service/">サービス</a>
+<a href="/works/">開発事例</a>
+<a href="/pricing/">料金</a>
+<a href="/demo/">デモ</a>
+<a href="/column/">コラム</a>
+<a href="/profile/">運営者情報</a></nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="ダークモード切り替え">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <line x1="12" y1="2" x2="12" y2="4"></line>
+            <line x1="12" y1="20" x2="12" y2="22"></line>
+            <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line>
+            <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
+            <line x1="2" y1="12" x2="4" y2="12"></line>
+            <line x1="20" y1="12" x2="22" y2="12"></line>
+            <line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line>
+            <line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line>
+          </svg>
+        </button>
+        <a class="btn-primary-pill" href="/contact">相談する</a>
+      <button class="menu" aria-label="メニュー" aria-expanded="false" aria-controls="navigation">☰</button></div>
+    </div>
+  </header>
+<main id="top"><div class="intro"><div class="container"><nav aria-label="パンくず"><a href="/">ホーム</a> ／ <a href="/column/">コラム</a> ／ 業務自動化</nav>
+ <div class="intro-line"><div><div class="cap">業務自動化</div><h1>Notion APIで業務を自動化する方法｜問い合わせをタスクに変える</h1><p>フォームの回答をNotionに登録する手順を、受付番号の設計、権限設定、再送時の重複防止まで具体的に解説します。</p></div></div></div></div><div class="detail"><small class="draft">プレビュー用原稿・公開前確認中</small><article><p>フォームの回答をNotionに転記しているなら、まず「新しい問い合わせを未対応の一覧に入れる」ところまで自動化します。担当者の決定や納期の約束は、登録内容を見てから行えます。</p>
+<h2>先にNotionで見本を1件作る</h2>
+<p>架空の問い合わせ「資料を再送してほしい」を登録して、対応に必要な項目を決めます。たとえば件名はタイトル型、受付番号はテキスト型、状態はステータス型です。受付番号が「0007」なら、先頭のゼロを残すため文字列として扱います。</p>
+<h2>連携の手順</h2>
+<ol><li>Notionで連携用の接続を作り、対象のデータベースにアクセスを許可します。検索用の読み取りと、ページ作成用の挿入権限を確認します。</li>
+<li>連携先のデータソースIDとプロパティの名前・型を確認します。接続用のトークンはサーバー側に保管します。</li>
+<li>回答の受付番号でデータソースを検索します。未登録なら、親に <code>data_source_id</code> を指定してページを作成します。</li>
+<li>作成結果のページIDを元の受付記録に保存します。再実行したら登録済みのページを開けるようにします。</li></ol>
+<h2>二重登録を防ぐテスト</h2>
+<p>同じ受付番号を2回、次に同じ件名で別番号を1回送ります。期待する結果は合計2件です。同時実行では、両方が検索結果ゼロと判定する場合があります。受付番号を一意に管理できる台帳を用意するか、処理を順番に実行してください。</p>
+<h2>よくある質問</h2><h3>過去の回答もまとめて照合できますか？</h3><p>検索結果の has_more が真なら、next_cursor を次のリクエストの start_cursor に渡して続きを取得します。最初の一覧だけで未登録と判断しないようにします。</p>
+<h2>参考資料</h2><ul><li><a href="https://developers.notion.com/reference/query-a-data-source">Notion公式｜データソースの検索 ↗</a></li><li><a href="https://developers.notion.com/reference/post-page">Notion公式｜ページの作成 ↗</a></li></ul></article><p>執筆　GuideTech</p><a class="go" href="/service/automation/">業務自動化・システム連携 <span aria-hidden="true">↗</span></a><h2>関連する記事</h2><a  class="row" href="/column/automation-outsourcing-cost/"><div><strong>業務自動化の外注費はいくら？ 月末の請求処理から予算を逆算する</strong><p>外注費の判断には、初期費用に運用費と社内の確認時間を加えます。月末の請求処理を例に、見積もりを頼む前に自社で計算できる予算の上限を紹介します。</p></div><span aria-hidden="true">↗</span></a><a  class="row" href="/column/gas-outsourcing/"><div><strong>GAS開発の外注費を左右する条件と、依頼書の書き方</strong><p>Google Apps Script（GAS）の開発費は、連携先の数に加え、権限設定や失敗後の再実行方法でも変わります。スプレッドシートの集計と通知を例に、依頼書を組み立てます。</p></div><span aria-hidden="true">↗</span></a></div><section id="contact" class="band night"><div class="container"><div class="cap">CONTACT</div><h2 class="section-title">どの作業に、時間がかかっていますか？</h2><p>普段使っているツールと、手間に感じることを教えてください。開発者が直接お答えします。</p><a class="go" href="/contact?topic=automation">業務自動化を相談する <span aria-hidden="true">↗</span></a></div></section></main><footer class="end"><div class="container"><div><a href="/" class="word">GuideTech</a><p>AI導入と業務自動化の開発パートナー</p></div><nav aria-label="サイトマップ"><a href="/service/">サービス</a>
+<a href="/works/">開発事例</a>
+<a href="/pricing/">料金</a>
+<a href="/demo/">デモ</a>
+<a href="/column/">コラム</a>
+<a href="/profile/">運営者情報</a>
+<a href="/tools/">無料ツール</a>
+<a href="/flow/">ご依頼の流れ</a>
+<a href="/faq/">よくある質問</a>
+<a href="/contact">お問い合わせ</a>
+<a href="/privacy/">個人情報の取り扱い</a>
+<a href="/japan-partner/">Japan Partner</a></nav><small>© GuideTech</small></div></footer></body></html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>業務自動化の外注費はいくら？ 月末の請求処理から予算を逆算する | GuideTech ガイドテック</title>
+<meta name="description" content="外注費の判断には、初期費用に運用費と社内の確認時間を加えます。月末の請求処理を例に、見積もりを頼む前に自社で計算できる予算の上限を紹介します。">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://guidetech.jp/column/automation-outsourcing-cost/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="業務自動化の外注費はいくら？ 月末の請求処理から予算を逆算する | GuideTech">
+<meta property="og:description" content="外注費の判断には、初期費用に運用費と社内の確認時間を加えます。月末の請求処理を例に、見積もりを頼む前に自社で計算できる予算の上限を紹介します。">
+<meta property="og:url" content="https://guidetech.jp/column/automation-outsourcing-cost/">
+<meta property="og:image" content="https://guidetech.jp/assets/gt/coast-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://guidetech.jp/column/automation-outsourcing-cost/","name":"業務自動化の外注費はいくら？ 月末の請求処理から予算を逆算する","description":"外注費の判断には、初期費用に運用費と社内の確認時間を加えます。月末の請求処理を例に、見積もりを頼む前に自社で計算できる予算の上限を紹介します。","image":"https://guidetech.jp/assets/gt/coast-share.jpg","headline":"業務自動化の外注費はいくら？ 月末の請求処理から予算を逆算する","author":{"@type":"Organization","name":"GuideTech","url":"https://guidetech.jp/","description":"個人事業の屋号 GuideTech"},"publisher":{"@type":"Organization","name":"GuideTech","url":"https://guidetech.jp/","description":"個人事業の屋号 GuideTech"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://guidetech.jp/"},{"@type":"ListItem","position":2,"name":"コラム","item":"https://guidetech.jp/column/"},{"@type":"ListItem","position":3,"name":"業務自動化の外注費はいくら？ 月末の請求処理から予算を逆算する","item":"https://guidetech.jp/column/automation-outsourcing-cost/"}]}]}</script>
+<link rel="stylesheet" href="/assets/gt/site.css">
+
+<link rel="stylesheet" href="/assets/gt/studio.css">
+<script defer src="/assets/gt/app.js"></script>
+  <!-- analytics:start -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function(){
+      var stored = null;
+      try { stored = localStorage.getItem('gt-consent'); } catch (e) {}
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: stored === 'granted' ? 'granted' : 'denied',
+        wait_for_update: 500
+      });
+    })();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3S3JEC00N4"></script>
+  <script>
+    gtag('js', new Date());
+    gtag('config', 'G-3S3JEC00N4');
+  </script>
+  <script defer src="/assets/gt/consent-ja.js"></script>
+  <!-- analytics:end -->
+</head>
+<body><header class="site-header">
+    <div class="container header-inner">
+      <a href="/#top" class="brand-logo" aria-label="GuideTech ホーム">
+        <span class="brand-mark">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 12a6 6 0 1 1-2.2-4.6"></path>
+            <line x1="12" y1="12" x2="20" y2="12"></line>
+            <polyline points="16 8 20 12 16 16"></polyline>
+          </svg>
+        </span>
+        <span class="brand-wordmark">Guide<span>Tech</span></span>
+      </a>
+
+      <nav class="header-nav" aria-label="メインナビゲーション" id="navigation"><a href="/service/">サービス</a>
+<a href="/works/">開発事例</a>
+<a href="/pricing/">料金</a>
+<a href="/demo/">デモ</a>
+<a href="/column/">コラム</a>
+<a href="/profile/">運営者情報</a></nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="ダークモード切り替え">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <line x1="12" y1="2" x2="12" y2="4"></line>
+            <line x1="12" y1="20" x2="12" y2="22"></line>
+            <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line>
+            <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
+            <line x1="2" y1="12" x2="4" y2="12"></line>
+            <line x1="20" y1="12" x2="22" y2="12"></line>
+            <line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line>
+            <line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line>
+          </svg>
+        </button>
+        <a class="btn-primary-pill" href="/contact">相談する</a>
+      <button class="menu" aria-label="メニュー" aria-expanded="false" aria-controls="navigation">☰</button></div>
+    </div>
+  </header>
+<main id="top"><div class="intro"><div class="container"><nav aria-label="パンくず"><a href="/">ホーム</a> ／ <a href="/column/">コラム</a> ／ 業務自動化</nav>
+ <div class="intro-line"><div><div class="cap">業務自動化</div><h1>業務自動化の外注費はいくら？ 月末の請求処理から予算を逆算する</h1><p>外注費の判断には、初期費用に運用費と社内の確認時間を加えます。月末の請求処理を例に、見積もりを頼む前に自社で計算できる予算の上限を紹介します。</p></div></div></div></div><div class="detail"><small class="draft">プレビュー用原稿・公開前確認中</small><article><h2>請求書を作る仕事を三つに分ける</h2>
+<p>同じ「請求書の自動化」でも、売上表からの転記、税額の確認、取引先へのメール送信では必要な仕組みが異なります。まず、月末の担当者に最後の一件をどう処理したか再現してもらいましょう。途中で開いたファイルや、他の人に確認した箇所も記録します。</p>
+<div style="overflow-x:auto"><table class="company-table"><thead><tr><th scope="col">依頼範囲</th><th scope="col">納品時の確認項目</th></tr></thead><tbody><tr><td>転記と帳票作成</td><td>見本と同じ金額・書式で出力できる</td></tr><tr><td>金額の照合</td><td>不一致の行を一覧で確認できる</td></tr><tr><td>取引先への送信</td><td>承認前は送らず、再実行しても二重送信しない</td></tr></tbody></table></div>
+<h2>12か月で回収するならいくらまでか</h2>
+<p>月100件、1件12分の作業を、導入後は確認を含めて3分で処理できると仮定します。減るのは月900分、つまり15時間。社内で1時間を2,500円と評価すれば、月37,500円分の時間が生まれます。</p>
+<p>毎月の利用料と保守費が合計5,000円なら、12か月分の正味の時間価値は（37,500円 − 5,000円）× 12 ＝ 390,000円です。さらに社内の移行作業が8時間かかるなら、外注費に充てられる上限は37万円です。</p>
+<p>これは架空の業務条件から計算した判断例です。発注相場を示す金額ではありません。固定給が変わらない場合、削減時間をどの仕事に振り向けるかも決めておきます。</p>
+<h2>見積書で追加費用を見つける</h2>
+<ol><li>通常の帳票と、値引きなどの例外がある帳票を匿名化して渡す。</li><li>見積書を初期開発、毎月の利用料、変更時の作業費に分けてもらう。</li><li>書式変更や連携先の仕様変更が保守に含まれるかを確認する。</li></ol>
+<p>予算を超えたら、送信は人の手に残し、転記と照合だけで再見積もりを取る方法があります。<a class="more" href="/tools/roi-calculator/">費用対効果を自社の数字で試算する</a></p>
+<h2>よくある質問</h2><h3>繁忙期と閑散期で件数が違うときは？</h3><p>直近12か月の実績を合計して年間の時間価値を求め、月額費は利用する月数分を差し引きます。繁忙月だけを12倍すると過大評価になりがちです。</p><h2>参考資料</h2><p><a class="more" href="https://www.ipa.go.jp/digital/model/model20201222.html">IPA「情報システム・モデル取引・契約書」 ↗</a></p></article><p>執筆　GuideTech</p><a class="go" href="/service/automation/">業務自動化・システム連携 <span aria-hidden="true">↗</span></a><h2>関連する記事</h2><a  class="row" href="/column/gas-outsourcing/"><div><strong>GAS開発の外注費を左右する条件と、依頼書の書き方</strong><p>Google Apps Script（GAS）の開発費は、連携先の数に加え、権限設定や失敗後の再実行方法でも変わります。スプレッドシートの集計と通知を例に、依頼書を組み立てます。</p></div><span aria-hidden="true">↗</span></a><a  class="row" href="/column/excel-automation/"><div><strong>Excel業務の自動化を依頼する方法。月次集計で選ぶ三つの手段</strong><p>複数のCSVをまとめるならPower Query、既存のデスクトップ操作を再現するならVBA、クラウド上の連携ならOffice スクリプトが候補です。実際にファイルを扱う人と場所から選びます。</p></div><span aria-hidden="true">↗</span></a></div><section id="contact" class="band night"><div class="container"><div class="cap">CONTACT</div><h2 class="section-title">どの作業に、時間がかかっていますか？</h2><p>普段使っているツールと、手間に感じることを教えてください。開発者が直接お答えします。</p><a class="go" href="/contact?topic=automation">業務自動化を相談する <span aria-hidden="true">↗</span></a></div></section></main><footer class="end"><div class="container"><div><a href="/" class="word">GuideTech</a><p>AI導入と業務自動化の開発パートナー</p></div><nav aria-label="サイトマップ"><a href="/service/">サービス</a>
+<a href="/works/">開発事例</a>
+<a href="/pricing/">料金</a>
+<a href="/demo/">デモ</a>
+<a href="/column/">コラム</a>
+<a href="/profile/">運営者情報</a>
+<a href="/tools/">無料ツール</a>
+<a href="/flow/">ご依頼の流れ</a>
+<a href="/faq/">よくある質問</a>
+<a href="/contact">お問い合わせ</a>
+<a href="/privacy/">個人情報の取り扱い</a>
+<a href="/japan-partner/">Japan Partner</a></nav><small>© GuideTech</small></div></footer></body></html>

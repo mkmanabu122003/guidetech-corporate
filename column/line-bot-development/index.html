@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LINE Bot開発の費用と依頼の流れ。返信とリマインドを分けて考える | GuideTech ガイドテック</title>
+<meta name="description" content="LINE Botの予算を立てるときは、開発費、LINE公式アカウントの料金、サーバー費、外部サービス利用料を分けます。予約確認と前日通知の例で計算の手順を見てみましょう。">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://guidetech.jp/column/line-bot-development/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LINE Bot開発の費用と依頼の流れ。返信とリマインドを分けて考える | GuideTech">
+<meta property="og:description" content="LINE Botの予算を立てるときは、開発費、LINE公式アカウントの料金、サーバー費、外部サービス利用料を分けます。予約確認と前日通知の例で計算の手順を見てみましょう。">
+<meta property="og:url" content="https://guidetech.jp/column/line-bot-development/">
+<meta property="og:image" content="https://guidetech.jp/assets/gt/coast-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://guidetech.jp/column/line-bot-development/","name":"LINE Bot開発の費用と依頼の流れ。返信とリマインドを分けて考える","description":"LINE Botの予算を立てるときは、開発費、LINE公式アカウントの料金、サーバー費、外部サービス利用料を分けます。予約確認と前日通知の例で計算の手順を見てみましょう。","image":"https://guidetech.jp/assets/gt/coast-share.jpg","headline":"LINE Bot開発の費用と依頼の流れ。返信とリマインドを分けて考える","author":{"@type":"Organization","name":"GuideTech","url":"https://guidetech.jp/","description":"個人事業の屋号 GuideTech"},"publisher":{"@type":"Organization","name":"GuideTech","url":"https://guidetech.jp/","description":"個人事業の屋号 GuideTech"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://guidetech.jp/"},{"@type":"ListItem","position":2,"name":"コラム","item":"https://guidetech.jp/column/"},{"@type":"ListItem","position":3,"name":"LINE Bot開発の費用と依頼の流れ。返信とリマインドを分けて考える","item":"https://guidetech.jp/column/line-bot-development/"}]}]}</script>
+<link rel="stylesheet" href="/assets/gt/site.css">
+
+<link rel="stylesheet" href="/assets/gt/studio.css">
+<script defer src="/assets/gt/app.js"></script>
+  <!-- analytics:start -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function(){
+      var stored = null;
+      try { stored = localStorage.getItem('gt-consent'); } catch (e) {}
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: stored === 'granted' ? 'granted' : 'denied',
+        wait_for_update: 500
+      });
+    })();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3S3JEC00N4"></script>
+  <script>
+    gtag('js', new Date());
+    gtag('config', 'G-3S3JEC00N4');
+  </script>
+  <script defer src="/assets/gt/consent-ja.js"></script>
+  <!-- analytics:end -->
+</head>
+<body><header class="site-header">
+    <div class="container header-inner">
+      <a href="/#top" class="brand-logo" aria-label="GuideTech ホーム">
+        <span class="brand-mark">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 12a6 6 0 1 1-2.2-4.6"></path>
+            <line x1="12" y1="12" x2="20" y2="12"></line>
+            <polyline points="16 8 20 12 16 16"></polyline>
+          </svg>
+        </span>
+        <span class="brand-wordmark">Guide<span>Tech</span></span>
+      </a>
+
+      <nav class="header-nav" aria-label="メインナビゲーション" id="navigation"><a href="/service/">サービス</a>
+<a href="/works/">開発事例</a>
+<a href="/pricing/">料金</a>
+<a href="/demo/">デモ</a>
+<a href="/column/">コラム</a>
+<a href="/profile/">運営者情報</a></nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="ダークモード切り替え">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <line x1="12" y1="2" x2="12" y2="4"></line>
+            <line x1="12" y1="20" x2="12" y2="22"></line>
+            <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line>
+            <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
+            <line x1="2" y1="12" x2="4" y2="12"></line>
+            <line x1="20" y1="12" x2="22" y2="12"></line>
+            <line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line>
+            <line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line>
+          </svg>
+        </button>
+        <a class="btn-primary-pill" href="/contact">相談する</a>
+      <button class="menu" aria-label="メニュー" aria-expanded="false" aria-controls="navigation">☰</button></div>
+    </div>
+  </header>
+<main id="top"><div class="intro"><div class="container"><nav aria-label="パンくず"><a href="/">ホーム</a> ／ <a href="/column/">コラム</a> ／ システム開発</nav>
+ <div class="intro-line"><div><div class="cap">システム開発</div><h1>LINE Bot開発の費用と依頼の流れ。返信とリマインドを分けて考える</h1><p>LINE Botの予算を立てるときは、開発費、LINE公式アカウントの料金、サーバー費、外部サービス利用料を分けます。予約確認と前日通知の例で計算の手順を見てみましょう。</p></div></div></div></div><div class="detail"><small class="draft">プレビュー用原稿・公開前確認中</small><article><h2>「質問への返信」と「前日の通知」で何が変わるか</h2>
+<p>利用者のメッセージに対してMessaging APIの応答メッセージで返す場合、その応答はプランの通数に含まれません。予約の前日にシステムからプッシュメッセージを送る場合は通数に含まれます。</p>
+<p>月に300件の予約について各1人に前日通知を送り、うち50人にもう一度変更通知を送るとします。すべて届くと仮定した場合は350通です。ほかの一斉配信なども加えて、公式アカウントの契約プランと照らし合わせてください。</p>
+<h2>依頼書に入れる項目</h2>
+<div style="overflow-x:auto"><table class="company-table"><thead><tr><th scope="col">やりたいこと</th><th scope="col">開発者に伝える条件</th></tr></thead><tbody><tr><td>営業時間の案内</td><td>祝日や臨時休業の更新方法</td></tr><tr><td>予約内容の確認</td><td>本人と予約を結び付ける方法</td></tr><tr><td>前日通知</td><td>送る時刻、キャンセル済みの除外条件</td></tr><tr><td>有人対応</td><td>担当者への通知先、自動応答を止める条件</td></tr></tbody></table></div>
+<h2>試作から公開まで</h2>
+<ol><li>架空の予約で会話の流れを作り、自由入力が必要な箇所を絞る。</li><li>テスト用アカウントでWebhookの署名検証と、予約変更後の通知内容を確認する。</li><li>通知を停止する手順、失敗時の確認先、月間通数の管理者を決める。</li></ol>
+<p>予約の自動変更まで含めると、変更前の枠を戻す処理や満席時の案内も必要になります。まず案内と通知だけの見積もりを取り、変更機能の追加費用を確認すると判断しやすくなります。</p>
+<h2>よくある質問</h2><h3>一つの通知に文章と画像を含めると2通ですか？</h3><p>一度の送信リクエストに複数のメッセージオブジェクトを含めた場合、通数はオブジェクトの個数ではなく送信対象の人数で決まります。</p><h2>参考資料</h2><p><a class="more" href="https://developers.line.biz/ja/docs/messaging-api/pricing/">LINE Developers「Messaging APIの料金」 ↗</a></p><p><a class="more" href="https://developers.line.biz/ja/docs/messaging-api/verify-webhook-signature/">LINE Developers「Webhookの署名を検証する」 ↗</a></p></article><p>執筆　GuideTech</p><a class="go" href="/service/development/">Webアプリ・業務システム開発 <span aria-hidden="true">↗</span></a><h2>関連する記事</h2><a  class="row" href="/column/small-system-budget/"><div><strong>小規模な業務システムの開発費用と相場を比較する見積もり表</strong><p>小規模なシステムでも、画面数だけでは開発費を比較できません。予約管理を例に、移行費や運用費まで含めて初年度にいくら必要かを整理します。</p></div><span aria-hidden="true">↗</span></a><a  class="row" href="/column/line-ai-handoff/"><div><strong>LINEと生成AIを連携する方法｜予約の問い合わせを有人対応につなぐ</strong><p>LINE公式アカウントで営業時間の案内と予約相談を分ける例です。Webhook受信、二重返信の防止、引き継ぎを説明します。</p></div><span aria-hidden="true">↗</span></a></div><section id="contact" class="band night"><div class="container"><div class="cap">CONTACT</div><h2 class="section-title">どの作業に、時間がかかっていますか？</h2><p>普段使っているツールと、手間に感じることを教えてください。開発者が直接お答えします。</p><a class="go" href="/contact?topic=development">業務自動化を相談する <span aria-hidden="true">↗</span></a></div></section></main><footer class="end"><div class="container"><div><a href="/" class="word">GuideTech</a><p>AI導入と業務自動化の開発パートナー</p></div><nav aria-label="サイトマップ"><a href="/service/">サービス</a>
+<a href="/works/">開発事例</a>
+<a href="/pricing/">料金</a>
+<a href="/demo/">デモ</a>
+<a href="/column/">コラム</a>
+<a href="/profile/">運営者情報</a>
+<a href="/tools/">無料ツール</a>
+<a href="/flow/">ご依頼の流れ</a>
+<a href="/faq/">よくある質問</a>
+<a href="/contact">お問い合わせ</a>
+<a href="/privacy/">個人情報の取り扱い</a>
+<a href="/japan-partner/">Japan Partner</a></nav><small>© GuideTech</small></div></footer></body></html>
