@@ -1,27 +1,5 @@
 (()=>{
  const $=id=>document.getElementById(id);
- const machine=document.querySelector('.machine');
- const stages=['注文メールとPDFを受信','AIで注文番号・品名・数量を抽出','Excelに登録','Slackに確認依頼を通知'];
- let step=0, timer;
- function display(){
-   const phase=step%4;
-   $('runevent').textContent=step===20?'照合完了・要確認3件':(Math.floor(step/4)+1)+' / 5 組　'+stages[phase];
-   $('runcount').textContent=Math.floor(step/4)*24+' / 120 件';
-   $('flowmeter').value=step;
-   machine.querySelectorAll('.station').forEach((node,i)=>node.classList.toggle('lit',step<20&&Math.max(0,i-1)===phase));
- }
- function play(active){
-   clearInterval(timer);timer=null;
-   machine.classList.toggle('stopped',!active);
-   $('pauseflow').textContent=active?'Ⅱ　停止':'▷　再生';
-   if(active) timer=setInterval(()=>{step=(step+1)%21;display()},1250);
- }
- const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- if(reduced.matches) step=20;
- display();play(!reduced.matches);
- reduced.onchange=()=>play(!reduced.matches);
- $('pauseflow').onclick=()=>play(!timer);
-
  const examples=[$('routine').value,'PDFの請求書を読み、金額と支払期日をスプレッドシートに転記したい。','問い合わせメールを分類して返信案を作り、Slackで担当に通知したい。','複数のCSVの重複を削除し、Excelで月別に売上を集計したい。','録音から議事録を作成し、Notionにタスクを登録したい。'];
  const plans=JSON.parse($('plans').textContent);
  const recipes=[

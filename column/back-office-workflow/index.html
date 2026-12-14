@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="/assets/gt/studio.css">
 <link rel="stylesheet" href="/assets/gt/desk.css">
 <script defer src="/assets/gt/app.js"></script>
+<link rel="stylesheet" href="/assets/gt/strategy.css">
   <!-- analytics:start -->
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -54,10 +55,10 @@
         <span class="brand-wordmark">Guide<span>Tech</span></span>
       </a>
 
-      <nav class="header-nav" aria-label="メインナビゲーション" id="navigation"><a href="/service/">サービス</a>
-<a href="/works/">開発事例</a>
+      <nav class="header-nav" aria-label="メインナビゲーション" id="navigation"><a href="/solutions/">課題から探す</a>
+<a href="/service/">サービス</a>
+<a href="/works/">実践記録</a>
 <a href="/pricing/">料金</a>
-<a href="/demo/">デモ</a>
 <a href="/column/">コラム</a>
 <a href="/profile/">運営者情報</a></nav>
 
@@ -79,23 +80,25 @@
       <button class="menu" aria-label="メニュー" aria-expanded="false" aria-controls="navigation">☰</button></div>
     </div>
   </header>
-<main id="top"><div class="intro"><div class="container"><nav aria-label="パンくず"><a href="/">ホーム</a> ／ <a href="/column/">コラム</a> ／ 業務自動化</nav>
- <div class="intro-line"><div><div class="cap">業務自動化</div><h1>バックオフィス業務の自動化事例｜申請から承認、帳票出力まで</h1><p>経費精算を例に、申請の不備、差し戻し、二重出力まで扱える業務フローと運用テストの作り方を説明します。</p></div></div></div></div><div class="detail"><small class="draft">プレビュー用原稿・公開前確認中</small><article><p>経費精算が滞る原因が記入漏れなら、承認者への通知を増やすより、入力時の不備を減らす方が先です。ここでは架空の交通費精算を使い、どの時点で何を自動化するかを考えます。</p>
-<h2>申請番号で履歴をつなぐ</h2>
+<main id="top"><div class="intro"><div class="container"><nav aria-label="パンくず"><a href="/">ホーム</a> ／ <a href="/column/">コラム</a> ／ 日々の業務改善</nav>
+ <div class="intro-line"><div><div class="cap">日々の業務改善</div><h1>バックオフィス業務の自動化事例｜申請から承認、帳票出力まで</h1><p>経費精算を例に、申請の不備、差し戻し、二重出力まで扱える業務フローと運用テストの作り方を説明します。</p></div></div></div></div><div class="detail"><article><small class="draft">プレビュー用原稿・公開前確認中</small><nav class="contents"><b>この記事の内容</b><a href="#part0">申請番号で履歴をつなぐ</a><a href="#part1">状態ごとに許可する処理を決める</a><a href="#part2">運用テストの例</a><a href="#part3">よくある質問</a><a href="#part4">参考資料</a></nav><p>経費精算が滞る原因が記入漏れなら、承認者への通知を増やすより、入力時の不備を減らす方が先です。ここでは架空の交通費精算を使い、どの時点で何を自動化するかを考えます。</p>
+<h2 id="part0">申請番号で履歴をつなぐ</h2>
 <p>台帳に申請番号、利用日、区間、金額、承認者、状態、版番号を持たせます。差し戻しのたびに新規申請が増えると集計しづらいため、申請番号は同じまま版番号を増やし、過去の内容も別に残します。</p>
-<h2>状態ごとに許可する処理を決める</h2>
+<h2 id="part1">状態ごとに許可する処理を決める</h2>
 <ol><li>受付時は必須項目と金額の形式を確認します。同じ日付・区間・金額の申請があれば、重複の候補として担当者に示します。</li>
 <li>承認待ちになったら、確認先へのリンクを承認者へ通知します。差し戻した場合は理由を申請者に返します。</li>
 <li>承認済みの最新版だけを会計向けに出力します。出力した申請番号と版番号を記録し、同じ処理をやり直しても集計額が増えないようにします。</li></ol>
-<h2>運用テストの例</h2>
+<h2 id="part2">運用テストの例</h2>
 <p>往復で同じ金額の利用があった場合は、重複候補を自動削除すると片道分が消えます。実際に往復したケースと誤って2回送信したケースを試し、どちらも人が判断できることを確認します。申請者以外の明細が不用意に見えないかも別の権限で試します。</p>
-<h2>よくある質問</h2><h3>集計を自動化すれば証憑を破棄できますか？</h3><p>集計と証憑の保存は別の要件です。取引の種類や受領方法に応じて、国税庁の案内や専門家に必要な保存方法を確認してください。</p>
-<h2>参考資料</h2><ul><li><a href="https://www.nta.go.jp/law/joho-zeikaishaku/sonota/jirei/index.htm">国税庁｜電子帳簿保存法関係 ↗</a></li><li><a href="https://www.ipa.go.jp/security/guide/sme/about.html">IPA｜中小企業の情報セキュリティ対策ガイドライン ↗</a></li></ul></article><p>執筆　GuideTech</p><a class="go" href="/service/automation/">業務自動化・システム連携 <span aria-hidden="true">↗</span></a><h2>関連する記事</h2><a  class="row" href="/column/automation-outsourcing-cost/"><div><strong>業務自動化の外注費はいくら？ 月末の請求処理から予算を逆算する</strong><p>外注費の判断には、初期費用に運用費と社内の確認時間を加えます。月末の請求処理を例に、見積もりを頼む前に自社で計算できる予算の上限を紹介します。</p></div><span aria-hidden="true">↗</span></a><a  class="row" href="/column/gas-outsourcing/"><div><strong>GAS開発の外注費を左右する条件と、依頼書の書き方</strong><p>Google Apps Script（GAS）の開発費は、連携先の数に加え、権限設定や失敗後の再実行方法でも変わります。スプレッドシートの集計と通知を例に、依頼書を組み立てます。</p></div><span aria-hidden="true">↗</span></a></div><section id="contact" class="band night"><div class="container"><div class="cap">CONTACT</div><h2 class="section-title">どの作業に、時間がかかっていますか？</h2><p>普段使っているツールと、手間に感じることを教えてください。開発者が直接お答えします。</p><a class="go" href="/contact?topic=automation">業務自動化を相談する <span aria-hidden="true">↗</span></a></div></section></main><footer class="end"><div class="container"><div><a href="/" class="word">GuideTech</a><p>AI導入と業務自動化の開発パートナー</p></div><nav aria-label="サイトマップ"><a href="/service/">サービス</a>
-<a href="/works/">開発事例</a>
+<h2 id="part3">よくある質問</h2><h3>集計を自動化すれば証憑を破棄できますか？</h3><p>集計と証憑の保存は別の要件です。取引の種類や受領方法に応じて、国税庁の案内や専門家に必要な保存方法を確認してください。</p>
+<h2 id="part4">参考資料</h2><ul><li><a href="https://www.nta.go.jp/law/joho-zeikaishaku/sonota/jirei/index.htm">国税庁｜電子帳簿保存法関係 ↗</a></li><li><a href="https://www.ipa.go.jp/security/guide/sme/about.html">IPA｜中小企業の情報セキュリティ対策ガイドライン ↗</a></li></ul><aside class="takeaway"><small>開発者の視点</small><strong>承認後の変更を試す</strong><p>承認された金額が書き換わったら、帳票を出す前に再承認へ戻します。誰が変更したかに加え、承認時点の値を記録できるか確かめます。</p><a href="/demo/orders/">例外処理と記録を試す　→</a></aside><p>執筆　GuideTech</p><a class="go" href="/service/automation/">関連サービスを見る <span aria-hidden="true">↗</span></a></article><h2>同じテーマの記事</h2><a  class="row" href="/column/excel-automation/"><div><strong>Excel業務の自動化を依頼する方法。月次集計で選ぶ三つの手段</strong><p>複数のCSVをまとめるならPower Query、既存のデスクトップ操作を再現するならVBA、クラウド上の連携ならOffice スクリプトが候補です。実際にファイルを扱う人と場所から選びます。</p></div><span aria-hidden="true">↗</span></a><a  class="row" href="/column/invoice-automation/"><div><strong>請求書作成を自動化する方法。Excelの書式を残して転記を減らす</strong><p>現在の書式を維持したい場合は、入力用の売上表と出力用の請求書を分けます。月末にまとめて処理するときの集計、照合、再発行の手順を紹介します。</p></div><span aria-hidden="true">↗</span></a></div><section id="contact" class="band night"><div class="container"><div class="cap">CONTACT</div><h2 class="section-title">今、事業で変えたいことは何ですか？</h2><p>集客を増やしたい、営業を続けたい、作業を減らしたい。いまの状況から開発者と一緒に整理できます。</p><a class="go" href="/contact?topic=automation">事業の課題を相談する <span aria-hidden="true">↗</span></a></div></section></main><footer class="end"><div class="container"><div><a href="/" class="word">GuideTech</a><p>集客・営業・業務改善を支えるAIとシステム開発</p></div><nav aria-label="サイトマップ"><a href="/solutions/">課題から探す</a>
+<a href="/service/">サービス</a>
+<a href="/works/">実践記録</a>
 <a href="/pricing/">料金</a>
-<a href="/demo/">デモ</a>
 <a href="/column/">コラム</a>
 <a href="/profile/">運営者情報</a>
+<a href="/industry/">業界別のご提案</a>
+<a href="/demo/">体験デモ</a>
 <a href="/tools/">無料ツール</a>
 <a href="/flow/">ご依頼の流れ</a>
 <a href="/faq/">よくある質問</a>

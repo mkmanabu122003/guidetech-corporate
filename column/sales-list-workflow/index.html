@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="/assets/gt/studio.css">
 <link rel="stylesheet" href="/assets/gt/desk.css">
 <script defer src="/assets/gt/app.js"></script>
+<link rel="stylesheet" href="/assets/gt/strategy.css">
   <!-- analytics:start -->
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -54,10 +55,10 @@
         <span class="brand-wordmark">Guide<span>Tech</span></span>
       </a>
 
-      <nav class="header-nav" aria-label="メインナビゲーション" id="navigation"><a href="/service/">サービス</a>
-<a href="/works/">開発事例</a>
+      <nav class="header-nav" aria-label="メインナビゲーション" id="navigation"><a href="/solutions/">課題から探す</a>
+<a href="/service/">サービス</a>
+<a href="/works/">実践記録</a>
 <a href="/pricing/">料金</a>
-<a href="/demo/">デモ</a>
 <a href="/column/">コラム</a>
 <a href="/profile/">運営者情報</a></nav>
 
@@ -79,21 +80,23 @@
       <button class="menu" aria-label="メニュー" aria-expanded="false" aria-controls="navigation">☰</button></div>
     </div>
   </header>
-<main id="top"><div class="intro"><div class="container"><nav aria-label="パンくず"><a href="/">ホーム</a> ／ <a href="/column/">コラム</a> ／ 業務自動化</nav>
- <div class="intro-line"><div><div class="cap">業務自動化</div><h1>営業リスト作成を効率化する方法。重複整理から担当者の割り当てまで</h1><p>手元にある展示会の名刺データや問い合わせ履歴を整えるだけでも、二重連絡や担当者探しの手間を減らせます。利用目的を確認できるデータから、作業の順番を決めましょう。</p></div></div></div></div><div class="detail"><small class="draft">プレビュー用原稿・公開前確認中</small><article><h2>最初に連絡対象を定義する</h2>
+<main id="top"><div class="intro"><div class="container"><nav aria-label="パンくず"><a href="/">ホーム</a> ／ <a href="/column/">コラム</a> ／ 集客・営業</nav>
+ <div class="intro-line"><div><div class="cap">集客・営業</div><h1>営業リスト作成を効率化する方法。重複整理から担当者の割り当てまで</h1><p>手元にある展示会の名刺データや問い合わせ履歴を整えるだけでも、二重連絡や担当者探しの手間を減らせます。利用目的を確認できるデータから、作業の順番を決めましょう。</p></div></div></div></div><div class="detail"><article><small class="draft">プレビュー用原稿・公開前確認中</small><nav class="contents"><b>この記事の内容</b><a href="#part0">最初に連絡対象を定義する</a><a href="#part1">同一企業と同一人物を分ける</a><a href="#part2">まずは候補リストの作成までを自動化する</a><a href="#part3">よくある質問</a><a href="#part4">参考資料</a></nav><h2 id="part0">最初に連絡対象を定義する</h2>
 <p>たとえば、展示会で製品説明を希望した人を営業担当者へ引き継ぐケースです。名刺を受け取った全員を同じ扱いにすると、既に商談中の相手や配信停止を申し出た人まで混ざるおそれがあります。取得経緯と案内できる範囲を確認できる記録を用意します。</p>
-<h2>同一企業と同一人物を分ける</h2>
+<h2 id="part1">同一企業と同一人物を分ける</h2>
 <div style="overflow-x:auto"><table class="company-table"><thead><tr><th scope="col">見つかった組み合わせ</th><th scope="col">処理例</th></tr></thead><tbody><tr><td>同じ顧客IDで連絡先も一致</td><td>過去の対応履歴に今回の接点を追加</td></tr><tr><td>同じ会社名で担当者が違う</td><td>企業に複数の担当者をひも付ける</td></tr><tr><td>同じ代表メールで氏名が違う</td><td>共有アドレスの可能性があるため確認待ち</td></tr><tr><td>配信停止の記録がある</td><td>配信対象から外し、再取込時にも照合</td></tr></tbody></table></div>
 <p>会社名から法人格を削った値は候補の検索に使い、原本の名称は残します。類似名の別会社を誤ってまとめると、商談履歴の修復に時間がかかります。</p>
-<h2>まずは候補リストの作成までを自動化する</h2>
+<h2 id="part2">まずは候補リストの作成までを自動化する</h2>
 <ol><li>元データを保存し、作業用コピーで空白や表記の揺れを整える。</li><li>顧客IDと接点の日時を突き合わせ、重複候補を確認表に出す。</li><li>既存の担当者を優先し、未割り当て分だけを地域や製品別に振り分ける。</li><li>営業担当者が連絡の可否を確認し、次回対応日を登録する。</li></ol>
 <p>広告宣伝メールには原則として事前同意が必要で、法令上の例外もあります。公開情報を使う場合も、データの取得・保存条件と連絡してよいかどうかは別々に確認します。</p>
-<h2>よくある質問</h2><h3>地図サービスの検索結果をそのまま保存できますか？</h3><p>サービスごとに取得や保存の制約があります。Google Places APIにも保存制限や例外があるため、利用規約と公式ポリシーを確認し、利用が許された範囲に限定してください。</p><h2>参考資料</h2><p><a class="more" href="https://www.caa.go.jp/policies/policy/consumer_transaction/specifed_email/">消費者庁「特定電子メール法」 ↗</a></p><p><a class="more" href="https://developers.google.com/maps/documentation/places/web-service/policies?hl=ja">Google「Places API のポリシーと帰属」 ↗</a></p></article><p>執筆　GuideTech</p><a class="go" href="/service/automation/">業務自動化・システム連携 <span aria-hidden="true">↗</span></a><h2>関連する記事</h2><a  class="row" href="/column/automation-outsourcing-cost/"><div><strong>業務自動化の外注費はいくら？ 月末の請求処理から予算を逆算する</strong><p>外注費の判断には、初期費用に運用費と社内の確認時間を加えます。月末の請求処理を例に、見積もりを頼む前に自社で計算できる予算の上限を紹介します。</p></div><span aria-hidden="true">↗</span></a><a  class="row" href="/column/gas-outsourcing/"><div><strong>GAS開発の外注費を左右する条件と、依頼書の書き方</strong><p>Google Apps Script（GAS）の開発費は、連携先の数に加え、権限設定や失敗後の再実行方法でも変わります。スプレッドシートの集計と通知を例に、依頼書を組み立てます。</p></div><span aria-hidden="true">↗</span></a></div><section id="contact" class="band night"><div class="container"><div class="cap">CONTACT</div><h2 class="section-title">どの作業に、時間がかかっていますか？</h2><p>普段使っているツールと、手間に感じることを教えてください。開発者が直接お答えします。</p><a class="go" href="/contact?topic=automation">業務自動化を相談する <span aria-hidden="true">↗</span></a></div></section></main><footer class="end"><div class="container"><div><a href="/" class="word">GuideTech</a><p>AI導入と業務自動化の開発パートナー</p></div><nav aria-label="サイトマップ"><a href="/service/">サービス</a>
-<a href="/works/">開発事例</a>
+<h2 id="part3">よくある質問</h2><h3>地図サービスの検索結果をそのまま保存できますか？</h3><p>サービスごとに取得や保存の制約があります。Google Places APIにも保存制限や例外があるため、利用規約と公式ポリシーを確認し、利用が許された範囲に限定してください。</p><h2 id="part4">参考資料</h2><p><a class="more" href="https://www.caa.go.jp/policies/policy/consumer_transaction/specifed_email/">消費者庁「特定電子メール法」 ↗</a></p><p><a class="more" href="https://developers.google.com/maps/documentation/places/web-service/policies?hl=ja">Google「Places API のポリシーと帰属」 ↗</a></p><aside class="takeaway"><small>開発者の視点</small><strong>提案先ごとに一つだけ理由を残す</strong><p>候補を集めた後、なぜこの相手に提案するかを一文で書きます。公開情報とこちらの推測を分けられない場合は、文案作成の前に担当者が確認します。</p><a href="/works/sales-writing/">AIを使った営業の実践記録　→</a></aside><p>執筆　GuideTech</p><a class="go" href="/service/sales/">関連サービスを見る <span aria-hidden="true">↗</span></a></article><h2>同じテーマの記事</h2><a  class="row" href="/column/website-change-alerts/"><div><strong>Webサイトの更新を自動検知する方法｜募集情報の変更だけを通知する</strong><p>公開ページの新着情報を見つけ、不要な通知を減らす設計を説明します。RSS、条件付き取得、差分比較の使い分けも紹介します。</p></div><span aria-hidden="true">↗</span></a><a  class="row" href="/column/editorial/"><div><strong>技術記事を公開する前の編集チェックリスト</strong><p>読者が記事と同じ結果を得られるかを、執筆者以外の人が試すと、説明の抜けが見つかります。</p></div><span aria-hidden="true">↗</span></a></div><section id="contact" class="band night"><div class="container"><div class="cap">CONTACT</div><h2 class="section-title">今、事業で変えたいことは何ですか？</h2><p>集客を増やしたい、営業を続けたい、作業を減らしたい。いまの状況から開発者と一緒に整理できます。</p><a class="go" href="/contact?topic=sales">事業の課題を相談する <span aria-hidden="true">↗</span></a></div></section></main><footer class="end"><div class="container"><div><a href="/" class="word">GuideTech</a><p>集客・営業・業務改善を支えるAIとシステム開発</p></div><nav aria-label="サイトマップ"><a href="/solutions/">課題から探す</a>
+<a href="/service/">サービス</a>
+<a href="/works/">実践記録</a>
 <a href="/pricing/">料金</a>
-<a href="/demo/">デモ</a>
 <a href="/column/">コラム</a>
 <a href="/profile/">運営者情報</a>
+<a href="/industry/">業界別のご提案</a>
+<a href="/demo/">体験デモ</a>
 <a href="/tools/">無料ツール</a>
 <a href="/flow/">ご依頼の流れ</a>
 <a href="/faq/">よくある質問</a>

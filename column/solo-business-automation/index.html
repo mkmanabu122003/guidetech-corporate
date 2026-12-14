@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="/assets/gt/studio.css">
 <link rel="stylesheet" href="/assets/gt/desk.css">
 <script defer src="/assets/gt/app.js"></script>
+<link rel="stylesheet" href="/assets/gt/strategy.css">
   <!-- analytics:start -->
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -54,10 +55,10 @@
         <span class="brand-wordmark">Guide<span>Tech</span></span>
       </a>
 
-      <nav class="header-nav" aria-label="メインナビゲーション" id="navigation"><a href="/service/">サービス</a>
-<a href="/works/">開発事例</a>
+      <nav class="header-nav" aria-label="メインナビゲーション" id="navigation"><a href="/solutions/">課題から探す</a>
+<a href="/service/">サービス</a>
+<a href="/works/">実践記録</a>
 <a href="/pricing/">料金</a>
-<a href="/demo/">デモ</a>
 <a href="/column/">コラム</a>
 <a href="/profile/">運営者情報</a></nav>
 
@@ -79,23 +80,25 @@
       <button class="menu" aria-label="メニュー" aria-expanded="false" aria-controls="navigation">☰</button></div>
     </div>
   </header>
-<main id="top"><div class="intro"><div class="container"><nav aria-label="パンくず"><a href="/">ホーム</a> ／ <a href="/column/">コラム</a> ／ 業務自動化</nav>
- <div class="intro-line"><div><div class="cap">業務自動化</div><h1>一人社長の業務自動化｜毎月の請求と入金確認を軽くする順番</h1><p>請求書の作成、送付、入金確認を分け、自分ひとりでも運用できる自動化の範囲を時間と費用から見極めます。</p></div></div></div></div><div class="detail"><small class="draft">プレビュー用原稿・公開前確認中</small><article><p>一人で事業を運営している場合、締切直前に動かなくなると困る作業ほど、最初は一部だけ自動化するのがおすすめです。請求なら、取引先台帳から書類を作るところまでを先に仕組み化し、送信前に金額と宛先を確認します。</p>
-<h2>請求業務を3段階に分ける</h2>
+<main id="top"><div class="intro"><div class="container"><nav aria-label="パンくず"><a href="/">ホーム</a> ／ <a href="/column/">コラム</a> ／ 日々の業務改善</nav>
+ <div class="intro-line"><div><div class="cap">日々の業務改善</div><h1>一人社長の業務自動化｜毎月の請求と入金確認を軽くする順番</h1><p>請求書の作成、送付、入金確認を分け、自分ひとりでも運用できる自動化の範囲を時間と費用から見極めます。</p></div></div></div></div><div class="detail"><article><small class="draft">プレビュー用原稿・公開前確認中</small><nav class="contents"><b>この記事の内容</b><a href="#part0">請求業務を3段階に分ける</a><a href="#part1">月に何分戻ってくるかを計算する</a><a href="#part2">止まった日の備えを残す</a><a href="#part3">よくある質問</a><a href="#part4">参考資料</a></nav><p>一人で事業を運営している場合、締切直前に動かなくなると困る作業ほど、最初は一部だけ自動化するのがおすすめです。請求なら、取引先台帳から書類を作るところまでを先に仕組み化し、送信前に金額と宛先を確認します。</p>
+<h2 id="part0">請求業務を3段階に分ける</h2>
 <ol><li><strong>作成</strong>　取引先ID、対象月、明細、支払期日を入力して請求書を生成します。同じ取引先に複数回請求する場合は請求番号で区別します。</li>
 <li><strong>送付</strong>　送付先とファイルを並べて表示し、自分で開いてから送ります。台帳に送付日とファイルの保存先を残します。</li>
 <li><strong>入金確認</strong>　入金日が空欄で期日が過ぎた請求だけを自分に通知します。名義違いや分割入金があるので、取引先への督促は手動で判断します。</li></ol>
-<h2>月に何分戻ってくるかを計算する</h2>
+<h2 id="part1">月に何分戻ってくるかを計算する</h2>
 <p>仮に月12件を1件8分から3分に短縮できたら、月60分が戻ります。設定の見直しに毎月15分使うなら実質45分です。最初の設定が3時間なら、時間だけで見ると4か月で回収できます。固定費が増える場合は月額費用も別に比べます。</p>
-<h2>止まった日の備えを残す</h2>
+<h2 id="part2">止まった日の備えを残す</h2>
 <p>請求書の空テンプレートと前回発行番号を取り出せるようにします。手動で発行した分を台帳へ戻せば、復旧時の二重発行を防ぎやすくなります。</p>
-<h2>よくある質問</h2><h3>既存の会計ソフトを置き換える必要がありますか？</h3><p>先に定期請求やCSV取り込み機能を確認します。標準機能で作成できるなら、明細データの整理だけを自動化する方が保守の手間を減らせます。</p>
-<h2>参考資料</h2><ul><li><a href="https://developers.google.com/apps-script/samples/automations/generate-pdfs">Google公式｜スプレッドシートから請求書PDFを作る例 ↗</a></li></ul></article><p>執筆　GuideTech</p><a class="go" href="/service/automation/">業務自動化・システム連携 <span aria-hidden="true">↗</span></a><h2>関連する記事</h2><a  class="row" href="/column/automation-outsourcing-cost/"><div><strong>業務自動化の外注費はいくら？ 月末の請求処理から予算を逆算する</strong><p>外注費の判断には、初期費用に運用費と社内の確認時間を加えます。月末の請求処理を例に、見積もりを頼む前に自社で計算できる予算の上限を紹介します。</p></div><span aria-hidden="true">↗</span></a><a  class="row" href="/column/gas-outsourcing/"><div><strong>GAS開発の外注費を左右する条件と、依頼書の書き方</strong><p>Google Apps Script（GAS）の開発費は、連携先の数に加え、権限設定や失敗後の再実行方法でも変わります。スプレッドシートの集計と通知を例に、依頼書を組み立てます。</p></div><span aria-hidden="true">↗</span></a></div><section id="contact" class="band night"><div class="container"><div class="cap">CONTACT</div><h2 class="section-title">どの作業に、時間がかかっていますか？</h2><p>普段使っているツールと、手間に感じることを教えてください。開発者が直接お答えします。</p><a class="go" href="/contact?topic=automation">業務自動化を相談する <span aria-hidden="true">↗</span></a></div></section></main><footer class="end"><div class="container"><div><a href="/" class="word">GuideTech</a><p>AI導入と業務自動化の開発パートナー</p></div><nav aria-label="サイトマップ"><a href="/service/">サービス</a>
-<a href="/works/">開発事例</a>
+<h2 id="part3">よくある質問</h2><h3>既存の会計ソフトを置き換える必要がありますか？</h3><p>先に定期請求やCSV取り込み機能を確認します。標準機能で作成できるなら、明細データの整理だけを自動化する方が保守の手間を減らせます。</p>
+<h2 id="part4">参考資料</h2><ul><li><a href="https://developers.google.com/apps-script/samples/automations/generate-pdfs">Google公式｜スプレッドシートから請求書PDFを作る例 ↗</a></li></ul><aside class="takeaway"><small>開発者の視点</small><strong>忙しい日に止まっても回せるか</strong><p>支払期限の直前に不具合が起きても、未処理の一覧が残れば手動で対応できます。まずは一覧をいつでも取り出せるようにします。</p><a href="/tools/roi-calculator/">時間と費用を比較する　→</a></aside><p>執筆　GuideTech</p><a class="go" href="/service/automation/">関連サービスを見る <span aria-hidden="true">↗</span></a></article><h2>同じテーマの記事</h2><a  class="row" href="/column/excel-automation/"><div><strong>Excel業務の自動化を依頼する方法。月次集計で選ぶ三つの手段</strong><p>複数のCSVをまとめるならPower Query、既存のデスクトップ操作を再現するならVBA、クラウド上の連携ならOffice スクリプトが候補です。実際にファイルを扱う人と場所から選びます。</p></div><span aria-hidden="true">↗</span></a><a  class="row" href="/column/invoice-automation/"><div><strong>請求書作成を自動化する方法。Excelの書式を残して転記を減らす</strong><p>現在の書式を維持したい場合は、入力用の売上表と出力用の請求書を分けます。月末にまとめて処理するときの集計、照合、再発行の手順を紹介します。</p></div><span aria-hidden="true">↗</span></a></div><section id="contact" class="band night"><div class="container"><div class="cap">CONTACT</div><h2 class="section-title">今、事業で変えたいことは何ですか？</h2><p>集客を増やしたい、営業を続けたい、作業を減らしたい。いまの状況から開発者と一緒に整理できます。</p><a class="go" href="/contact?topic=automation">事業の課題を相談する <span aria-hidden="true">↗</span></a></div></section></main><footer class="end"><div class="container"><div><a href="/" class="word">GuideTech</a><p>集客・営業・業務改善を支えるAIとシステム開発</p></div><nav aria-label="サイトマップ"><a href="/solutions/">課題から探す</a>
+<a href="/service/">サービス</a>
+<a href="/works/">実践記録</a>
 <a href="/pricing/">料金</a>
-<a href="/demo/">デモ</a>
 <a href="/column/">コラム</a>
 <a href="/profile/">運営者情報</a>
+<a href="/industry/">業界別のご提案</a>
+<a href="/demo/">体験デモ</a>
 <a href="/tools/">無料ツール</a>
 <a href="/flow/">ご依頼の流れ</a>
 <a href="/faq/">よくある質問</a>

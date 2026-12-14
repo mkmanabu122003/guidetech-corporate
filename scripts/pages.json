@@ -1,12 +1,67 @@
 [
   {
+    "url": "/solutions/",
+    "title": "課題から探す",
+    "hide": false
+  },
+  {
+    "url": "/industry/",
+    "title": "業界別のご提案",
+    "hide": false
+  },
+  {
     "url": "/service/",
     "title": "サービス",
     "hide": false
   },
   {
     "url": "/works/",
-    "title": "開発事例",
+    "title": "実践記録と開発事例",
+    "hide": false
+  },
+  {
+    "url": "/works/organic-search/",
+    "title": "検索記事が、最初の相談窓口になるまで",
+    "hide": false
+  },
+  {
+    "url": "/works/sales-writing/",
+    "title": "AIと書いた営業メールから、新しい取引へ",
+    "hide": false
+  },
+  {
+    "url": "/works/social-b2b/",
+    "title": "小さなSNSアカウントから、法人案件を2件受注",
+    "hide": false
+  },
+  {
+    "url": "/works/proposal-review/",
+    "title": "AIで提案文を作成・分析し、30万円の案件を受注",
+    "hide": false
+  },
+  {
+    "url": "/service/seo/",
+    "title": "AIマーケティング・SEO支援",
+    "hide": false
+  },
+  {
+    "url": "/service/sales/",
+    "title": "AI営業・営業プロセス構築",
+    "hide": false
+  },
+  {
+    "url": "/industry/tourism/",
+    "title": "観光・インバウンドの業務改善",
+    "hide": false
+  },
+  {
+    "url": "/industry/commerce/",
+    "title": "EC・ネットショップの業務改善",
+    "hide": false
+  },
+  {
+    "url": "/industry/business/",
+    "title": "中小企業・BtoBの業務改善",
     "hide": false
   },
   {
@@ -71,7 +126,7 @@
   },
   {
     "url": "/contact",
-    "title": "業務自動化を相談する",
+    "title": "事業の課題を相談する",
     "hide": false
   },
   {
@@ -137,11 +192,6 @@
   {
     "url": "/works/email/",
     "title": "営業メールの宛先管理から送信までを一元化",
-    "hide": false
-  },
-  {
-    "url": "/service/seo/",
-    "title": "検索流入と業務改善",
     "hide": false
   },
   {
@@ -276,7 +326,7 @@
   },
   {
     "url": "/",
-    "title": "AI導入・業務自動化の開発支援",
+    "title": "集客・営業・業務改善を支えるAI導入とシステム開発",
     "hide": false
   }
 ]

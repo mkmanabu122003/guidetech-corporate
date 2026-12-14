@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="/assets/gt/studio.css">
 <link rel="stylesheet" href="/assets/gt/desk.css">
 <script defer src="/assets/gt/app.js"></script>
+<link rel="stylesheet" href="/assets/gt/strategy.css">
   <!-- analytics:start -->
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -54,10 +55,10 @@
         <span class="brand-wordmark">Guide<span>Tech</span></span>
       </a>
 
-      <nav class="header-nav" aria-label="メインナビゲーション" id="navigation"><a href="/service/">サービス</a>
-<a href="/works/">開発事例</a>
+      <nav class="header-nav" aria-label="メインナビゲーション" id="navigation"><a href="/solutions/">課題から探す</a>
+<a href="/service/">サービス</a>
+<a href="/works/">実践記録</a>
 <a href="/pricing/">料金</a>
-<a href="/demo/">デモ</a>
 <a href="/column/">コラム</a>
 <a href="/profile/">運営者情報</a></nav>
 
@@ -79,22 +80,24 @@
       <button class="menu" aria-label="メニュー" aria-expanded="false" aria-controls="navigation">☰</button></div>
     </div>
   </header>
-<main id="top"><div class="intro"><div class="container"><nav aria-label="パンくず"><a href="/">ホーム</a> ／ <a href="/column/">コラム</a> ／ 業務自動化</nav>
- <div class="intro-line"><div><div class="cap">業務自動化</div><h1>GAS開発の外注費を左右する条件と、依頼書の書き方</h1><p>Google Apps Script（GAS）の開発費は、連携先の数に加え、権限設定や失敗後の再実行方法でも変わります。スプレッドシートの集計と通知を例に、依頼書を組み立てます。</p></div></div></div></div><div class="detail"><small class="draft">プレビュー用原稿・公開前確認中</small><article><h2>「毎朝、未入金一覧を通知したい」を仕様にする</h2>
+<main id="top"><div class="intro"><div class="container"><nav aria-label="パンくず"><a href="/">ホーム</a> ／ <a href="/column/">コラム</a> ／ 開発費・依頼の準備</nav>
+ <div class="intro-line"><div><div class="cap">開発費・依頼の準備</div><h1>GAS開発の外注費を左右する条件と、依頼書の書き方</h1><p>Google Apps Script（GAS）の開発費は、連携先の数に加え、権限設定や失敗後の再実行方法でも変わります。スプレッドシートの集計と通知を例に、依頼書を組み立てます。</p></div></div></div></div><div class="detail"><article><small class="draft">プレビュー用原稿・公開前確認中</small><nav class="contents"><b>この記事の内容</b><a href="#part0">「毎朝、未入金一覧を通知したい」を仕様にする</a><a href="#part1">料金を比較する前に実行条件を確かめる</a><a href="#part2">本番データ量で確認する三つの項目</a><a href="#part3">よくある質問</a><a href="#part4">参考資料</a></nav><h2 id="part0">「毎朝、未入金一覧を通知したい」を仕様にする</h2>
 <p>営業担当者ごとに支払期限を過ぎた請求を知らせる例です。「未入金」は期限が昨日以前で、入金日が空欄の行と定義します。期限や担当者が空欄なら、誤った宛先に送らず経理の確認表に回します。</p>
 <div style="overflow-x:auto"><table class="company-table"><thead><tr><th scope="col">見積もり項目</th><th scope="col">依頼書に書く例</th></tr></thead><tbody><tr><td>入力</td><td>売上台帳1冊、対象シートは年度別、最大2万行</td></tr><tr><td>実行条件</td><td>平日の朝、前営業日までに更新されたデータ</td></tr><tr><td>出力</td><td>担当者別のメール下書きと経理用のエラー一覧</td></tr><tr><td>再実行</td><td>同じ日・担当者の下書きを重複作成しない</td></tr></tbody></table></div>
-<h2>料金を比較する前に実行条件を確かめる</h2>
+<h2 id="part1">料金を比較する前に実行条件を確かめる</h2>
 <p>手動ボタンで一覧を作るだけなら、実行する人がその場で結果を確認できます。定期実行では、失敗に気づく方法や再処理の手順も開発範囲に加わります。まず手動版を見積もり、定期実行と障害通知を追加した場合の差額を聞きましょう。</p>
 <p>Googleのインストール型トリガーは作成者のアカウントで動きます。外注担当者のアカウントに依存しないよう、納品時には自社側でトリガーを作成し、必要なアクセス権を確認します。</p>
-<h2>本番データ量で確認する三つの項目</h2>
+<h2 id="part2">本番データ量で確認する三つの項目</h2>
 <ol><li>月末の最大行数と受信者数を書き出し、利用するアカウントの割り当てと照合する。</li><li>入金済み、未入金、期限未設定を含む模擬データで結果を照合する。</li><li>途中で失敗したとき、どこまで処理したか確認してからやり直せるか試す。</li></ol>
 <p>割り当てはアカウントの種類などで変わります。契約前にGoogle公式の制限表を確認してください。</p>
-<h2>よくある質問</h2><h3>朝9時ちょうどに送れますか？</h3><p>GASの時間主導型トリガーでは実行時刻に幅が生じます。厳密な時刻が必要なら、その許容幅を先に伝えて実行方法を検討します。</p><h2>参考資料</h2><p><a class="more" href="https://developers.google.com/apps-script/guides/services/quotas?hl=ja">Google「Google サービスの割り当て」 ↗</a></p><p><a class="more" href="https://developers.google.com/apps-script/guides/triggers/installable?hl=ja">Google「インストール可能なトリガー」 ↗</a></p></article><p>執筆　GuideTech</p><a class="go" href="/service/automation/">業務自動化・システム連携 <span aria-hidden="true">↗</span></a><h2>関連する記事</h2><a  class="row" href="/column/automation-outsourcing-cost/"><div><strong>業務自動化の外注費はいくら？ 月末の請求処理から予算を逆算する</strong><p>外注費の判断には、初期費用に運用費と社内の確認時間を加えます。月末の請求処理を例に、見積もりを頼む前に自社で計算できる予算の上限を紹介します。</p></div><span aria-hidden="true">↗</span></a><a  class="row" href="/column/excel-automation/"><div><strong>Excel業務の自動化を依頼する方法。月次集計で選ぶ三つの手段</strong><p>複数のCSVをまとめるならPower Query、既存のデスクトップ操作を再現するならVBA、クラウド上の連携ならOffice スクリプトが候補です。実際にファイルを扱う人と場所から選びます。</p></div><span aria-hidden="true">↗</span></a></div><section id="contact" class="band night"><div class="container"><div class="cap">CONTACT</div><h2 class="section-title">どの作業に、時間がかかっていますか？</h2><p>普段使っているツールと、手間に感じることを教えてください。開発者が直接お答えします。</p><a class="go" href="/contact?topic=automation">業務自動化を相談する <span aria-hidden="true">↗</span></a></div></section></main><footer class="end"><div class="container"><div><a href="/" class="word">GuideTech</a><p>AI導入と業務自動化の開発パートナー</p></div><nav aria-label="サイトマップ"><a href="/service/">サービス</a>
-<a href="/works/">開発事例</a>
+<h2 id="part3">よくある質問</h2><h3>朝9時ちょうどに送れますか？</h3><p>GASの時間主導型トリガーでは実行時刻に幅が生じます。厳密な時刻が必要なら、その許容幅を先に伝えて実行方法を検討します。</p><h2 id="part4">参考資料</h2><p><a class="more" href="https://developers.google.com/apps-script/guides/services/quotas?hl=ja">Google「Google サービスの割り当て」 ↗</a></p><p><a class="more" href="https://developers.google.com/apps-script/guides/triggers/installable?hl=ja">Google「インストール可能なトリガー」 ↗</a></p><aside class="takeaway"><small>開発者の視点</small><strong>担当の異動を想定する</strong><p>担当者のアカウントが停止された場合、どの処理が動かなくなるか。自動実行の所有者と障害通知先を書き出してから、運用担当を決めます。</p><a href="/service/automation/">システム連携の支援内容　→</a></aside><p>執筆　GuideTech</p><a class="go" href="/service/automation/">関連サービスを見る <span aria-hidden="true">↗</span></a></article><h2>同じテーマの記事</h2><a  class="row" href="/column/automation-outsourcing-cost/"><div><strong>業務自動化の外注費はいくら？ 月末の請求処理から予算を逆算する</strong><p>外注費の判断には、初期費用に運用費と社内の確認時間を加えます。月末の請求処理を例に、見積もりを頼む前に自社で計算できる予算の上限を紹介します。</p></div><span aria-hidden="true">↗</span></a><a  class="row" href="/column/independent-ai-consultant/"><div><strong>AI導入支援を個人に依頼するときの選び方と契約前の質問</strong><p>担当者に直接相談しながら小さく試したい場合は、個人の開発者も選択肢になります。依頼前に、扱うデータと対応できない時間帯、引き継ぎ方法を確認しましょう。</p></div><span aria-hidden="true">↗</span></a></div><section id="contact" class="band night"><div class="container"><div class="cap">CONTACT</div><h2 class="section-title">今、事業で変えたいことは何ですか？</h2><p>集客を増やしたい、営業を続けたい、作業を減らしたい。いまの状況から開発者と一緒に整理できます。</p><a class="go" href="/contact?topic=automation">事業の課題を相談する <span aria-hidden="true">↗</span></a></div></section></main><footer class="end"><div class="container"><div><a href="/" class="word">GuideTech</a><p>集客・営業・業務改善を支えるAIとシステム開発</p></div><nav aria-label="サイトマップ"><a href="/solutions/">課題から探す</a>
+<a href="/service/">サービス</a>
+<a href="/works/">実践記録</a>
 <a href="/pricing/">料金</a>
-<a href="/demo/">デモ</a>
 <a href="/column/">コラム</a>
 <a href="/profile/">運営者情報</a>
+<a href="/industry/">業界別のご提案</a>
+<a href="/demo/">体験デモ</a>
 <a href="/tools/">無料ツール</a>
 <a href="/flow/">ご依頼の流れ</a>
 <a href="/faq/">よくある質問</a>

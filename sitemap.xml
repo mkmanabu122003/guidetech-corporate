@@ -1,7 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://guidetech.jp/solutions/</loc></url>
+  <url><loc>https://guidetech.jp/industry/</loc></url>
   <url><loc>https://guidetech.jp/service/</loc></url>
   <url><loc>https://guidetech.jp/works/</loc></url>
+  <url><loc>https://guidetech.jp/works/organic-search/</loc></url>
+  <url><loc>https://guidetech.jp/works/sales-writing/</loc></url>
+  <url><loc>https://guidetech.jp/works/social-b2b/</loc></url>
+  <url><loc>https://guidetech.jp/works/proposal-review/</loc></url>
+  <url><loc>https://guidetech.jp/service/seo/</loc></url>
+  <url><loc>https://guidetech.jp/service/sales/</loc></url>
+  <url><loc>https://guidetech.jp/industry/tourism/</loc></url>
+  <url><loc>https://guidetech.jp/industry/commerce/</loc></url>
+  <url><loc>https://guidetech.jp/industry/business/</loc></url>
   <url><loc>https://guidetech.jp/profile/</loc></url>
   <url><loc>https://guidetech.jp/flow/</loc></url>
   <url><loc>https://guidetech.jp/faq/</loc></url>
@@ -24,7 +35,6 @@
   <url><loc>https://guidetech.jp/works/monitoring/</loc></url>
   <url><loc>https://guidetech.jp/works/social-media/</loc></url>
   <url><loc>https://guidetech.jp/works/email/</loc></url>
-  <url><loc>https://guidetech.jp/service/seo/</loc></url>
   <url><loc>https://guidetech.jp/service/media/</loc></url>
   <url><loc>https://guidetech.jp/column/</loc></url>
   <url><loc>https://guidetech.jp/column/ai-pilot/</loc></url>
