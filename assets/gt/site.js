@@ -21,3 +21,11 @@ const topic = new URLSearchParams(location.search).get('topic');
 if (topic) for (const option of document.querySelectorAll('#topic option[data-topic]')) {
   if (option.dataset.topic === topic) option.selected = true;
 }
+
+const form = document.querySelector('#contactForm');
+if (form && (location.hostname.endsWith('.preview.chatgpt.site') || location.hostname.endsWith('--preview.chatgpt.site') || ['localhost','127.0.0.1'].includes(location.hostname))) {
+  const submit = form.querySelector('[type=submit]');
+  submit.textContent = 'プレビューでは送信できません';
+  submit.disabled = true;
+  form.addEventListener('submit', event => event.preventDefault());
+}
