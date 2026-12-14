@@ -87,7 +87,7 @@ const toolsList=highlight('/tools/roi-calculator/',roi.title,roi.desc)+highlight
 const feature=(t,desc,body)=>({title:t,desc,body});
 const blocks=sections({page,btn,highlight,section,sequence,img,base,feature,readMore:a=>highlight(post(a),a.title,a.desc),columns,caseList});
 
-page('/profile/',feature('運営者情報',profile,`<h2>開発者からのメッセージ</h2><p>${personal}</p><p>自社では、検索データを使った多言語の記事制作や、海外企業への提案にAIを活用してきました。企画の承認や取引条件の調整を自分で担った経験から、どこを人が判断するかを設計の段階で決めています。</p><h2>事業運営の実践記録</h2>${blocks.featured([1,0])}<h2>事業概要</h2><table><tbody><tr><th>屋号</th><td>GuideTech（ガイドテック）</td></tr><tr><th>事業形態</th><td>個人事業</td></tr><tr><th>主な業務</th><td>SEO・集客支援、営業支援、AI導入・業務自動化、Webシステム開発</td></tr><tr><th>技術領域</th><td>JavaScript、ExcelJS、Notion API、生成AI、Webアプリ開発</td></tr></tbody></table><h2>情報の取り扱い</h2><p>初回は架空のデータで手順を確認します。業務データが必要になる場合は、利用目的、保管場所、アクセス権限、削除時期を相談して決めます。</p>${btn('/works/','実践記録と開発事例を見る')}`),'PROFILE',{visual:img(2)});
+page('/profile/',feature('運営者情報',profile,`<h2>開発者からのメッセージ</h2><p>${personal}</p><p>自社では、検索データを使った多言語の記事制作や、海外企業への提案、問い合わせへの自動返信、見積もり作成にAIを活用してきました。企画の承認や取引条件の調整を自分で担った経験から、どこを人が判断するかを設計の段階で決めています。</p><h2>事業運営の実践記録</h2>${blocks.operations}${blocks.featured([1,0])}<h2>事業概要</h2><table><tbody><tr><th>屋号</th><td>GuideTech（ガイドテック）</td></tr><tr><th>事業形態</th><td>個人事業</td></tr><tr><th>主な業務</th><td>SEO・集客支援、営業支援、AI導入・業務自動化、Webシステム開発</td></tr><tr><th>技術領域</th><td>JavaScript、ExcelJS、Notion API、生成AI、Webアプリ開発</td></tr></tbody></table><h2>情報の取り扱い</h2><p>初回は架空のデータで手順を確認します。業務データが必要になる場合は、利用目的、保管場所、アクセス権限、削除時期を相談して決めます。</p>${btn('/works/','実践記録と開発事例を見る')}`),'PROFILE',{visual:img(2)});
 page('/flow/',feature('ご依頼の流れ','集客目標や業務の悩みを聞き、試す範囲と成果の確かめ方を決めます。',sequence(steps)+btn('/pricing/','費用の目安')),'FLOW');
 page('/faq/',feature('よくある質問','ご依頼の範囲、見積もり、情報管理についてお答えします。',answers),'FAQ');
 page('/demo/',feature('自動化を体験する','架空のデータで試せる4つのデモです。入力した内容はブラウザの中だけで処理します。',demosList),'DEMO');
@@ -103,7 +103,7 @@ page('/404',feature('ページが見つかりません','URLが変わったか�
 const readMore=(a)=>highlight(post(a),a.title,a.desc);
 for(const [i,s] of services.entries()){
  const related=columns.filter(a=>a.service===s.slug).slice(0,2);
- page(svc(s.slug),{...s,body:s.body+btn('/pricing/','費用と期間')+btn('/flow/','ご依頼の流れ')+'<h2>自社での実践記録</h2>'+blocks.featured([[3],[0],[1],[2]][i])+'<h2>関連するコラム</h2>'+related.map(readMore).join('')},['AI','SERVICE 03','SERVICE 04','ADVISORY'][i],{visual:img(i),pic:art+'cover-'+(26+i)+'.jpg',type:'Service',topic:s.slug,parent:['サービス',base+'/service/']});
+ page(svc(s.slug),{...s,body:s.body+btn('/pricing/','費用と期間')+btn('/flow/','ご依頼の流れ')+'<h2>自社での実践記録</h2>'+(i<2?blocks.operations:'')+blocks.featured([[3],[0],[1],[2]][i])+'<h2>関連するコラム</h2>'+related.map(readMore).join('')},['AI','SERVICE 03','SERVICE 04','ADVISORY'][i],{visual:img(i),pic:art+'cover-'+(26+i)+'.jpg',type:'Service',topic:s.slug,parent:['サービス',base+'/service/']});
 }
 for(const [i,w] of works.entries()){
  const topic=['automation','ai','automation','automation','ai','development'][i];
@@ -136,7 +136,7 @@ for(const [i,a] of columns.entries()){
 }
 const home=tpl('hero')+'<script type="application/json" id="plans">'+JSON.stringify(terms.projects)+'</script>'+
 blocks.results+
-section('logs','PROJECT LOG','集客と営業で、実際に試したこと',blocks.logs+btn('/works/','開発事例も見る'))+
+section('logs','PROJECT LOG','集客から顧客対応まで、AIの活用記録',blocks.logs+btn('/works/','開発事例も見る'))+
 section('issues','SOLUTIONS','何を変えたいですか？',blocks.issues,'mist')+
 section('service','SERVICES','集客から、受注後の業務まで',blocks.services+btn('/service/','サービス一覧'))+
 section('industry','INDUSTRIES','業界ごとの改善例',blocks.industry,'mist')+

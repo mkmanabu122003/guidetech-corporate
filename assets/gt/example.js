@@ -1,5 +1,6 @@
 (() => {
  const examples = {
+   'ai-operations':'AIによる自動返信と見積もり作成',
    'organic-search':'多言語の記事制作と検索集客',
    'sales-writing':'海外法人へのAI営業',
    'social-b2b':'SNSからの法人案件獲得',

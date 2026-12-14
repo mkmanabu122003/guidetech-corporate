@@ -1,9 +1,11 @@
+import {opsPath,opsTitle,opsDesc,opsBody} from './operations.mjs';
 import {bodies,logCard,proof,results} from './evidence.mjs';
 import {journals,markets,growth} from './strategy.mjs';
 export function sections({page,btn,highlight,section,sequence,img,base,feature,readMore,columns,caseList}){
  const story=j=>'/works/'+j.slug+'/';
  const cover=i=>'/assets/gt/cover-'+i+'.jpg';
- const logs='<div class="stories">'+journals.map(logCard).join('')+'</div>';
+ const operations=highlight(opsPath,opsTitle,opsDesc);
+ const logs=operations+'<div class="stories">'+journals.map(logCard).join('')+'</div>';
  const industry=markets.map(([slug,title,desc])=>highlight('/industry/'+slug+'/',title,desc)).join('');
  const tasks=[
  ['/service/seo/','検索からの問い合わせを増やしたい','SEO記事の企画・制作と、相談までの導線を整える'],
@@ -24,10 +26,11 @@ export function sections({page,btn,highlight,section,sequence,img,base,feature,r
  const related=(url,name)=>[name,base+url];
  page('/solutions/',feature('課題から探す','いま一番変えたいことから、支援の内容と進め方を確認できます。',issues+'<h2>業界に合わせたご提案</h2>'+industry),'SOLUTIONS');
  page('/industry/',feature('業界別のご提案','集客から受注後の業務まで、どこを仕組みにできるか。業界ごとの設計例をご紹介します。',industry),'INDUSTRIES');
- page('/service/',feature('サービス','集客から受注、納品後の運用まで。いま使っているツールや業務の流れを起点に設計します。',services+'<h2>自社で試した集客と営業</h2>'+highlight(story(journals[1]),journals[1].title,journals[1].desc)+highlight(story(journals[0]),journals[0].title,journals[0].desc)+'<h2>AIの導入と継続的な改善</h2>'+highlight('/service/ai/','AI導入とエージェント開発','適した業務の選定、試作、判断の精度の確認まで。')+highlight('/service/consulting/','外部ITパートナー','運用中のシステムや次の改善について継続して相談できます。')+btn('/pricing/','料金の目安')),'SERVICES');
- page('/works/',feature('実践記録と開発事例','事業運営で取り組んだ集客・営業の記録と、開発したツールの仕組みを紹介します。',logs+'<h2>開発事例</h2><p>各ツールの構成と設計上の工夫をまとめました。顧客企業の導入成果を示すものではありません。</p>'+caseList()+btn('/demo/','デモを試す')),'PROJECTS');
+ page('/service/',feature('サービス','集客から受注、納品後の運用まで。いま使っているツールや業務の流れを起点に設計します。',services+'<h2>自社での集客と顧客対応</h2>'+operations+highlight(story(journals[1]),journals[1].title,journals[1].desc)+highlight(story(journals[0]),journals[0].title,journals[0].desc)+'<h2>AIの導入と継続的な改善</h2>'+highlight('/service/ai/','AI導入とエージェント開発','適した業務の選定、試作、判断の精度の確認まで。')+highlight('/service/consulting/','外部ITパートナー','運用中のシステムや次の改善について継続して相談できます。')+btn('/pricing/','料金の目安')),'SERVICES');
+ page('/works/',feature('実践記録と開発事例','事業運営で取り組んだ集客・営業・顧客対応の記録と、開発したツールの仕組みを紹介します。',logs+'<h2>開発事例</h2><p>各ツールの構成と設計上の工夫をまとめました。顧客企業の導入成果を示すものではありません。</p>'+caseList()+btn('/demo/','デモを試す')),'PROJECTS');
+ page(opsPath,feature(opsTitle,opsDesc,opsBody+btn('/contact?topic=automation&amp;example=ai-operations','返信・見積もり業務を相談する')+'<h2>集客の実践記録</h2>'+[1,0].map(i=>highlight(story(journals[i]),journals[i].title,journals[i].desc)).join('')),'PROJECT LOG　05',{type:'Article',parent:related('/works/','実践記録と開発事例'),noCTA:true});
  for(const [i,j] of journals.entries()){
-  const body=`<article class="record"><span class="record-label">自社事業の実践記録　／　匿名掲載</span>${proof(i)}${bodies[i]}
+  const body=`<article class="record"><span class="record-label">自社事業の実践記録　／　匿名掲載</span>${proof(i)}${bodies[i]}${i<2?'<h2>問い合わせが届いた後の実務</h2>'+operations:''}
    <h2>別の事業に応用するなら</h2><p>${j.sample}</p><small>以下は説明用に新しく作った例です。実際の原稿やメールの引用はありません。</small>
    <div class="compare"><div><b>変更前の例</b><p>${j.before}</p></div><div><b>書き換え例</b><p>${j.after}</p></div></div>
    <h2>同じ課題に取り組むための3ステップ</h2>${j.guide.map(([t,d],k)=>'<h3>0'+(k+1)+'　'+t+'</h3><p>'+d+'</p>').join('')}
@@ -47,5 +50,5 @@ export function sections({page,btn,highlight,section,sequence,img,base,feature,r
   page('/industry/'+slug+'/',feature(title+'の業務改善',desc,body),'INDUSTRY　0'+(i+1),{parent:related('/industry/','業界別のご提案'),noCTA:true,visual:img([4,1,7][i])});
  }
  const featured=ids=>ids.map(i=>highlight(story(journals[i]),journals[i].title,journals[i].desc)).join('');
- return {logs,services,issues,industry,results,featured};
+ return {operations,logs,services,issues,industry,results,featured};
 }

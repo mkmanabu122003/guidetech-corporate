@@ -87,3 +87,12 @@
 }
 
 .plot span:last-of-type b{bottom:auto;top:10px}
+#agent-flow label{padding:8px 11px;margin:0 4px 6px 0;font-weight:700}
+.opcase{display:none;margin-top:12px}
+#op0:checked~.op0,#op1:checked~.op1,#op2:checked~.op2{display:block}
+.opcase>div{border:1px solid #cedefa;border-radius:12px;padding:14px 18px;background:white;color:#142b52;line-height:1.7;font-size:15px;position:relative}
+.opcase>div+div{margin-top:26px}
+.opcase>div+div:before{content:'↓';position:absolute;bottom:100%;left:50%;color:#245fcb}
+.opcase>div:last-of-type{background:#e2f8f3;border-color:#a6e1cf}
+.opcase>div b{display:block;font-size:13px;color:#1651bc;margin-bottom:4px}
+.opcase>div:last-of-type b{color:#006353}
