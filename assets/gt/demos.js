@@ -135,28 +135,39 @@
    update();
  }
  if(root.dataset.demo==='workflow'){
-   const cases=[
-     ['開発相談','お使いの請求書の書式と月間の発行件数をお知らせください。','開発担当'],
-     ['注文変更','変更が可能か確認します。ご注文番号をお知らせください。','受注担当'],
-     ['操作サポート','ご利用の端末と表示されたエラーを教えてください。パスワードは不要です。','サポート担当']
+   const rules=[
+     [/自動化|転記|開発|効率化|導入/, '開発相談','自動化したい作業と、毎月のおおよその処理件数をお知らせください。','開発担当'],
+     [/注文|配送|納期|キャンセル/, '注文・配送','ご注文内容と対応状況を確認します。注文番号をお知らせください。','受注担当'],
+     [/ログイン|エラー|パスワード|不具合/, '操作サポート','ご利用の端末と表示されたエラーを教えてください。パスワードは不要です。','サポート担当'],
+     [/請求書|振込|領収書|支払/, '請求・支払い','対象のお取引を確認します。請求番号または取引日をお知らせください。','経理担当']
    ];
-   const run=el('[data-run]'),select=el('select'),steps=Array.from(root.querySelectorAll('li'));
+   const run=el('[data-run]'),select=el('select'),input=el('textarea'),steps=Array.from(root.querySelectorAll('li'));
    let timer;
    function reset(){
      clearTimeout(timer);
-     run.disabled=false;
+     run.disabled=!input.value.trim();
      steps.forEach(li=>{li.classList.remove('ready');li.lastElementChild.textContent='待機中';});
    }
-   el('[data-reset]').onclick=select.onchange=reset;
+   input.oninput=reset;
+   el('[data-reset]').onclick=select.onchange=()=>{input.value=select.value;reset();};
+   select.onchange();
    run.onclick=()=>{
      reset();
+     if(run.disabled) return;
      run.disabled=true;
-     const [kind,reply,team]=cases[select.selectedIndex];
-     const flow=[select.value,kind,'受付番号 DEMO-00'+(select.selectedIndex+1)+' を作成',reply,team+'に返信前の確認を依頼'];
+     const msg=input.value.trim();
+     const hits=rules.filter(([pattern])=>pattern.test(msg));
+     if(hits[0]===rules[0] && !/支払|振込|領収書/.test(msg) && hits.includes(rules[3])) hits.pop();
+     const priority=/至急|急ぎ|緊急|本日中/.test(msg)?'優先':'通常';
+     const single=hits.length===1;
+     const kind=hits.map(r=>r[1]).join(' ＋ ')||'分類できません';
+     const reply=single?hits[0][2]:'文案の作成を保留。'+(hits.length?'複数の用件があります。':'担当者が内容を確認します。');
+     const team=single?hits[0][3]+'に返信前の確認を依頼':'受付担当が内容を確認して振り分け';
+     const flow=[msg,kind,'受付番号 DEMO-001 ／ '+priority,reply,team];
      function advance(i){
        steps[i].classList.add('ready');
        steps[i].lastElementChild.textContent=flow[i];
-       if(i+1<steps.length) timer=setTimeout(()=>advance(i+1),750);
+       if(i+1<steps.length) timer=setTimeout(()=>advance(i+1),matchMedia('(prefers-reduced-motion: reduce)').matches?0:420);
        else run.disabled=false;
      }
      advance(0);

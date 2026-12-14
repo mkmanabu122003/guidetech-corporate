@@ -30,6 +30,11 @@
     "hide": false
   },
   {
+    "url": "/demo/orders/",
+    "title": "注文メールから受注台帳を作成",
+    "hide": false
+  },
+  {
     "url": "/demo/invoice/",
     "title": "請求書の自動作成",
     "hide": false
