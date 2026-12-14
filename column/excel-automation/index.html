@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel業務の自動化を依頼する方法。月次集計で選ぶ三つの手段 | GuideTech ガイドテック</title>
+<meta name="description" content="複数のCSVをまとめるならPower Query、既存のデスクトップ操作を再現するならVBA、クラウド上の連携ならOffice スクリプトが候補です。実際にファイルを扱う人と場所から選びます。">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://guidetech.jp/column/excel-automation/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Excel業務の自動化を依頼する方法。月次集計で選ぶ三つの手段 | GuideTech">
+<meta property="og:description" content="複数のCSVをまとめるならPower Query、既存のデスクトップ操作を再現するならVBA、クラウド上の連携ならOffice スクリプトが候補です。実際にファイルを扱う人と場所から選びます。">
+<meta property="og:url" content="https://guidetech.jp/column/excel-automation/">
+<meta property="og:image" content="https://guidetech.jp/assets/gt/coast-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://guidetech.jp/column/excel-automation/","name":"Excel業務の自動化を依頼する方法。月次集計で選ぶ三つの手段","description":"複数のCSVをまとめるならPower Query、既存のデスクトップ操作を再現するならVBA、クラウド上の連携ならOffice スクリプトが候補です。実際にファイルを扱う人と場所から選びます。","image":"https://guidetech.jp/assets/gt/coast-share.jpg","headline":"Excel業務の自動化を依頼する方法。月次集計で選ぶ三つの手段","author":{"@type":"Organization","name":"GuideTech","url":"https://guidetech.jp/","description":"個人事業の屋号 GuideTech"},"publisher":{"@type":"Organization","name":"GuideTech","url":"https://guidetech.jp/","description":"個人事業の屋号 GuideTech"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://guidetech.jp/"},{"@type":"ListItem","position":2,"name":"コラム","item":"https://guidetech.jp/column/"},{"@type":"ListItem","position":3,"name":"Excel業務の自動化を依頼する方法。月次集計で選ぶ三つの手段","item":"https://guidetech.jp/column/excel-automation/"}]}]}</script>
+<link rel="stylesheet" href="/assets/gt/site.css">
+
+<link rel="stylesheet" href="/assets/gt/studio.css">
+<script defer src="/assets/gt/app.js"></script>
+  <!-- analytics:start -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function(){
+      var stored = null;
+      try { stored = localStorage.getItem('gt-consent'); } catch (e) {}
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: stored === 'granted' ? 'granted' : 'denied',
+        wait_for_update: 500
+      });
+    })();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3S3JEC00N4"></script>
+  <script>
+    gtag('js', new Date());
+    gtag('config', 'G-3S3JEC00N4');
+  </script>
+  <script defer src="/assets/gt/consent-ja.js"></script>
+  <!-- analytics:end -->
+</head>
+<body><header class="site-header">
+    <div class="container header-inner">
+      <a href="/#top" class="brand-logo" aria-label="GuideTech ホーム">
+        <span class="brand-mark">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 12a6 6 0 1 1-2.2-4.6"></path>
+            <line x1="12" y1="12" x2="20" y2="12"></line>
+            <polyline points="16 8 20 12 16 16"></polyline>
+          </svg>
+        </span>
+        <span class="brand-wordmark">Guide<span>Tech</span></span>
+      </a>
+
+      <nav class="header-nav" aria-label="メインナビゲーション" id="navigation"><a href="/service/">サービス</a>
+<a href="/works/">開発事例</a>
+<a href="/pricing/">料金</a>
+<a href="/demo/">デモ</a>
+<a href="/column/">コラム</a>
+<a href="/profile/">運営者情報</a></nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="ダークモード切り替え">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <line x1="12" y1="2" x2="12" y2="4"></line>
+            <line x1="12" y1="20" x2="12" y2="22"></line>
+            <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line>
+            <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
+            <line x1="2" y1="12" x2="4" y2="12"></line>
+            <line x1="20" y1="12" x2="22" y2="12"></line>
+            <line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line>
+            <line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line>
+          </svg>
+        </button>
+        <a class="btn-primary-pill" href="/contact">相談する</a>
+      <button class="menu" aria-label="メニュー" aria-expanded="false" aria-controls="navigation">☰</button></div>
+    </div>
+  </header>
+<main id="top"><div class="intro"><div class="container"><nav aria-label="パンくず"><a href="/">ホーム</a> ／ <a href="/column/">コラム</a> ／ 業務自動化</nav>
+ <div class="intro-line"><div><div class="cap">業務自動化</div><h1>Excel業務の自動化を依頼する方法。月次集計で選ぶ三つの手段</h1><p>複数のCSVをまとめるならPower Query、既存のデスクトップ操作を再現するならVBA、クラウド上の連携ならOffice スクリプトが候補です。実際にファイルを扱う人と場所から選びます。</p></div></div></div></div><div class="detail"><small class="draft">プレビュー用原稿・公開前確認中</small><article><h2>月次集計のどこで時間を使っているか</h2>
+<p>店舗ごとの売上CSVを本部でまとめる業務を考えます。担当者は列の順番を統一し、店舗コードを補い、返品を差し引いて月報へ転記しています。作業を録画する前に、一店舗分の入力と期待する出力をセットで保存しましょう。</p>
+<div style="overflow-x:auto"><table class="company-table"><thead><tr><th scope="col">方法</th><th scope="col">得意な作業</th><th scope="col">事前確認</th></tr></thead><tbody><tr><td>Power Query</td><td>複数ファイルの取り込みや列の変換</td><td>列名とデータ型が一定か</td></tr><tr><td>VBA</td><td>デスクトップ版Excelの既存帳票や印刷操作</td><td>マクロの実行が許可されるか</td></tr><tr><td>Office スクリプト</td><td>ブック処理とクラウド上の連携</td><td>利用契約と管理者設定が対応するか</td></tr></tbody></table></div>
+<h2>自動化で起きやすい集計ミスを先に試す</h2>
+<p>たとえば「0012」という店舗コードを数値にすると先頭のゼロが消えます。また、返品が負の売上として記録される店舗と、別の返品列に正数で記録される店舗では、同じ計算式を使えません。</p>
+<ol><li>店舗コードと伝票番号は文字列として扱う列に指定する。</li><li>売上1万円、返品2千円の例を両形式で作り、どちらも差引8千円になるかを確認する。</li><li>同じCSVを二度取り込んでも金額が増えないよう、対象月の置き換え方法を決める。</li></ol>
+<h2>依頼の前にそろえるファイル</h2>
+<p>通常月と例外の多い月の匿名化した元データ、完成済みの月報、手作業で調整している箇所のメモを用意します。残すべき数式や社内で書き換えたい項目を明示すれば、納品後の変更も依頼しやすくなります。</p>
+<h2>よくある質問</h2><h3>社内でマクロが禁止されています。依頼できますか？</h3><p>できます。データ加工が中心ならPower Queryなどが候補です。利用できる製品や社内の制限を先に開発者に共有してください。</p><h2>参考資料</h2><p><a class="more" href="https://learn.microsoft.com/ja-jp/power-query/power-query-what-is-power-query">Microsoft「Power Queryとは」 ↗</a></p><p><a class="more" href="https://learn.microsoft.com/ja-jp/office/dev/scripts/resources/vba-differences">Microsoft「Office スクリプトとVBAマクロの違い」 ↗</a></p></article><p>執筆　GuideTech</p><a class="go" href="/service/automation/">業務自動化・システム連携 <span aria-hidden="true">↗</span></a><h2>関連する記事</h2><a  class="row" href="/column/automation-outsourcing-cost/"><div><strong>業務自動化の外注費はいくら？ 月末の請求処理から予算を逆算する</strong><p>外注費の判断には、初期費用に運用費と社内の確認時間を加えます。月末の請求処理を例に、見積もりを頼む前に自社で計算できる予算の上限を紹介します。</p></div><span aria-hidden="true">↗</span></a><a  class="row" href="/column/gas-outsourcing/"><div><strong>GAS開発の外注費を左右する条件と、依頼書の書き方</strong><p>Google Apps Script（GAS）の開発費は、連携先の数に加え、権限設定や失敗後の再実行方法でも変わります。スプレッドシートの集計と通知を例に、依頼書を組み立てます。</p></div><span aria-hidden="true">↗</span></a></div><section id="contact" class="band night"><div class="container"><div class="cap">CONTACT</div><h2 class="section-title">どの作業に、時間がかかっていますか？</h2><p>普段使っているツールと、手間に感じることを教えてください。開発者が直接お答えします。</p><a class="go" href="/contact?topic=automation">業務自動化を相談する <span aria-hidden="true">↗</span></a></div></section></main><footer class="end"><div class="container"><div><a href="/" class="word">GuideTech</a><p>AI導入と業務自動化の開発パートナー</p></div><nav aria-label="サイトマップ"><a href="/service/">サービス</a>
+<a href="/works/">開発事例</a>
+<a href="/pricing/">料金</a>
+<a href="/demo/">デモ</a>
+<a href="/column/">コラム</a>
+<a href="/profile/">運営者情報</a>
+<a href="/tools/">無料ツール</a>
+<a href="/flow/">ご依頼の流れ</a>
+<a href="/faq/">よくある質問</a>
+<a href="/contact">お問い合わせ</a>
+<a href="/privacy/">個人情報の取り扱い</a>
+<a href="/japan-partner/">Japan Partner</a></nav><small>© GuideTech</small></div></footer></body></html>

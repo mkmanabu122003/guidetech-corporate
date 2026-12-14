@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIに任せられる仕事と人が判断すべき仕事｜承認を入れる基準 | GuideTech ガイドテック</title>
+<meta name="description" content="見積もりの問い合わせを例に、AIに任せる範囲、例外を止める条件、担当者に戻す仕組みを考えます。">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://guidetech.jp/column/human-review-ai/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AIに任せられる仕事と人が判断すべき仕事｜承認を入れる基準 | GuideTech">
+<meta property="og:description" content="見積もりの問い合わせを例に、AIに任せる範囲、例外を止める条件、担当者に戻す仕組みを考えます。">
+<meta property="og:url" content="https://guidetech.jp/column/human-review-ai/">
+<meta property="og:image" content="https://guidetech.jp/assets/gt/coast-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://guidetech.jp/column/human-review-ai/","name":"AIに任せられる仕事と人が判断すべき仕事｜承認を入れる基準","description":"見積もりの問い合わせを例に、AIに任せる範囲、例外を止める条件、担当者に戻す仕組みを考えます。","image":"https://guidetech.jp/assets/gt/coast-share.jpg","headline":"AIに任せられる仕事と人が判断すべき仕事｜承認を入れる基準","author":{"@type":"Organization","name":"GuideTech","url":"https://guidetech.jp/","description":"個人事業の屋号 GuideTech"},"publisher":{"@type":"Organization","name":"GuideTech","url":"https://guidetech.jp/","description":"個人事業の屋号 GuideTech"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://guidetech.jp/"},{"@type":"ListItem","position":2,"name":"コラム","item":"https://guidetech.jp/column/"},{"@type":"ListItem","position":3,"name":"AIに任せられる仕事と人が判断すべき仕事｜承認を入れる基準","item":"https://guidetech.jp/column/human-review-ai/"}]}]}</script>
+<link rel="stylesheet" href="/assets/gt/site.css">
+
+<link rel="stylesheet" href="/assets/gt/studio.css">
+<script defer src="/assets/gt/app.js"></script>
+  <!-- analytics:start -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function(){
+      var stored = null;
+      try { stored = localStorage.getItem('gt-consent'); } catch (e) {}
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: stored === 'granted' ? 'granted' : 'denied',
+        wait_for_update: 500
+      });
+    })();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3S3JEC00N4"></script>
+  <script>
+    gtag('js', new Date());
+    gtag('config', 'G-3S3JEC00N4');
+  </script>
+  <script defer src="/assets/gt/consent-ja.js"></script>
+  <!-- analytics:end -->
+</head>
+<body><header class="site-header">
+    <div class="container header-inner">
+      <a href="/#top" class="brand-logo" aria-label="GuideTech ホーム">
+        <span class="brand-mark">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 12a6 6 0 1 1-2.2-4.6"></path>
+            <line x1="12" y1="12" x2="20" y2="12"></line>
+            <polyline points="16 8 20 12 16 16"></polyline>
+          </svg>
+        </span>
+        <span class="brand-wordmark">Guide<span>Tech</span></span>
+      </a>
+
+      <nav class="header-nav" aria-label="メインナビゲーション" id="navigation"><a href="/service/">サービス</a>
+<a href="/works/">開発事例</a>
+<a href="/pricing/">料金</a>
+<a href="/demo/">デモ</a>
+<a href="/column/">コラム</a>
+<a href="/profile/">運営者情報</a></nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="ダークモード切り替え">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <line x1="12" y1="2" x2="12" y2="4"></line>
+            <line x1="12" y1="20" x2="12" y2="22"></line>
+            <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line>
+            <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
+            <line x1="2" y1="12" x2="4" y2="12"></line>
+            <line x1="20" y1="12" x2="22" y2="12"></line>
+            <line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line>
+            <line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line>
+          </svg>
+        </button>
+        <a class="btn-primary-pill" href="/contact">相談する</a>
+      <button class="menu" aria-label="メニュー" aria-expanded="false" aria-controls="navigation">☰</button></div>
+    </div>
+  </header>
+<main id="top"><div class="intro"><div class="container"><nav aria-label="パンくず"><a href="/">ホーム</a> ／ <a href="/column/">コラム</a> ／ AI導入</nav>
+ <div class="intro-line"><div><div class="cap">AI導入</div><h1>AIに任せられる仕事と人が判断すべき仕事｜承認を入れる基準</h1><p>見積もりの問い合わせを例に、AIに任せる範囲、例外を止める条件、担当者に戻す仕組みを考えます。</p></div></div></div></div><div class="detail"><small class="draft">プレビュー用原稿・公開前確認中</small><article><p>AIに任せる作業を選ぶときは「誤りを誰が見つけられるか」「実行後に取り消せるか」「誰に影響するか」を確認します。問い合わせの要約と顧客への見積送付では、同じ文章作成でも必要な確認が変わります。</p>
+<h2>見積もり依頼を工程ごとに分ける</h2>
+<ol><li><strong>AIで候補を出す</strong>　依頼文から製品名、数量、希望納期を抽出します。確認者が原文と比べられるよう、該当箇所を一緒に表示します。</li>
+<li><strong>決めた式で計算する</strong>　単価は承認済みの価格表から取得し、数量との積や端数処理を決まった式で計算します。該当する品番がなければ処理を止めます。</li>
+<li><strong>人が決める</strong>　特別値引き、納期の確約、代替製品の提案は担当者が判断します。承認した金額と文面を記録してから送ります。</li></ol>
+<h2>曖昧な依頼をテストに入れる</h2>
+<p>「前回と同じものを、できれば来週までに追加で」と届いたら、商品も数量も確定していません。AIが前回の注文数量をそのまま使うと誤発注につながります。正しい処理は、候補の注文履歴を担当者に示し、確認質問の下書きを作って停止することです。</p>
+<h2>自動化を止める条件も決める</h2>
+<p>別の顧客の情報が混ざる、金額を勝手に補う、承認前の文面が送信されるといった重大な誤りは、1件でもその工程を停止する条件にできます。停止担当者と手動対応の方法を運用開始前に決めます。</p>
+<h2>よくある質問</h2><h3>正答率が高ければ承認を省けますか？</h3><p>誤りの割合だけでは判断できません。誤った場合の損失、検知までの時間、取り消しの可否を比べ、まずは内部用の分類など影響の小さい作業で試します。</p>
+<h2>参考資料</h2><ul><li><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST｜AIリスク管理フレームワーク ↗</a></li><li><a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence">NIST｜生成AI向けリスク管理指針 ↗</a></li></ul></article><p>執筆　GuideTech</p><a class="go" href="/service/ai/">AI導入・AIエージェント開発 <span aria-hidden="true">↗</span></a><h2>関連する記事</h2><a  class="row" href="/column/ai-agent-cost/"><div><strong>AIエージェント開発の費用と導入例。問い合わせ対応をどこまで任せるか</strong><p>AIエージェントの費用は、参照できる情報、実行を許す操作、結果の検証方法で変わります。返品相談を扱う想定で、三つの開発範囲を比較します。</p></div><span aria-hidden="true">↗</span></a><a  class="row" href="/column/chatgpt-internal-system/"><div><strong>ChatGPTを使った社内システムの作り方。規程検索から始める手順</strong><p>社内規程の検索なら、まず社員が何を知りたいかを集めます。既存のChatGPT環境で試せる範囲と、社内アプリからOpenAI APIを利用する範囲を分けて検討します。</p></div><span aria-hidden="true">↗</span></a></div><section id="contact" class="band night"><div class="container"><div class="cap">CONTACT</div><h2 class="section-title">どの作業に、時間がかかっていますか？</h2><p>普段使っているツールと、手間に感じることを教えてください。開発者が直接お答えします。</p><a class="go" href="/contact?topic=ai">業務自動化を相談する <span aria-hidden="true">↗</span></a></div></section></main><footer class="end"><div class="container"><div><a href="/" class="word">GuideTech</a><p>AI導入と業務自動化の開発パートナー</p></div><nav aria-label="サイトマップ"><a href="/service/">サービス</a>
+<a href="/works/">開発事例</a>
+<a href="/pricing/">料金</a>
+<a href="/demo/">デモ</a>
+<a href="/column/">コラム</a>
+<a href="/profile/">運営者情報</a>
+<a href="/tools/">無料ツール</a>
+<a href="/flow/">ご依頼の流れ</a>
+<a href="/faq/">よくある質問</a>
+<a href="/contact">お問い合わせ</a>
+<a href="/privacy/">個人情報の取り扱い</a>
+<a href="/japan-partner/">Japan Partner</a></nav><small>© GuideTech</small></div></footer></body></html>

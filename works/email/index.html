@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>営業メールの宛先管理から送信までを一元化 | GuideTech ガイドテック</title>
+<meta name="description" content="宛先一覧とメールの送信状況を同じ画面で確認し、定型文に必要な情報を差し込めるWebアプリです。">
+
+<link rel="canonical" href="https://guidetech.jp/works/email/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="営業メールの宛先管理から送信までを一元化 | GuideTech">
+<meta property="og:description" content="宛先一覧とメールの送信状況を同じ画面で確認し、定型文に必要な情報を差し込めるWebアプリです。">
+<meta property="og:url" content="https://guidetech.jp/works/email/">
+<meta property="og:image" content="https://guidetech.jp/assets/gt/coast-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","url":"https://guidetech.jp/works/email/","name":"営業メールの宛先管理から送信までを一元化","description":"宛先一覧とメールの送信状況を同じ画面で確認し、定型文に必要な情報を差し込めるWebアプリです。","image":"https://guidetech.jp/assets/gt/coast-share.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://guidetech.jp/"},{"@type":"ListItem","position":2,"name":"開発事例","item":"https://guidetech.jp/works/"},{"@type":"ListItem","position":3,"name":"営業メールの宛先管理から送信までを一元化","item":"https://guidetech.jp/works/email/"}]}]}</script>
+<link rel="stylesheet" href="/assets/gt/site.css">
+
+<link rel="stylesheet" href="/assets/gt/studio.css">
+<script defer src="/assets/gt/app.js"></script>
+  <!-- analytics:start -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function(){
+      var stored = null;
+      try { stored = localStorage.getItem('gt-consent'); } catch (e) {}
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: stored === 'granted' ? 'granted' : 'denied',
+        wait_for_update: 500
+      });
+    })();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3S3JEC00N4"></script>
+  <script>
+    gtag('js', new Date());
+    gtag('config', 'G-3S3JEC00N4');
+  </script>
+  <script defer src="/assets/gt/consent-ja.js"></script>
+  <!-- analytics:end -->
+</head>
+<body><header class="site-header">
+    <div class="container header-inner">
+      <a href="/#top" class="brand-logo" aria-label="GuideTech ホーム">
+        <span class="brand-mark">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 12a6 6 0 1 1-2.2-4.6"></path>
+            <line x1="12" y1="12" x2="20" y2="12"></line>
+            <polyline points="16 8 20 12 16 16"></polyline>
+          </svg>
+        </span>
+        <span class="brand-wordmark">Guide<span>Tech</span></span>
+      </a>
+
+      <nav class="header-nav" aria-label="メインナビゲーション" id="navigation"><a href="/service/">サービス</a>
+<a href="/works/">開発事例</a>
+<a href="/pricing/">料金</a>
+<a href="/demo/">デモ</a>
+<a href="/column/">コラム</a>
+<a href="/profile/">運営者情報</a></nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="ダークモード切り替え">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <line x1="12" y1="2" x2="12" y2="4"></line>
+            <line x1="12" y1="20" x2="12" y2="22"></line>
+            <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line>
+            <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
+            <line x1="2" y1="12" x2="4" y2="12"></line>
+            <line x1="20" y1="12" x2="22" y2="12"></line>
+            <line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line>
+            <line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line>
+          </svg>
+        </button>
+        <a class="btn-primary-pill" href="/contact">相談する</a>
+      <button class="menu" aria-label="メニュー" aria-expanded="false" aria-controls="navigation">☰</button></div>
+    </div>
+  </header>
+<main id="top"><div class="intro"><div class="container"><nav aria-label="パンくず"><a href="/">ホーム</a> ／ <a href="/works/">開発事例</a> ／ CASE 06</nav>
+ <div class="intro-line"><div><div class="cap">CASE 06</div><h1>営業メールの宛先管理から送信までを一元化</h1><p>宛先一覧とメールの送信状況を同じ画面で確認し、定型文に必要な情報を差し込めるWebアプリです。</p></div></div></div></div><div class="detail"><div class="mapline"><b>宛先の整理</b><b>文面の調整</b><b>履歴管理</b></div>
+<h2>開発のきっかけ</h2>
+<p>スプレッドシートから宛先をコピーし、メールを送ってから表に印を付ける運用では、記録し忘れたときに送信済みかどうかが分からなくなっていました。</p>
+<table><tbody><tr><th scope="row">開発前</th><td>管理表を確認 → 宛先と本文をコピー → 送信 → 管理表を更新</td></tr><tr><th scope="row">開発後</th><td>対象を選択 → 定型文に情報を差し込み → 送信 → 画面で状況を確認</td></tr></tbody></table>
+<h2>実装のポイント</h2>
+<p>宛先のデータと送信状況をデータベースで管理し、定型文への差し込みと送信を同じアプリにまとめました。</p>
+<p><strong>使用技術</strong>　Next.js、Prisma、データベース、メール配信</p>
+<h2>処理のイメージ</h2>
+<p>以下は動きを説明するための架空のデータです。</p>
+<table><tbody><tr><th scope="row">対象</th><td>資料送付を希望した担当者</td></tr><tr><th scope="row">差し込み</th><td>宛名、希望した資料名</td></tr><tr><th scope="row">確認</th><td>一覧で未送信と送信済みを区別</td></tr></tbody></table>
+<h2>変わったこと</h2>
+<p>アプリ内で対応状況が分かるようになり、メールと表の突き合わせにかかる手間を減らせました。</p>
+<h2>同じ仕組みを取り入れるには</h2>
+<p>送信目的と対象者、承認が必要なメールの種類を確認します。配信停止希望の管理や誤送信対策も含めて、適切な運用を検討します。</p>
+<p><a class="more" href="/service/development/">関連サービスを見る →</a></p>
+<p><a class="more" href="/demo/data-converter/">送信前の一覧整理をデモで試す →</a></p><h2>あわせて読みたい</h2><a  class="row" href="/column/email-draft-review/"><div><strong>メール対応をAIで効率化する方法｜Gmailの下書きと人の確認を分ける</strong><p>資料請求の返信を例に、AIに渡す情報、Gmailに下書きを作る処理、送信前に確認する項目をまとめます。</p></div><span aria-hidden="true">↗</span></a><a class="go" href="/works/">事例一覧に戻る <span aria-hidden="true">↗</span></a></div><section id="contact" class="band night"><div class="container"><div class="cap">CONTACT</div><h2 class="section-title">どの作業に、時間がかかっていますか？</h2><p>普段使っているツールと、手間に感じることを教えてください。開発者が直接お答えします。</p><a class="go" href="/contact?topic=development">業務自動化を相談する <span aria-hidden="true">↗</span></a></div></section></main><footer class="end"><div class="container"><div><a href="/" class="word">GuideTech</a><p>AI導入と業務自動化の開発パートナー</p></div><nav aria-label="サイトマップ"><a href="/service/">サービス</a>
+<a href="/works/">開発事例</a>
+<a href="/pricing/">料金</a>
+<a href="/demo/">デモ</a>
+<a href="/column/">コラム</a>
+<a href="/profile/">運営者情報</a>
+<a href="/tools/">無料ツール</a>
+<a href="/flow/">ご依頼の流れ</a>
+<a href="/faq/">よくある質問</a>
+<a href="/contact">お問い合わせ</a>
+<a href="/privacy/">個人情報の取り扱い</a>
+<a href="/japan-partner/">Japan Partner</a></nav><small>© GuideTech</small></div></footer></body></html>

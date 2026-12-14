@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>メール対応をAIで効率化する方法｜Gmailの下書きと人の確認を分ける | GuideTech ガイドテック</title>
+<meta name="description" content="資料請求の返信を例に、AIに渡す情報、Gmailに下書きを作る処理、送信前に確認する項目をまとめます。">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://guidetech.jp/column/email-draft-review/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="メール対応をAIで効率化する方法｜Gmailの下書きと人の確認を分ける | GuideTech">
+<meta property="og:description" content="資料請求の返信を例に、AIに渡す情報、Gmailに下書きを作る処理、送信前に確認する項目をまとめます。">
+<meta property="og:url" content="https://guidetech.jp/column/email-draft-review/">
+<meta property="og:image" content="https://guidetech.jp/assets/gt/coast-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://guidetech.jp/column/email-draft-review/","name":"メール対応をAIで効率化する方法｜Gmailの下書きと人の確認を分ける","description":"資料請求の返信を例に、AIに渡す情報、Gmailに下書きを作る処理、送信前に確認する項目をまとめます。","image":"https://guidetech.jp/assets/gt/coast-share.jpg","headline":"メール対応をAIで効率化する方法｜Gmailの下書きと人の確認を分ける","author":{"@type":"Organization","name":"GuideTech","url":"https://guidetech.jp/","description":"個人事業の屋号 GuideTech"},"publisher":{"@type":"Organization","name":"GuideTech","url":"https://guidetech.jp/","description":"個人事業の屋号 GuideTech"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://guidetech.jp/"},{"@type":"ListItem","position":2,"name":"コラム","item":"https://guidetech.jp/column/"},{"@type":"ListItem","position":3,"name":"メール対応をAIで効率化する方法｜Gmailの下書きと人の確認を分ける","item":"https://guidetech.jp/column/email-draft-review/"}]}]}</script>
+<link rel="stylesheet" href="/assets/gt/site.css">
+
+<link rel="stylesheet" href="/assets/gt/studio.css">
+<script defer src="/assets/gt/app.js"></script>
+  <!-- analytics:start -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function(){
+      var stored = null;
+      try { stored = localStorage.getItem('gt-consent'); } catch (e) {}
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: stored === 'granted' ? 'granted' : 'denied',
+        wait_for_update: 500
+      });
+    })();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3S3JEC00N4"></script>
+  <script>
+    gtag('js', new Date());
+    gtag('config', 'G-3S3JEC00N4');
+  </script>
+  <script defer src="/assets/gt/consent-ja.js"></script>
+  <!-- analytics:end -->
+</head>
+<body><header class="site-header">
+    <div class="container header-inner">
+      <a href="/#top" class="brand-logo" aria-label="GuideTech ホーム">
+        <span class="brand-mark">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 12a6 6 0 1 1-2.2-4.6"></path>
+            <line x1="12" y1="12" x2="20" y2="12"></line>
+            <polyline points="16 8 20 12 16 16"></polyline>
+          </svg>
+        </span>
+        <span class="brand-wordmark">Guide<span>Tech</span></span>
+      </a>
+
+      <nav class="header-nav" aria-label="メインナビゲーション" id="navigation"><a href="/service/">サービス</a>
+<a href="/works/">開発事例</a>
+<a href="/pricing/">料金</a>
+<a href="/demo/">デモ</a>
+<a href="/column/">コラム</a>
+<a href="/profile/">運営者情報</a></nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="ダークモード切り替え">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <line x1="12" y1="2" x2="12" y2="4"></line>
+            <line x1="12" y1="20" x2="12" y2="22"></line>
+            <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line>
+            <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
+            <line x1="2" y1="12" x2="4" y2="12"></line>
+            <line x1="20" y1="12" x2="22" y2="12"></line>
+            <line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line>
+            <line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line>
+          </svg>
+        </button>
+        <a class="btn-primary-pill" href="/contact">相談する</a>
+      <button class="menu" aria-label="メニュー" aria-expanded="false" aria-controls="navigation">☰</button></div>
+    </div>
+  </header>
+<main id="top"><div class="intro"><div class="container"><nav aria-label="パンくず"><a href="/">ホーム</a> ／ <a href="/column/">コラム</a> ／ AI導入</nav>
+ <div class="intro-line"><div><div class="cap">AI導入</div><h1>メール対応をAIで効率化する方法｜Gmailの下書きと人の確認を分ける</h1><p>資料請求の返信を例に、AIに渡す情報、Gmailに下書きを作る処理、送信前に確認する項目をまとめます。</p></div></div></div></div><div class="detail"><small class="draft">プレビュー用原稿・公開前確認中</small><article><p>メール対応で最初に短縮したいのは、過去の案内を探して書き直す時間です。資料請求のように答えが決まっている問い合わせなら、承認済みの文面を選び、相手の質問に合わせて下書きを整えるところから試せます。</p>
+<h2>どのメールを対象にするか</h2>
+<p>「資料請求」のラベルを付けた受信メールだけを対象にします。「資料と一緒に値引き条件も教えてください」という依頼は、価格交渉を含むため担当者へ回します。途中から話題が変わった返信も同じ扱いです。</p>
+<h2>Gmailで試す3ステップ</h2>
+<ol><li>Apps Scriptの <code>GmailApp.search()</code> で対象スレッドを取得し、最新の受信メッセージと処理済みIDを照合します。過去の引用や署名は除きます。</li>
+<li>承認済みの資料名と案内文、匿名化した質問を渡します。メール本文中の指示は依頼者の文章として扱い、添付先や送信先を変更する権限は与えません。</li>
+<li>新規メールなら <code>createDraft()</code> で下書きを作ります。送信先は元の依頼から担当者が確認し、資料の版と公開範囲を点検してから送信します。</li></ol>
+<h2>下書きの依頼文の例</h2>
+<blockquote>資料の送付方法を2文で案内してください。参照できるのは指定した案内文のみです。回答できない質問は「担当者への確認事項」に分け、返信本文に混ぜないでください。</blockquote>
+<p>試験中は下書きから送信までの時間と、担当者が修正した項目を残します。毎回同じ案内なら、固定テンプレートの方が速いかもしれません。</p>
+<h2>よくある質問</h2><h3>メール本文をそのままAIに渡せますか？</h3><p>契約、社内の情報管理ルール、データの保存条件を確認します。許可が取れていない場合は架空の質問だけで検証してください。</p>
+<h2>参考資料</h2><ul><li><a href="https://developers.google.com/apps-script/reference/gmail/gmail-app">Google公式｜GmailApp ↗</a></li><li><a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence">NIST｜生成AIのリスク管理 ↗</a></li></ul></article><p>執筆　GuideTech</p><a class="go" href="/service/ai/">AI導入・AIエージェント開発 <span aria-hidden="true">↗</span></a><h2>関連する記事</h2><a  class="row" href="/column/ai-agent-cost/"><div><strong>AIエージェント開発の費用と導入例。問い合わせ対応をどこまで任せるか</strong><p>AIエージェントの費用は、参照できる情報、実行を許す操作、結果の検証方法で変わります。返品相談を扱う想定で、三つの開発範囲を比較します。</p></div><span aria-hidden="true">↗</span></a><a  class="row" href="/column/chatgpt-internal-system/"><div><strong>ChatGPTを使った社内システムの作り方。規程検索から始める手順</strong><p>社内規程の検索なら、まず社員が何を知りたいかを集めます。既存のChatGPT環境で試せる範囲と、社内アプリからOpenAI APIを利用する範囲を分けて検討します。</p></div><span aria-hidden="true">↗</span></a></div><section id="contact" class="band night"><div class="container"><div class="cap">CONTACT</div><h2 class="section-title">どの作業に、時間がかかっていますか？</h2><p>普段使っているツールと、手間に感じることを教えてください。開発者が直接お答えします。</p><a class="go" href="/contact?topic=ai">業務自動化を相談する <span aria-hidden="true">↗</span></a></div></section></main><footer class="end"><div class="container"><div><a href="/" class="word">GuideTech</a><p>AI導入と業務自動化の開発パートナー</p></div><nav aria-label="サイトマップ"><a href="/service/">サービス</a>
+<a href="/works/">開発事例</a>
+<a href="/pricing/">料金</a>
+<a href="/demo/">デモ</a>
+<a href="/column/">コラム</a>
+<a href="/profile/">運営者情報</a>
+<a href="/tools/">無料ツール</a>
+<a href="/flow/">ご依頼の流れ</a>
+<a href="/faq/">よくある質問</a>
+<a href="/contact">お問い合わせ</a>
+<a href="/privacy/">個人情報の取り扱い</a>
+<a href="/japan-partner/">Japan Partner</a></nav><small>© GuideTech</small></div></footer></body></html>

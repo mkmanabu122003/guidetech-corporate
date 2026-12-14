@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GoogleスプレッドシートとAIを連携して問い合わせを分類する方法 | GuideTech ガイドテック</title>
+<meta name="description" content="GASで未処理の行を取得し、AIの分類候補を別列に書き戻す例です。入力範囲と再実行の条件を整理します。">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://guidetech.jp/column/sheets-ai-classification/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="GoogleスプレッドシートとAIを連携して問い合わせを分類する方法 | GuideTech">
+<meta property="og:description" content="GASで未処理の行を取得し、AIの分類候補を別列に書き戻す例です。入力範囲と再実行の条件を整理します。">
+<meta property="og:url" content="https://guidetech.jp/column/sheets-ai-classification/">
+<meta property="og:image" content="https://guidetech.jp/assets/gt/coast-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://guidetech.jp/column/sheets-ai-classification/","name":"GoogleスプレッドシートとAIを連携して問い合わせを分類する方法","description":"GASで未処理の行を取得し、AIの分類候補を別列に書き戻す例です。入力範囲と再実行の条件を整理します。","image":"https://guidetech.jp/assets/gt/coast-share.jpg","headline":"GoogleスプレッドシートとAIを連携して問い合わせを分類する方法","author":{"@type":"Organization","name":"GuideTech","url":"https://guidetech.jp/","description":"個人事業の屋号 GuideTech"},"publisher":{"@type":"Organization","name":"GuideTech","url":"https://guidetech.jp/","description":"個人事業の屋号 GuideTech"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://guidetech.jp/"},{"@type":"ListItem","position":2,"name":"コラム","item":"https://guidetech.jp/column/"},{"@type":"ListItem","position":3,"name":"GoogleスプレッドシートとAIを連携して問い合わせを分類する方法","item":"https://guidetech.jp/column/sheets-ai-classification/"}]}]}</script>
+<link rel="stylesheet" href="/assets/gt/site.css">
+
+<link rel="stylesheet" href="/assets/gt/studio.css">
+<script defer src="/assets/gt/app.js"></script>
+  <!-- analytics:start -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function(){
+      var stored = null;
+      try { stored = localStorage.getItem('gt-consent'); } catch (e) {}
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: stored === 'granted' ? 'granted' : 'denied',
+        wait_for_update: 500
+      });
+    })();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3S3JEC00N4"></script>
+  <script>
+    gtag('js', new Date());
+    gtag('config', 'G-3S3JEC00N4');
+  </script>
+  <script defer src="/assets/gt/consent-ja.js"></script>
+  <!-- analytics:end -->
+</head>
+<body><header class="site-header">
+    <div class="container header-inner">
+      <a href="/#top" class="brand-logo" aria-label="GuideTech ホーム">
+        <span class="brand-mark">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 12a6 6 0 1 1-2.2-4.6"></path>
+            <line x1="12" y1="12" x2="20" y2="12"></line>
+            <polyline points="16 8 20 12 16 16"></polyline>
+          </svg>
+        </span>
+        <span class="brand-wordmark">Guide<span>Tech</span></span>
+      </a>
+
+      <nav class="header-nav" aria-label="メインナビゲーション" id="navigation"><a href="/service/">サービス</a>
+<a href="/works/">開発事例</a>
+<a href="/pricing/">料金</a>
+<a href="/demo/">デモ</a>
+<a href="/column/">コラム</a>
+<a href="/profile/">運営者情報</a></nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="ダークモード切り替え">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <line x1="12" y1="2" x2="12" y2="4"></line>
+            <line x1="12" y1="20" x2="12" y2="22"></line>
+            <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line>
+            <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
+            <line x1="2" y1="12" x2="4" y2="12"></line>
+            <line x1="20" y1="12" x2="22" y2="12"></line>
+            <line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line>
+            <line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line>
+          </svg>
+        </button>
+        <a class="btn-primary-pill" href="/contact">相談する</a>
+      <button class="menu" aria-label="メニュー" aria-expanded="false" aria-controls="navigation">☰</button></div>
+    </div>
+  </header>
+<main id="top"><div class="intro"><div class="container"><nav aria-label="パンくず"><a href="/">ホーム</a> ／ <a href="/column/">コラム</a> ／ AI導入</nav>
+ <div class="intro-line"><div><div class="cap">AI導入</div><h1>GoogleスプレッドシートとAIを連携して問い合わせを分類する方法</h1><p>GASで未処理の行を取得し、AIの分類候補を別列に書き戻す例です。入力範囲と再実行の条件を整理します。</p></div></div></div></div><div class="detail"><small class="draft">プレビュー用原稿・公開前確認中</small><article><p>問い合わせ一覧にAIの提案を追加するには、スプレッドシートに「本文」「AI候補」「確定分類」を別々に用意します。担当者が直した答えが次回の処理で消えず、どの分類が苦手かも調べられます。</p>
+<h2>試験用のシートを作る</h2>
+<p>例として、A列に受付番号、B列に個人情報を取り除いた要旨、C列にAI候補、D列に担当者の確定分類を置きます。分類は「見積」「サポート」「その他」「要確認」の4種類に絞ります。</p>
+<h2>Apps Scriptから処理する流れ</h2>
+<ol><li>最初はメニューから手動実行します。対象範囲を <code>getValues()</code> で読み、B列に内容がありC・D列が空の行を選びます。</li>
+<li>承認済みのAIサービスに要旨のみを渡します。分類名を選択肢から1つ返すよう指定し、判断できない場合は「要確認」とします。</li>
+<li>出力が許可した4種類のどれかを確認します。受付番号と要旨が変わっていないか再確認し、C列だけを更新します。複数行に <code>setValues()</code> を使う場合は範囲と配列の行列数を合わせます。</li></ol>
+<h2>具体例で動作を確かめる</h2>
+<p>「10名で使う場合の費用は？」は見積、「昨日からログインできない」はサポートです。「見積書が開けない」は単語だけなら見積に見えます。こうした境界例を用意し、担当者の判断と比べてから自動実行へ進みます。</p>
+<h2>よくある質問</h2><h3>APIキーを非表示のセルに置いてもよいですか？</h3><p>非表示は閲覧制限になりません。キーをシートに書かず、実行環境の権限を絞ってください。スクリプトプロパティも同じスクリプトの利用者で共有されるため、編集者が多い場合は別の管理環境を検討します。</p>
+<h2>参考資料</h2><ul><li><a href="https://developers.google.com/apps-script/reference/spreadsheet/range">Google公式｜Range ↗</a></li><li><a href="https://developers.google.com/apps-script/reference/properties/properties-service">Google公式｜PropertiesService ↗</a></li><li><a href="https://platform.openai.com/docs/guides/structured-outputs">OpenAI公式｜構造化出力 ↗</a></li></ul></article><p>執筆　GuideTech</p><a class="go" href="/service/ai/">AI導入・AIエージェント開発 <span aria-hidden="true">↗</span></a><h2>関連する記事</h2><a  class="row" href="/column/ai-agent-cost/"><div><strong>AIエージェント開発の費用と導入例。問い合わせ対応をどこまで任せるか</strong><p>AIエージェントの費用は、参照できる情報、実行を許す操作、結果の検証方法で変わります。返品相談を扱う想定で、三つの開発範囲を比較します。</p></div><span aria-hidden="true">↗</span></a><a  class="row" href="/column/chatgpt-internal-system/"><div><strong>ChatGPTを使った社内システムの作り方。規程検索から始める手順</strong><p>社内規程の検索なら、まず社員が何を知りたいかを集めます。既存のChatGPT環境で試せる範囲と、社内アプリからOpenAI APIを利用する範囲を分けて検討します。</p></div><span aria-hidden="true">↗</span></a></div><section id="contact" class="band night"><div class="container"><div class="cap">CONTACT</div><h2 class="section-title">どの作業に、時間がかかっていますか？</h2><p>普段使っているツールと、手間に感じることを教えてください。開発者が直接お答えします。</p><a class="go" href="/contact?topic=ai">業務自動化を相談する <span aria-hidden="true">↗</span></a></div></section></main><footer class="end"><div class="container"><div><a href="/" class="word">GuideTech</a><p>AI導入と業務自動化の開発パートナー</p></div><nav aria-label="サイトマップ"><a href="/service/">サービス</a>
+<a href="/works/">開発事例</a>
+<a href="/pricing/">料金</a>
+<a href="/demo/">デモ</a>
+<a href="/column/">コラム</a>
+<a href="/profile/">運営者情報</a>
+<a href="/tools/">無料ツール</a>
+<a href="/flow/">ご依頼の流れ</a>
+<a href="/faq/">よくある質問</a>
+<a href="/contact">お問い合わせ</a>
+<a href="/privacy/">個人情報の取り扱い</a>
+<a href="/japan-partner/">Japan Partner</a></nav><small>© GuideTech</small></div></footer></body></html>

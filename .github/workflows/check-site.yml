@@ -18,6 +18,7 @@ jobs:
       # drift, someone edited output instead of the source.
       - name: Regenerate and confirm no drift
         run: |
+          node scripts/studio.mjs
           node scripts/generate-sourcing-articles.mjs
           node scripts/apply-analytics.mjs
           if ! git diff --quiet; then

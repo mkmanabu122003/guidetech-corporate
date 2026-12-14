@@ -1,0 +1,29 @@
+.gt-demo{margin:30px 0;line-height:1.65;color:var(--ink-body);overflow-wrap:anywhere}
+.gt-demo small{display:block;font-size:13px;margin:12px 0;color:var(--ink-muted)}
+.gd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:16px 0}
+.gd-tools,.gd-paper{border-radius:14px;padding:clamp(16px,3vw,34px);background:var(--bg-tint)}
+.gt-demo label{display:block;font-size:14px}
+.gt-demo :is(input,textarea,select){display:block;min-width:0;width:100%;max-width:100%;background:var(--bg-page);border:1px solid var(--rule-hover);border-radius:6px;padding:10px;font-weight:400;font-size:16px;margin:4px 0 12px}
+.gt-demo textarea{font-family:monospace;line-height:1.8}
+.gd-paper{background:white;color:#142748;border:1px solid #dde3ef;border-top:5px solid #315cff;box-shadow:var(--shadow-panel)}
+.gd-paper small{color:#536889}
+.gd-paper h2{margin:14px 0;color:#142748}
+.gd-paper hr{border:0;border-bottom:1px solid #dde3ef;margin:16px 0}
+.gd-amount{color:#214fd4;font:600 clamp(20px,3vw,32px)/1.6 var(--font-latin);margin:14px 0}
+.gd-error{color:var(--ink-head);font-weight:600}
+.gd-actions{display:flex;gap:14px;flex-wrap:wrap;margin:20px 0}
+.gt-demo button{border:0;border-radius:32px;padding:13px 22px;background:var(--blue-primary);color:white;cursor:pointer;font-size:15px;font-weight:600}
+.gt-demo button+button{background:var(--bg-well);color:var(--ink-body)}
+.gt-demo button:disabled{cursor:default;opacity:.5}
+.gt-demo button:hover:enabled{filter:brightness(.88)}
+.gt-demo li{list-style:none;border-left:3px solid var(--rule);background:var(--bg-tint);padding:12px 20px;margin-bottom:6px}
+.gt-demo li.ready{border-color:var(--blue-primary);background:var(--blue-badge-bg)}
+.gt-demo li div{font-size:14px;margin-top:3px}
+.gt-demo li.ready b,.gd-status{color:var(--blue-label)}
+@media(max-width:720px){.gd-grid{grid-template-columns:minmax(0,1fr)}}
+@media print{
+ body:has(.gd-paper) :not(:has(.gd-paper),.gd-paper,.gd-paper *){display:none!important}
+ body:has(.gd-paper),body:has(.gd-paper) *{background:white!important;box-shadow:none!important;margin-top:0}
+ .gd-grid{grid-template-columns:1fr}
+ .gd-paper{padding:32pt}
+}

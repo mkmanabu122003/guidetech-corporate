@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSVデータの自動整形 | GuideTech ガイドテック</title>
+<meta name="description" content="先頭行を見出しとして残し、各項目の前後の空白と空行を取り除いてから、内容が同じ行を1件にまとめます。">
+
+<link rel="canonical" href="https://guidetech.jp/demo/data-converter/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CSVデータの自動整形 | GuideTech">
+<meta property="og:description" content="先頭行を見出しとして残し、各項目の前後の空白と空行を取り除いてから、内容が同じ行を1件にまとめます。">
+<meta property="og:url" content="https://guidetech.jp/demo/data-converter/">
+<meta property="og:image" content="https://guidetech.jp/assets/gt/coast-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","url":"https://guidetech.jp/demo/data-converter/","name":"CSVデータの自動整形","description":"先頭行を見出しとして残し、各項目の前後の空白と空行を取り除いてから、内容が同じ行を1件にまとめます。","image":"https://guidetech.jp/assets/gt/coast-share.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://guidetech.jp/"},{"@type":"ListItem","position":2,"name":"体験デモ","item":"https://guidetech.jp/demo/"},{"@type":"ListItem","position":3,"name":"CSVデータの自動整形","item":"https://guidetech.jp/demo/data-converter/"}]}]}</script>
+<link rel="stylesheet" href="/assets/gt/site.css">
+
+<link rel="stylesheet" href="/assets/gt/studio.css">
+<script defer src="/assets/gt/app.js"></script>
+  <!-- analytics:start -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function(){
+      var stored = null;
+      try { stored = localStorage.getItem('gt-consent'); } catch (e) {}
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: stored === 'granted' ? 'granted' : 'denied',
+        wait_for_update: 500
+      });
+    })();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3S3JEC00N4"></script>
+  <script>
+    gtag('js', new Date());
+    gtag('config', 'G-3S3JEC00N4');
+  </script>
+  <script defer src="/assets/gt/consent-ja.js"></script>
+  <!-- analytics:end -->
+</head>
+<body><header class="site-header">
+    <div class="container header-inner">
+      <a href="/#top" class="brand-logo" aria-label="GuideTech ホーム">
+        <span class="brand-mark">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 12a6 6 0 1 1-2.2-4.6"></path>
+            <line x1="12" y1="12" x2="20" y2="12"></line>
+            <polyline points="16 8 20 12 16 16"></polyline>
+          </svg>
+        </span>
+        <span class="brand-wordmark">Guide<span>Tech</span></span>
+      </a>
+
+      <nav class="header-nav" aria-label="メインナビゲーション" id="navigation"><a href="/service/">サービス</a>
+<a href="/works/">開発事例</a>
+<a href="/pricing/">料金</a>
+<a href="/demo/">デモ</a>
+<a href="/column/">コラム</a>
+<a href="/profile/">運営者情報</a></nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="ダークモード切り替え">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <line x1="12" y1="2" x2="12" y2="4"></line>
+            <line x1="12" y1="20" x2="12" y2="22"></line>
+            <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line>
+            <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
+            <line x1="2" y1="12" x2="4" y2="12"></line>
+            <line x1="20" y1="12" x2="22" y2="12"></line>
+            <line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line>
+            <line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line>
+          </svg>
+        </button>
+        <a class="btn-primary-pill" href="/contact">相談する</a>
+      <button class="menu" aria-label="メニュー" aria-expanded="false" aria-controls="navigation">☰</button></div>
+    </div>
+  </header>
+<main id="top"><div class="intro"><div class="container"><nav aria-label="パンくず"><a href="/">ホーム</a> ／ <a href="/demo/">体験デモ</a> ／ DEMO</nav>
+ <div class="intro-line"><div><div class="cap">DEMO</div><h1>CSVデータの自動整形</h1><p>先頭行を見出しとして残し、各項目の前後の空白と空行を取り除いてから、内容が同じ行を1件にまとめます。</p></div></div></div></div><div class="detail"><link rel="stylesheet" href="/assets/gt/demos.css">
+<div class="gt-demo" data-demo="csv">
+<small>入力内容はこのブラウザ内で処理します。実在する個人や取引先の情報は入力しないでください。</small>
+
+<div class="gd-grid">
+<label>整形前<textarea rows="7" spellcheck="false">品目, 地域, 数量
+ファイル , 東京 , 3
+クリップ, 大阪 , 2
+ファイル,東京,3
+ ノート,東京,5</textarea></label>
+<label>整形後<textarea rows="7" readonly></textarea></label>
+</div>
+<label>CSVファイルを選択（UTF-8、1MBまで）<input type="file" accept=".csv,text/csv"></label>
+<small>カンマ区切り、見出しを含め1万行まで。表計算ソフトで数式になる可能性のある値には、保存時に先頭に「'」を付けます。</small>
+<div class="gd-status" role="status"></div>
+<div class="gd-actions"><button data-save>整形したCSVを保存</button></div>
+</div>
+<script src="/assets/gt/demos.js" defer></script><a class="go" href="/contact?topic=automation">自社の業務に合わせて開発を相談する <span aria-hidden="true">↗</span></a><a class="go" href="/demo/">ほかのデモ <span aria-hidden="true">↗</span></a></div></main><footer class="end"><div class="container"><div><a href="/" class="word">GuideTech</a><p>AI導入と業務自動化の開発パートナー</p></div><nav aria-label="サイトマップ"><a href="/service/">サービス</a>
+<a href="/works/">開発事例</a>
+<a href="/pricing/">料金</a>
+<a href="/demo/">デモ</a>
+<a href="/column/">コラム</a>
+<a href="/profile/">運営者情報</a>
+<a href="/tools/">無料ツール</a>
+<a href="/flow/">ご依頼の流れ</a>
+<a href="/faq/">よくある質問</a>
+<a href="/contact">お問い合わせ</a>
+<a href="/privacy/">個人情報の取り扱い</a>
+<a href="/japan-partner/">Japan Partner</a></nav><small>© GuideTech</small></div></footer></body></html>

@@ -1,0 +1,277 @@
+[
+  {
+    "url": "/service/",
+    "title": "サービス",
+    "hide": false
+  },
+  {
+    "url": "/works/",
+    "title": "開発事例",
+    "hide": false
+  },
+  {
+    "url": "/profile/",
+    "title": "運営者情報",
+    "hide": false
+  },
+  {
+    "url": "/flow/",
+    "title": "ご依頼の流れ",
+    "hide": false
+  },
+  {
+    "url": "/faq/",
+    "title": "よくある質問",
+    "hide": false
+  },
+  {
+    "url": "/demo/",
+    "title": "自動化を体験する",
+    "hide": false
+  },
+  {
+    "url": "/demo/invoice/",
+    "title": "請求書の自動作成",
+    "hide": false
+  },
+  {
+    "url": "/demo/data-converter/",
+    "title": "CSVデータの自動整形",
+    "hide": false
+  },
+  {
+    "url": "/demo/workflow/",
+    "title": "問い合わせ対応の自動化",
+    "hide": false
+  },
+  {
+    "url": "/pricing/",
+    "title": "料金と開発期間の目安",
+    "hide": true
+  },
+  {
+    "url": "/tools/",
+    "title": "無料ツール",
+    "hide": false
+  },
+  {
+    "url": "/tools/estimate/",
+    "title": "開発費用と期間の簡易見積もり",
+    "hide": true
+  },
+  {
+    "url": "/tools/roi-calculator/",
+    "title": "業務自動化の費用対効果シミュレーター",
+    "hide": false
+  },
+  {
+    "url": "/contact",
+    "title": "業務自動化を相談する",
+    "hide": false
+  },
+  {
+    "url": "/thanks",
+    "title": "お問い合わせを受け付けました",
+    "hide": true
+  },
+  {
+    "url": "/privacy/",
+    "title": "個人情報の取り扱い",
+    "hide": false
+  },
+  {
+    "url": "/404",
+    "title": "ページが見つかりません",
+    "hide": true
+  },
+  {
+    "url": "/service/ai/",
+    "title": "AI導入・AIエージェント開発",
+    "hide": false
+  },
+  {
+    "url": "/service/automation/",
+    "title": "業務自動化・システム連携",
+    "hide": false
+  },
+  {
+    "url": "/service/development/",
+    "title": "Webアプリ・業務システム開発",
+    "hide": false
+  },
+  {
+    "url": "/service/consulting/",
+    "title": "IT・AI顧問と継続改善のご相談",
+    "hide": false
+  },
+  {
+    "url": "/works/invoice/",
+    "title": "入力フォームからExcel請求書を自動作成",
+    "hide": false
+  },
+  {
+    "url": "/works/sales/",
+    "title": "営業候補の調査と提案文の下書きを一つの流れに",
+    "hide": false
+  },
+  {
+    "url": "/works/notion/",
+    "title": "Notionのタスク管理環境をまとめて構築",
+    "hide": false
+  },
+  {
+    "url": "/works/monitoring/",
+    "title": "求人情報の更新を検知して差分だけを通知",
+    "hide": false
+  },
+  {
+    "url": "/works/social-media/",
+    "title": "訪日観光の情報をAIで原稿化し、Xへ定期投稿",
+    "hide": false
+  },
+  {
+    "url": "/works/email/",
+    "title": "営業メールの宛先管理から送信までを一元化",
+    "hide": false
+  },
+  {
+    "url": "/service/seo/",
+    "title": "検索流入と業務改善",
+    "hide": false
+  },
+  {
+    "url": "/service/media/",
+    "title": "情報発信の効率化",
+    "hide": false
+  },
+  {
+    "url": "/column/",
+    "title": "コラム",
+    "hide": false
+  },
+  {
+    "url": "/column/automation-outsourcing-cost/",
+    "title": "業務自動化の外注費はいくら？ 月末の請求処理から予算を逆算する",
+    "hide": true
+  },
+  {
+    "url": "/column/independent-ai-consultant/",
+    "title": "AI導入支援を個人に依頼するときの選び方と契約前の質問",
+    "hide": true
+  },
+  {
+    "url": "/column/gas-outsourcing/",
+    "title": "GAS開発の外注費を左右する条件と、依頼書の書き方",
+    "hide": true
+  },
+  {
+    "url": "/column/excel-automation/",
+    "title": "Excel業務の自動化を依頼する方法。月次集計で選ぶ三つの手段",
+    "hide": true
+  },
+  {
+    "url": "/column/ai-agent-cost/",
+    "title": "AIエージェント開発の費用と導入例。問い合わせ対応をどこまで任せるか",
+    "hide": true
+  },
+  {
+    "url": "/column/small-system-budget/",
+    "title": "小規模な業務システムの開発費用と相場を比較する見積もり表",
+    "hide": true
+  },
+  {
+    "url": "/column/line-bot-development/",
+    "title": "LINE Bot開発の費用と依頼の流れ。返信とリマインドを分けて考える",
+    "hide": true
+  },
+  {
+    "url": "/column/chatgpt-internal-system/",
+    "title": "ChatGPTを使った社内システムの作り方。規程検索から始める手順",
+    "hide": true
+  },
+  {
+    "url": "/column/invoice-automation/",
+    "title": "請求書作成を自動化する方法。Excelの書式を残して転記を減らす",
+    "hide": true
+  },
+  {
+    "url": "/column/sales-list-workflow/",
+    "title": "営業リスト作成を効率化する方法。重複整理から担当者の割り当てまで",
+    "hide": true
+  },
+  {
+    "url": "/column/notion-api-workflow/",
+    "title": "Notion APIで業務を自動化する方法｜問い合わせをタスクに変える",
+    "hide": true
+  },
+  {
+    "url": "/column/sheets-ai-classification/",
+    "title": "GoogleスプレッドシートとAIを連携して問い合わせを分類する方法",
+    "hide": true
+  },
+  {
+    "url": "/column/email-draft-review/",
+    "title": "メール対応をAIで効率化する方法｜Gmailの下書きと人の確認を分ける",
+    "hide": true
+  },
+  {
+    "url": "/column/website-change-alerts/",
+    "title": "Webサイトの更新を自動検知する方法｜募集情報の変更だけを通知する",
+    "hide": true
+  },
+  {
+    "url": "/column/line-ai-handoff/",
+    "title": "LINEと生成AIを連携する方法｜予約の問い合わせを有人対応につなぐ",
+    "hide": true
+  },
+  {
+    "url": "/column/small-business-ai-use/",
+    "title": "中小企業のAI活用事例｜営業準備とSNS運用をどこまで任せるか",
+    "hide": true
+  },
+  {
+    "url": "/column/solo-business-automation/",
+    "title": "一人社長の業務自動化｜毎月の請求と入金確認を軽くする順番",
+    "hide": true
+  },
+  {
+    "url": "/column/back-office-workflow/",
+    "title": "バックオフィス業務の自動化事例｜申請から承認、帳票出力まで",
+    "hide": true
+  },
+  {
+    "url": "/column/chatgpt-claude-business/",
+    "title": "ChatGPTとClaudeの業務利用比較｜同じ資料で選ぶための評価手順",
+    "hide": true
+  },
+  {
+    "url": "/column/human-review-ai/",
+    "title": "AIに任せられる仕事と人が判断すべき仕事｜承認を入れる基準",
+    "hide": true
+  },
+  {
+    "url": "/column/ai-pilot/",
+    "title": "生成AIの社内導入、最初に試す業務の選び方",
+    "hide": false
+  },
+  {
+    "url": "/column/editorial/",
+    "title": "技術記事を公開する前の編集チェックリスト",
+    "hide": false
+  },
+  {
+    "url": "/column/renewal/",
+    "title": "Webサイト刷新前に作るURL移行表の書き方",
+    "hide": false
+  },
+  {
+    "url": "/column/seo-leads/",
+    "title": "検索流入があっても問い合わせが増えないときの確認手順",
+    "hide": false
+  },
+  {
+    "url": "/",
+    "title": "AI導入・業務自動化の開発支援",
+    "hide": false
+  }
+]

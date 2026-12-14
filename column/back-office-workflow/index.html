@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>バックオフィス業務の自動化事例｜申請から承認、帳票出力まで | GuideTech ガイドテック</title>
+<meta name="description" content="経費精算を例に、申請の不備、差し戻し、二重出力まで扱える業務フローと運用テストの作り方を説明します。">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://guidetech.jp/column/back-office-workflow/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="バックオフィス業務の自動化事例｜申請から承認、帳票出力まで | GuideTech">
+<meta property="og:description" content="経費精算を例に、申請の不備、差し戻し、二重出力まで扱える業務フローと運用テストの作り方を説明します。">
+<meta property="og:url" content="https://guidetech.jp/column/back-office-workflow/">
+<meta property="og:image" content="https://guidetech.jp/assets/gt/coast-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://guidetech.jp/column/back-office-workflow/","name":"バックオフィス業務の自動化事例｜申請から承認、帳票出力まで","description":"経費精算を例に、申請の不備、差し戻し、二重出力まで扱える業務フローと運用テストの作り方を説明します。","image":"https://guidetech.jp/assets/gt/coast-share.jpg","headline":"バックオフィス業務の自動化事例｜申請から承認、帳票出力まで","author":{"@type":"Organization","name":"GuideTech","url":"https://guidetech.jp/","description":"個人事業の屋号 GuideTech"},"publisher":{"@type":"Organization","name":"GuideTech","url":"https://guidetech.jp/","description":"個人事業の屋号 GuideTech"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://guidetech.jp/"},{"@type":"ListItem","position":2,"name":"コラム","item":"https://guidetech.jp/column/"},{"@type":"ListItem","position":3,"name":"バックオフィス業務の自動化事例｜申請から承認、帳票出力まで","item":"https://guidetech.jp/column/back-office-workflow/"}]}]}</script>
+<link rel="stylesheet" href="/assets/gt/site.css">
+
+<link rel="stylesheet" href="/assets/gt/studio.css">
+<script defer src="/assets/gt/app.js"></script>
+  <!-- analytics:start -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function(){
+      var stored = null;
+      try { stored = localStorage.getItem('gt-consent'); } catch (e) {}
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: stored === 'granted' ? 'granted' : 'denied',
+        wait_for_update: 500
+      });
+    })();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3S3JEC00N4"></script>
+  <script>
+    gtag('js', new Date());
+    gtag('config', 'G-3S3JEC00N4');
+  </script>
+  <script defer src="/assets/gt/consent-ja.js"></script>
+  <!-- analytics:end -->
+</head>
+<body><header class="site-header">
+    <div class="container header-inner">
+      <a href="/#top" class="brand-logo" aria-label="GuideTech ホーム">
+        <span class="brand-mark">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 12a6 6 0 1 1-2.2-4.6"></path>
+            <line x1="12" y1="12" x2="20" y2="12"></line>
+            <polyline points="16 8 20 12 16 16"></polyline>
+          </svg>
+        </span>
+        <span class="brand-wordmark">Guide<span>Tech</span></span>
+      </a>
+
+      <nav class="header-nav" aria-label="メインナビゲーション" id="navigation"><a href="/service/">サービス</a>
+<a href="/works/">開発事例</a>
+<a href="/pricing/">料金</a>
+<a href="/demo/">デモ</a>
+<a href="/column/">コラム</a>
+<a href="/profile/">運営者情報</a></nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="ダークモード切り替え">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <line x1="12" y1="2" x2="12" y2="4"></line>
+            <line x1="12" y1="20" x2="12" y2="22"></line>
+            <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line>
+            <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
+            <line x1="2" y1="12" x2="4" y2="12"></line>
+            <line x1="20" y1="12" x2="22" y2="12"></line>
+            <line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line>
+            <line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line>
+          </svg>
+        </button>
+        <a class="btn-primary-pill" href="/contact">相談する</a>
+      <button class="menu" aria-label="メニュー" aria-expanded="false" aria-controls="navigation">☰</button></div>
+    </div>
+  </header>
+<main id="top"><div class="intro"><div class="container"><nav aria-label="パンくず"><a href="/">ホーム</a> ／ <a href="/column/">コラム</a> ／ 業務自動化</nav>
+ <div class="intro-line"><div><div class="cap">業務自動化</div><h1>バックオフィス業務の自動化事例｜申請から承認、帳票出力まで</h1><p>経費精算を例に、申請の不備、差し戻し、二重出力まで扱える業務フローと運用テストの作り方を説明します。</p></div></div></div></div><div class="detail"><small class="draft">プレビュー用原稿・公開前確認中</small><article><p>経費精算が滞る原因が記入漏れなら、承認者への通知を増やすより、入力時の不備を減らす方が先です。ここでは架空の交通費精算を使い、どの時点で何を自動化するかを考えます。</p>
+<h2>申請番号で履歴をつなぐ</h2>
+<p>台帳に申請番号、利用日、区間、金額、承認者、状態、版番号を持たせます。差し戻しのたびに新規申請が増えると集計しづらいため、申請番号は同じまま版番号を増やし、過去の内容も別に残します。</p>
+<h2>状態ごとに許可する処理を決める</h2>
+<ol><li>受付時は必須項目と金額の形式を確認します。同じ日付・区間・金額の申請があれば、重複の候補として担当者に示します。</li>
+<li>承認待ちになったら、確認先へのリンクを承認者へ通知します。差し戻した場合は理由を申請者に返します。</li>
+<li>承認済みの最新版だけを会計向けに出力します。出力した申請番号と版番号を記録し、同じ処理をやり直しても集計額が増えないようにします。</li></ol>
+<h2>運用テストの例</h2>
+<p>往復で同じ金額の利用があった場合は、重複候補を自動削除すると片道分が消えます。実際に往復したケースと誤って2回送信したケースを試し、どちらも人が判断できることを確認します。申請者以外の明細が不用意に見えないかも別の権限で試します。</p>
+<h2>よくある質問</h2><h3>集計を自動化すれば証憑を破棄できますか？</h3><p>集計と証憑の保存は別の要件です。取引の種類や受領方法に応じて、国税庁の案内や専門家に必要な保存方法を確認してください。</p>
+<h2>参考資料</h2><ul><li><a href="https://www.nta.go.jp/law/joho-zeikaishaku/sonota/jirei/index.htm">国税庁｜電子帳簿保存法関係 ↗</a></li><li><a href="https://www.ipa.go.jp/security/guide/sme/about.html">IPA｜中小企業の情報セキュリティ対策ガイドライン ↗</a></li></ul></article><p>執筆　GuideTech</p><a class="go" href="/service/automation/">業務自動化・システム連携 <span aria-hidden="true">↗</span></a><h2>関連する記事</h2><a  class="row" href="/column/automation-outsourcing-cost/"><div><strong>業務自動化の外注費はいくら？ 月末の請求処理から予算を逆算する</strong><p>外注費の判断には、初期費用に運用費と社内の確認時間を加えます。月末の請求処理を例に、見積もりを頼む前に自社で計算できる予算の上限を紹介します。</p></div><span aria-hidden="true">↗</span></a><a  class="row" href="/column/gas-outsourcing/"><div><strong>GAS開発の外注費を左右する条件と、依頼書の書き方</strong><p>Google Apps Script（GAS）の開発費は、連携先の数に加え、権限設定や失敗後の再実行方法でも変わります。スプレッドシートの集計と通知を例に、依頼書を組み立てます。</p></div><span aria-hidden="true">↗</span></a></div><section id="contact" class="band night"><div class="container"><div class="cap">CONTACT</div><h2 class="section-title">どの作業に、時間がかかっていますか？</h2><p>普段使っているツールと、手間に感じることを教えてください。開発者が直接お答えします。</p><a class="go" href="/contact?topic=automation">業務自動化を相談する <span aria-hidden="true">↗</span></a></div></section></main><footer class="end"><div class="container"><div><a href="/" class="word">GuideTech</a><p>AI導入と業務自動化の開発パートナー</p></div><nav aria-label="サイトマップ"><a href="/service/">サービス</a>
+<a href="/works/">開発事例</a>
+<a href="/pricing/">料金</a>
+<a href="/demo/">デモ</a>
+<a href="/column/">コラム</a>
+<a href="/profile/">運営者情報</a>
+<a href="/tools/">無料ツール</a>
+<a href="/flow/">ご依頼の流れ</a>
+<a href="/faq/">よくある質問</a>
+<a href="/contact">お問い合わせ</a>
+<a href="/privacy/">個人情報の取り扱い</a>
+<a href="/japan-partner/">Japan Partner</a></nav><small>© GuideTech</small></div></footer></body></html>
