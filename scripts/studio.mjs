@@ -73,7 +73,7 @@ const profile='GuideTech（ガイドテック）は、AI導入と業務自動化
 const personal='同じ数字を何度も入力する。更新の有無を確かめるために、毎朝いくつものページを開く。そんな小さな負担を減らして、判断や対話に使える時間を取り戻すことを大切にしています。';
 const orderDemo=featureOrder();
 function featureOrder(){
- return {title:'注文メールから受注台帳を作成',desc:'架空のメール5通を一括処理し、重複を除外。数量の抜けを確認し、完成した台帳をCSVで保存できます。',body:tpl('orders')+'<h2>どこまで自動化できる？</h2><p>このデモは、注文番号と商品名をルールで読み取り、単価表から金額を計算します。再送メールは注文番号で見分け、数量がない注文は保留します。架空のデータだけをブラウザ内で処理し、外部への送信やAIへの接続はありません。</p><p>実際の開発では、お使いの受注メールやExcelの書式に合わせます。文章が不規則な場合はAIで候補を抽出し、金額や例外を担当者が確認する仕組みも検討できます。</p>'+btn('/tools/roi-calculator/','削減できる時間を試算する')};
+ return {title:'注文メール120通から受注台帳を作成',desc:'注文を一括で照合し、重複や単価の違いを検出。要確認の注文を修正して、商品別の集計表と処理履歴をExcelに保存できます。',body:tpl('orders')+'<h2>実際の業務では</h2><p>このデモは決まった書式を読み取る仕組みです。実際の開発では、取引先ごとの注文書や価格表に合わせて、メール受信から台帳への登録までをつなぎます。自由記述が多い場合はAIで候補を抽出し、不明点だけ担当者が確認できるようにします。</p>'+btn('/tools/roi-calculator/','削減できる時間を試算する')};
 }
 const allDemos={orders:orderDemo,...demos};
 const demoArt={orders:4,invoice:5,'data-converter':6,workflow:0};
@@ -126,7 +126,7 @@ const problems=[['Excelの転記に毎日時間がかかる','/demo/data-convert
 const split=(src,html)=>'<div class="duo">'+src+'<div>'+html+'</div></div>';
 const home=tpl('hero')+'<script type="application/json" id="plans">'+JSON.stringify(terms.projects)+'</script>'+
 section('about','PROBLEMS','こんなお悩みはありませんか？','<div class="questions">'+links(problems.map(([t,u])=>[u,t]))+'</div>')+
-section('demo','LIVE DEMO','5通の注文メールを、一度に台帳へ。','<div class="trygrid"><div><b>BEFORE</b><h3>1通ずつ開いて、転記して、照合する。</h3><p>再送された注文を二重に数えたり、数量の書き忘れを見落としたりすることもあります。</p><b>AFTER</b><h3>人が見るのは、数量が抜けた1件だけ。</h3><p>重複は自動で除外。足りない数量を入力すると、金額を再計算してCSVで保存できます。</p><small>架空のメールを使ったルール処理のデモです。</small></div>'+tpl('orders')+'</div>'+demosList,'mist')+
+section('demo','LIVE DEMO','120通の注文。人が確認するのは3件。',tpl('orders')+'<h3 style="margin-top:48px">ほかの業務も試す</h3>'+Object.entries(demos).map(([key,d])=>highlight('/demo/'+key+'/',d.title,d.desc)).join(''),'mist')+
 section('diagnosis','AUTOMATION PLANNER','あなたの業務なら、どこを自動化できる？',tpl('diagnosis'))+
 section('service','SERVICES','GuideTechにできること','<div id="services">'+svcList+'</div>')+
 section('works','WORKS','開発事例',caseList(3)+btn('/works/','6つの開発事例を見る'),'mist')+

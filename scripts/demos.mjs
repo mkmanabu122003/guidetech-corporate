@@ -4,7 +4,7 @@ function demo(id,title,desc,content){
 <small>入力内容はこのブラウザ内で処理します。実在する個人や取引先の情報は入力しないでください。</small>
 ${content}
 </div>
-<script src="/assets/gt/demos.js?v=2" defer></script>`};
+<script src="/assets/gt/demos.js?v=3" type="module"></script>`};
 }
 
 export const demos = {

@@ -5,8 +5,8 @@
  let step=0, timer;
  function display(){
    const phase=step%4;
-   $('runevent').textContent=step===20?'処理完了・12分短縮の想定':(Math.floor(step/4)+1)+'件目　'+stages[phase];
-   $('runcount').textContent=Math.floor(step/4)+' / 5 件';
+   $('runevent').textContent=step===20?'照合完了・要確認3件':(Math.floor(step/4)+1)+' / 5 組　'+stages[phase];
+   $('runcount').textContent=Math.floor(step/4)*24+' / 120 件';
    $('flowmeter').value=step;
    machine.querySelectorAll('.station').forEach((node,i)=>node.classList.toggle('lit',step<20&&Math.max(0,i-1)===phase));
  }

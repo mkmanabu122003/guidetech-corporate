@@ -1,9 +1,20 @@
-<div class="orderlab">
-  <div class="labhead"><img width="64" height="64" alt="" src="/assets/gt/task-4.webp"><div><small>体験デモ　/　架空データ</small><strong>注文メール → 受注台帳</strong></div><button class="again" hidden>最初に戻す</button></div>
-  <div class="labsteps"><b>01　受信</b><b>02　照合</b><b>03　台帳</b></div>
-  <div class="labrows"></div>
-  <div class="labnote" role="status"></div>
-  <div class="labactions"><button class="process">5通を一括処理する　→</button><button class="review" hidden>数量を確認</button><button class="download" hidden>台帳をCSV保存 ↓</button></div>
-  <noscript>体験にはJavaScriptを有効にしてください。</noscript>
+<link rel="stylesheet" href="/assets/gt/batch.css">
+<div class="batch">
+ <div class="batchhead"><div><small>GUIDETECH　 /　 ORDER DESK</small><strong>受注管理　<span>体験版</span></strong></div><button type="button" data-reset>初期状態に戻す</button></div>
+ <div class="batchbody">
+  <div class="batchbar"><div><strong data-status role="status"></strong><small data-hint></small></div><button class="primary" data-start>120通を一括処理　→</button></div>
+  <div class="tiles"></div>
+  <div class="pixels" aria-hidden="true"></div>
+  <details class="editmail"><summary>注文を自分で書き換えて試す</summary>
+    <label>1行につき1通。注文番号、取引先、本文を「｜」で区切ってください。架空データだけを入力してください。<textarea aria-label="注文メール一覧" rows="6" maxlength="60000" spellcheck="false"></textarea></label>
+    <small>例　A5001｜青山商事｜ノートを30冊、単価300円でお願いします。<br>対応商品　ノート・ペン・封筒・ファイル。数量は冊・本・枚・個、単価は「単価300円」の形式で入力できます。最大300通。</small>
+  </details>
+  <div class="splitdesk">
+   <div class="queue"><div class="pickers"></div><div class="mailbox" aria-label="注文一覧"></div></div>
+   <div class="inspect"></div>
+  </div>
+  <div class="savebar" hidden><div><strong data-total></strong><small>確定分のみ集計。Excelには要確認・重複の記録も含みます。</small></div><button data-csv>CSV</button><button class="primary" data-excel>Excel台帳を保存 ↓</button></div>
+  <small class="batchfine">架空の注文をブラウザ内のルールで処理します。外部AIへの送信、メール送信、実際の発注は行いません。</small>
+ </div>
 </div>
-<script defer src="/assets/gt/orders.js"></script>
+<script type="module" src="/assets/gt/batch.js"></script>
