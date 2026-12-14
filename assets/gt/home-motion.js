@@ -6,12 +6,13 @@
   const photos = [first];
   const controls = document.createElement('div');
   controls.className = 'gallery-controls';
-  const labels = ['オフィス','打ち合わせ','AI開発','データ分析'];
+  const labels = ['朝の灯台','夕暮れの街','星空の天文台'];
+  const scenes = ['coast','city','stars'];
   for (let i = 1; i < labels.length; i++) {
     const photo = new Image();
     photo.alt = '';
     photo.fetchPriority = 'low';
-    photo.src = '/assets/gt/' + i + '.jpg';
+    photo.src = '/assets/gt/' + scenes[i] + '.webp';
     photos.push(photo);
     hero.append(photo);
   }
@@ -28,16 +29,19 @@
   function icon(path) {
     return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>';
   }
-  const tabs = labels.map((label,i) => button('slide',label+'の写真を表示',()=>show(i,true)));
+  const tabs = labels.map((label,i) => button('slide',label+'の風景を表示',()=>show(i,true)));
   const play = button('playback','自動再生',()=>{ stopped = !stopped; schedule(); });
-  button('switch','前の写真',()=>show(index-1,true)).innerHTML = icon('M20 12H4m7-7-7 7 7 7');
-  button('switch','次の写真',()=>show(index+1,true)).innerHTML = icon('M4 12h16m-7-7 7 7-7 7');
+  button('switch','前の風景',()=>show(index-1,true)).innerHTML = icon('M20 12H4m7-7-7 7 7 7');
+  button('switch','次の風景',()=>show(index+1,true)).innerHTML = icon('M4 12h16m-7-7 7 7-7 7');
   hero.append(controls);
+  const caption = document.createElement('span');
+  caption.className = 'scene-name';
+  controls.prepend(caption);
   function schedule() {
     clearTimeout(timer);
     const paused = stopped || !visible || document.hidden;
     hero.classList.toggle('paused', paused);
-    play.setAttribute('aria-label', stopped ? '写真の自動再生' : '写真を一時停止');
+    play.setAttribute('aria-label', stopped ? '風景の自動再生' : '風景を一時停止');
     play.innerHTML = icon(stopped ? 'M6 4l13 8-13 8Z' : 'M9 5v14m6-14v14');
     if (!paused) timer = setTimeout(()=>show(index+1),6000);
   }
@@ -55,6 +59,7 @@
         tabs[i].setAttribute('aria-pressed',String(i===next));
       });
       index = next;
+      caption.textContent = '0' + (index + 1) + '　' + labels[index];
     }
     schedule();
   }
@@ -84,3 +89,10 @@
     reveal.observe(el);
   });
 })();
+
+const header = document.querySelector('.site-header');
+function updateHeader() {
+  header.classList.toggle('solid', window.scrollY > 35);
+}
+updateHeader();
+window.addEventListener('scroll',updateHeader,{passive:true});

@@ -49,3 +49,48 @@
   .hero-visual-wrap img.leaving {z-index:0}
   html {scroll-behavior:auto}
 }
+
+/* The header shares the first viewport with the landscape. */
+.site-header { position:fixed; width:100%; height:80px; }
+.site-header:not(.solid) {background:transparent; border-color:transparent}
+.site-header:not(.solid) :is(.brand-wordmark,.brand-wordmark span,.menu,.icon-btn,.header-nav:not(.open) a) {color:white}
+.site-header:not(.solid) .btn-primary-pill,.hero-cta-row .btn-primary-pill {background:white;color:#0e2956;border-radius:40px}
+.site-header:not(.solid) .btn-primary-pill:hover,.hero-cta-row .btn-primary-pill:hover {background:#dfeeff}
+.site-header:not(.solid) .brand-mark {background:#2675ff}
+.site-header:not(.solid) .icon-btn {background:#102f5833;border-color:#ffffff57}
+.hero-section {position:relative;isolation:isolate;display:grid;align-items:center;min-height:100vh;min-height:100dvh;border:0;padding:120px 0;background:#092956}
+.hero-section .container {width:100%;min-width:0}
+.hero-grid {display:block}
+.hero-visual-wrap {position:absolute;inset:0;aspect-ratio:auto;width:100%;height:100%;border:none;border-radius:0;box-shadow:none;background:#092956;animation:none}
+.hero-visual-wrap::after {content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(180deg,#04163680,transparent 22%,transparent 75%,#06193680),linear-gradient(90deg,#041c406e,#041c405c 49%,transparent 72%)}
+.hero-visual-wrap img {object-position:75% 50%}
+.hero-visual-wrap img:nth-child(2){object-position:81% 50%}
+.hero-visual-wrap img:nth-child(3){object-position:80% 50%}
+.hero-copy {position:relative;z-index:5;pointer-events:none;color:white;text-shadow:0 2px 12px #04235599}
+.hero-copy a {pointer-events:auto;text-shadow:none}
+.hero-headline {font-size:clamp(36px,5.1vw,84px);font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif;font-weight:500;color:white;line-height:1.43;letter-spacing:.01em}
+.hero-badge {color:white;background:none;border:0;padding:0;letter-spacing:.22em;gap:14px}
+.hero-badge::before {width:38px;height:1px;background:currentColor}
+.hero-lead {color:white;letter-spacing:.08em;font-weight:500}
+.gallery-controls {z-index:4;padding:26px max(5%,(100vw - 1280px)/2) 4vh;gap:10px}
+.scene-name {font-size:13px;letter-spacing:.12em;margin-right:12px}
+@media(max-width:760px){
+  .site-header {height:64px}
+  .hero-section {align-items:start;padding:clamp(96px,19svh,185px) 0 118px}
+  .hero-headline {font-size:7.88vw;letter-spacing:0;margin-bottom:12px}
+  .hero-badge {font-size:10px;margin-bottom:14px}
+  .hero-lead {font-size:clamp(11px,3vw,15px);margin-bottom:22px;letter-spacing:0}
+  .hero-cta-row .btn-primary-pill {font-size:13px;height:43px;padding:0 20px}
+  .hero-visual-wrap::after {background:linear-gradient(#01173999,#0624516b 39%,transparent 66%,#04132882),linear-gradient(90deg,#05205155,transparent)}
+  .gallery-controls {gap:4px;padding:24px 5% max(18px,env(safe-area-inset-bottom))}
+  .scene-name {font-size:11px;letter-spacing:0;margin-right:auto}
+  .gallery-controls .slide {width:6vw}
+  .gallery-controls button {width:38px;height:38px}
+}
+@media(max-height:540px) and (orientation:landscape){
+  .hero-section {padding:72px 0 65px}
+  .site-header {height:56px}
+  .hero-badge,.hero-lead {display:none}
+  .hero-headline {font-size:min(7.5vh,5vw);margin-bottom:12px}
+  .gallery-controls {padding-bottom:8px}
+}
