@@ -2169,6 +2169,8 @@ write(
   "sitemap.xml",
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${["/", "/works", "/company", "/service/", "/column/", "/service/ai/", "/column/ai-pilot/", "/service/web-development/", "/column/renewal/", "/service/seo/", "/column/seo-leads/", "/service/media/", "/column/editorial/", "/contact", "/privacy/"]
+.map(url => `  <url><loc>${site}${url}</loc></url>`).join("\n")}
 ${sitemapUrls.map((url) => `  <url><loc>${site}${url}</loc><lastmod>${today}</lastmod></url>`).join("\n")}
 </urlset>
 `

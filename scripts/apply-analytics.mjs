@@ -16,7 +16,7 @@ const root = process.cwd();
 // Published pages only. Design drafts and proposal mockups are excluded on
 // purpose so we do not pollute analytics with internal previews.
 const ROOT_PAGES = ["index.html", "company.html", "contact.html", "works.html", "thanks.html"];
-const PAGE_DIRS = ["japan-partner"];
+const PAGE_DIRS = ["japan-partner", "column", "service", "privacy"];
 
 function collect() {
   const files = ROOT_PAGES.map((f) => path.join(root, f)).filter((f) => fs.existsSync(f));
