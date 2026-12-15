@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Japan Sourcing and Market Entry Guides | GuideTech Japan Partner</title>
+    <link>https://guidetech.jp/japan-partner/en/blog/</link>
+    <description>Practical guides from Tokyo on finding and verifying Japanese suppliers, and on sourcing matcha, trading cards, skincare and confectionery from Japan.</description>
+    <language>en</language>
+    <atom:link href="https://guidetech.jp/japan-partner/en/blog/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>How to Find Japanese Suppliers</title>
+      <link>https://guidetech.jp/japan-partner/en/blog/how-to-find-japanese-suppliers</link>
+      <guid isPermaLink="true">https://guidetech.jp/japan-partner/en/blog/how-to-find-japanese-suppliers</guid>
+      <description>The five sourcing channels that work in Japan, why most wholesale routes are closed to foreign buyers, and how to verify a company before you pay.</description>
+    </item>
+    <item>
+      <title>How to Find a Matcha Supplier in Japan</title>
+      <link>https://guidetech.jp/japan-partner/en/blog/how-to-find-matcha-supplier-japan</link>
+      <guid isPermaLink="true">https://guidetech.jp/japan-partner/en/blog/how-to-find-matcha-supplier-japan</guid>
+      <description>Growing regions, the four supplier types, what ceremonial grade really means, the tencha shortage, and the certificates to demand before ordering.</description>
+    </item>
+    <item>
+      <title>Japanese Trading Card Wholesale Explained</title>
+      <link>https://guidetech.jp/japan-partner/en/blog/japanese-pokemon-card-wholesale-guide</link>
+      <guid isPermaLink="true">https://guidetech.jp/japan-partner/en/blog/japanese-pokemon-card-wholesale-guide</guid>
+      <description>Why overseas buyers cannot open a Japanese TCG wholesale account, what distributors require, how allocation works, and the lawful routes in.</description>
+    </item>
+    <item>
+      <title>Japanese Skincare Sourcing: Wholesale vs OEM</title>
+      <link>https://guidetech.jp/japan-partner/en/blog/japanese-skincare-cosmetics-sourcing-guide</link>
+      <guid isPermaLink="true">https://guidetech.jp/japan-partner/en/blog/japanese-skincare-cosmetics-sourcing-guide</guid>
+      <description>Authorised wholesale, the risks of parallel import, and OEM private label in Japan: licences, minimums, lead times and destination compliance.</description>
+    </item>
+    <item>
+      <title>Japanese Snack and Confectionery Wholesale</title>
+      <link>https://guidetech.jp/japan-partner/en/blog/japanese-snacks-confectionery-wholesale-guide</link>
+      <guid isPermaLink="true">https://guidetech.jp/japan-partner/en/blog/japanese-snacks-confectionery-wholesale-guide</guid>
+      <description>Japan's distribution layers, the shelf-life mathematics that catches new importers, and the allergen and additive rules your market will apply.</description>
+    </item>
+    <item>
+      <title>How to Verify a Japanese Company</title>
+      <link>https://guidetech.jp/japan-partner/en/blog/how-to-verify-a-japanese-company</link>
+      <guid isPermaLink="true">https://guidetech.jp/japan-partner/en/blog/how-to-verify-a-japanese-company</guid>
+      <description>Check a Japanese supplier with public records: the free corporate register, the commercial register extract, credit reports and safe payment terms.</description>
+    </item>
+    <item>
+      <title>Japanese Kitchen Knives Wholesale Guide</title>
+      <link>https://guidetech.jp/japan-partner/en/blog/japanese-kitchen-knives-wholesale-sourcing</link>
+      <guid isPermaLink="true">https://guidetech.jp/japan-partner/en/blog/japanese-kitchen-knives-wholesale-sourcing</guid>
+      <description>The four production regions, forged versus stamped, the steel families, realistic minimums, and the export rules that catch new importers.</description>
+    </item>
+    <item>
+      <title>Sourcing at Japanese Trade Shows</title>
+      <link>https://guidetech.jp/japan-partner/en/blog/japanese-trade-shows-sourcing-guide</link>
+      <guid isPermaLink="true">https://guidetech.jp/japan-partner/en/blog/japanese-trade-shows-sourcing-guide</guid>
+      <description>Which Japanese trade shows matter by category, how to build a target list, why follow-up decides the outcome, and how proxy attendance works.</description>
+    </item>
+    <item>
+      <title>Japanese Translation Price Guide</title>
+      <link>https://guidetech.jp/japan-partner/en/blog/japanese-translation-services-pricing-guide</link>
+      <guid isPermaLink="true">https://guidetech.jp/japan-partner/en/blog/japanese-translation-services-pricing-guide</guid>
+      <description>What a per-word Japanese quote covers, where software work leaves the word rate behind, what actually drives the number, and how to compare quotes.</description>
+    </item>
+    <item>
+      <title>Software Localization Japan Guide</title>
+      <link>https://guidetech.jp/japan-partner/en/blog/software-localization-japan-guide</link>
+      <guid isPermaLink="true">https://guidetech.jp/japan-partner/en/blog/software-localization-japan-guide</guid>
+      <description>Localizing software for Japan: working from product context, choosing a register, local formats, LINE and invoice expectations, and in-interface QA.</description>
+    </item>
+    <item>
+      <title>Translation Agency vs Localization Partner</title>
+      <link>https://guidetech.jp/japan-partner/en/blog/japanese-translation-agency-vs-localization-partner</link>
+      <guid isPermaLink="true">https://guidetech.jp/japan-partner/en/blog/japanese-translation-agency-vs-localization-partner</guid>
+      <description>What a Japanese translation agency is built to do well, the decisions it cannot make for you, and when a localization partner is the right purchase instead.</description>
+    </item>
+    <item>
+      <title>Doing Business in Japan: First 90 Days</title>
+      <link>https://guidetech.jp/japan-partner/en/blog/doing-business-in-japan-for-software-companies</link>
+      <guid isPermaLink="true">https://guidetech.jp/japan-partner/en/blog/doing-business-in-japan-for-software-companies</guid>
+      <description>A first-90-days guide for software companies entering Japan without a local office: trust, the buying process and what to defer.</description>
+    </item>
+  </channel>
+</rss>

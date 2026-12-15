@@ -1,14 +1,14 @@
 # Netlify configuration for Guide Tech Corporate Website
 
 [build]
-  # Directory to publish (root since we have a simple static site)
-  publish = "."
+  # Publish only the production export
+  publish = "public"
 
 # Headers for better security and caching
 [[headers]]
   for = "/*"
   [headers.values]
-    X-Frame-Options = "DENY"
+    X-Frame-Options = "SAMEORIGIN"
     X-XSS-Protection = "1; mode=block"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
@@ -23,7 +23,7 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
-# Netlify publishes the repo root, so working files would otherwise be
+# Legacy exclusions, so working files would otherwise be
 # publicly fetchable. Keep build scripts, planning docs, and internal design
 # drafts in the repo but out of the public site.
 [[redirects]]

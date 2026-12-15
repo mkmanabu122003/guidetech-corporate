@@ -1,0 +1,60 @@
+#app .travel{background:#f1f5fb;display:grid;grid-template-columns:184px minmax(0,1fr);font:14px/1.55 Arial,"Noto Sans CJK JP",sans-serif;color:#1b3455;min-height:655px;font-variant-numeric:tabular-nums;text-align:left}
+#app .travel *{box-sizing:border-box}
+#app .trail{background:#112747;padding:19px 10px;color:#d8e5fc}
+#app .trail>div{padding:0 15px 18px;display:grid}
+#app .trail b{font-size:23px;color:#fff;letter-spacing:-1px}
+#app .trail small{color:#88b3ff;letter-spacing:3px;font-size:10px}
+#app .travel button,#app .travel select{background:white;color:#214261;border:1px solid #d8e2f2;padding:8px 13px;margin:4px 6px 4px 0;font-family:inherit;font-weight:600;font-size:13px;line-height:1.55;cursor:pointer;border-radius:7px;max-width:100%}
+#app .trail button{background:none;display:flex;align-items:center;gap:10px;color:inherit;text-align:left;width:100%;border:none;margin:4px 0;padding:12px 10px}
+#app .travel button.tprimary{background:#195aff;border-color:#195aff;color:white}
+#app .travel button:hover{background:#0845c3;color:white}
+#app .travel button:disabled{opacity:.5;cursor:default}
+#app .tmain{padding:0 22px 18px;min-width:0;overflow-wrap:anywhere}
+#app .travel h2,#app .travel h3,#app .travel p{margin:0;color:inherit;letter-spacing:-.02em}
+#app .travel h2{font-size:21px}
+#app .travel h3{font-size:16px;margin-bottom:12px}
+#app .travel p{margin:10px 0;font-size:14px;line-height:1.75}
+#app .thead{display:flex;align-items:center;height:70px;gap:15px}
+#app .thead small{margin-left:auto;color:#526483}
+#app .tsplit{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(275px,1fr);gap:18px}
+#app .tview{position:relative;min-height:180px;overflow:hidden;border-radius:14px;display:flex;align-items:center}
+#app .tview svg{position:absolute;width:100%;height:100%;inset:0}
+#app .tview>div{position:relative;padding:23px;color:white;text-shadow:0 2px 10px #0b2145}
+#app .tview h2{font-size:30px;margin-top:8px}
+#app .tview small{letter-spacing:.15em;font-size:11px}
+#app .tbox{background:#fff;padding:20px;border:1px solid #dfe7f3;border-radius:12px;margin-bottom:14px;box-shadow:0 2px 5px #173d6504}
+#app .tview+.tbox{margin-top:16px}
+#app .trow{display:flex;align-items:center;gap:12px;justify-content:space-between;border-top:1px solid #e8eef6;padding:10px 0;font-size:13px}
+#app .trow strong{text-align:right}
+#app .ttag{display:inline-block;background:#e3f8f3;color:#057257;padding:4px 9px;border-radius:6px;font-size:12px;font-weight:600}
+#app .twarn,#app .talerts button{background:#fff2d9;color:#964616;border-color:#ffe2ad}
+#app .talerts{margin:12px 0}
+#app .tday{display:grid;grid-template-columns:66px minmax(0,1fr) auto;gap:12px;padding:8px 0;border-top:1px solid #e5ecf6;font-size:12px;color:#596d8b}
+#app .tday strong{font-size:14px;color:#112747}
+#app .tday small{font-size:12px}
+#app .tday b{color:#1555d4;border-right:2px solid #d2e3ff}
+#app .tday.tchanged{background:#e8f3ff;color:#154ab5}
+#app .tinputs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#app .tbox label{display:block;font-size:13px;cursor:pointer;margin-bottom:9px}
+#app .travel select{display:block;width:100%;margin:4px 0}
+#app .travel input[type=checkbox]{appearance:auto;width:16px;height:16px;vertical-align:middle;margin:0 8px 0 0;accent-color:#195aff}
+#app .tbar{height:7px;border-radius:8px;background:#dfe8f6;margin:10px 0 20px}
+#app .tbar i{display:block;background:#12b396;height:100%;border-radius:8px}
+@media(max-width:980px){#app .travel{display:block}#app .trail{display:flex;gap:7px;overflow:auto;white-space:nowrap;padding:7px}#app .trail button{width:auto;flex:none;padding:8px}#app .trail>div{display:none}#app .tmain{padding:0 12px 12px}}
+@media(max-width:740px){#app .tsplit{display:flex;flex-direction:column;gap:6px}#app .tbox{padding:14px}#app .tday{grid-template-columns:55px 1fr;gap:6px}#app .tday small{grid-column:2}#app .thead{gap:5px}#app .travel h2{font-size:16px}#app .travel .tview h2{font-size:25px}#app .tsplit:has(#trroute)>div:last-child{order:-1}}
+#app .tprofit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:#edf4ff;border-radius:10px;padding:12px;margin:8px 0}
+#app .tprofit span{color:#536883;font-size:12px}
+#app .tprofit strong{display:block;color:#112747;font-size:16px}
+#app .tprofit span:nth-child(2) strong{color:#1652df}
+#app .tprofit span:nth-child(3) strong{color:#057257}
+#app #tredit .tprofit,#app #trstatus .tprofit{grid-template-columns:repeat(2,minmax(0,1fr))}
+#app .tpricetable>div{display:grid;grid-template-columns:2fr repeat(4,minmax(0,1fr));gap:5px;align-items:center;font-size:12px;border-top:1px solid #dee7f4;padding:5px 0;text-align:right}
+#app .tpricetable>div>:first-child{text-align:left}
+#app .tpricetable small{display:block;color:#516888;font-size:11px}
+#app .tbox summary{color:#1a52b4;cursor:pointer}
+#app .tinputs select{height:37px;min-width:0;padding:6px}
+#app .tinputs label{min-width:0;font-size:12px}
+#app .tinputs{gap:0 10px;align-items:end}
+#app .travel .tinputs select{margin:0}
+@media(max-width:1150px){#app .tprofit{grid-template-columns:repeat(2,minmax(0,1fr))}#app .tpricetable>div{font-size:11px}}
+@media(max-width:500px){#app .tpricetable>div{grid-template-columns:repeat(4,minmax(0,1fr));padding:8px 0}#app .tpricetable>div>:first-child{grid-column:1/-1;display:flex;gap:12px}}

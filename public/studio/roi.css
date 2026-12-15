@@ -1,0 +1,86 @@
+#app .rc{container:roi / inline-size;display:flex;flex-wrap:wrap;font:13px/1.45 Arial,"Noto Sans CJK JP",sans-serif;font-variant-numeric:tabular-nums;color:#132947;background:#f3f6fb;overflow-wrap:anywhere}
+#app .rc *{box-sizing:border-box}
+#app .rc button,#app .rc select,#app .rc input{font:inherit;color:inherit;border:1px solid #d6e0ee;background:white;border-radius:7px;padding:7px 9px;min-width:0;min-height:34px}
+#app .rc button{display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer}
+#app .rc button:hover{border-color:#195aff;color:#195aff}
+#app .rc :focus-visible{outline:3px solid #76acff;outline-offset:2px}
+#app .rc aside{background:#102443;color:#fff;width:188px;padding:17px 11px}
+#app .rc .rlogo{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:700;padding:0 9px}
+#app .rc .rlogo svg{background:#195aff;border-radius:7px;width:30px;height:30px;padding:5px;flex-shrink:0}
+#app .rc .rgroup{color:#a3b9d9;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin:35px 10px 14px}
+#app .rc #rjobs button{display:flex;justify-content:flex-start;width:100%;gap:10px;text-align:left;border:none;background:none;color:#dfebff;padding:11px 10px;margin:4px 0}
+#app .rc #rjobs svg{flex-shrink:0}
+#app .rc #rjobs button:hover{background:#213957}
+#app .rc #rjobs button[aria-pressed=true]{background:#195aff;color:white;font-weight:bold}
+#app .rc .rhint{font-size:12px;color:#bacbe0;padding:17px 7px 0;border-top:1px solid #324765;line-height:1.65;margin-top:26px}
+#app .rc .rbody{flex:1;min-width:0}
+#app .rc .rhead,#app .rc .rheading,#app .rc #rlegend,#app .rc .rseg{display:flex;align-items:center;gap:8px}
+#app .rc .rhead{background:#fff;padding:13px 20px;border-bottom:1px solid #dce4ef;flex-wrap:wrap}
+#app .rc .rhead strong{font-size:18px}
+#app .rc .rhead small{font-size:11px;background:#eaf1ff;color:#144eca;padding:3px 8px;border-radius:5px}
+#app .rc #rcurrency{margin-left:auto;cursor:pointer}
+#app .rc .rwork{display:grid;grid-template-columns:minmax(270px,32%) 1fr;align-items:start;padding:16px;gap:14px}
+#app .rc .rcard{background:white;border:1px solid #dce4ef;border-radius:12px;padding:16px;min-width:0}
+#app .rc .rheading{justify-content:space-between;font-size:14px;font-weight:bold}
+#app .rc .rheading>span{font-size:12px;font-weight:400;color:#506381}
+#app .rc .rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;margin-top:15px}
+#app .rc label,#app .rc .rkpis span,#app .rc #rsummary .rgrid span{color:#495f7c;font-size:12px;min-width:0;display:flex;flex-direction:column;justify-content:space-between}
+#app .rc label input{display:block;width:100%;font-weight:600;font-size:14px;margin-top:6px;color:#132947}
+#app .rc [aria-invalid=true]{border:1px solid #a53a23}
+#app .rc p{margin:15px 0 0;font-size:12px;line-height:1.65;color:#50637e}
+#app .rc .rinputs p+.rheading{margin-top:19px;border-top:1px solid #e4ebf3;padding-top:19px}
+#app .rc #rerror:not(:empty){margin-top:12px;color:#9c340e}
+#app .rc .rresults{display:grid;gap:12px;min-width:0;grid-template-columns:minmax(0,1fr)}
+#app .rc .rkpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#app .rc .rkpis .rcard{padding:12px 14px}
+#app .rc .rkpis strong{display:block;font-size:clamp(17px,1.7cqw,24px);letter-spacing:-.04em;margin-top:3px;color:#124cdc}
+#app .rc .rkpis strong.rloss{color:#ae3e1f}
+#app .rc #rplot,#app .rc #rsummary{padding:12px 16px}
+#app .rc .rseg{gap:3px;background:#eef3fa;border-radius:7px;padding:3px}
+#app .rc .rseg button,#app .rc #rlegend button{font-size:12px;min-height:26px;border:0;padding:4px 9px;background:transparent;white-space:nowrap}
+#app .rc .rseg button[aria-pressed=true]{background:white;color:#194fd5;box-shadow:0 1px 3px #13294715}
+#app .rc #rchart svg{display:block;max-height:193px;margin:8px auto 4px}
+#app .rc #rchart text{fill:#536881;font:12px Arial,sans-serif}
+#app .rc #rlegend{justify-content:center;gap:2px;flex-wrap:wrap}
+#app .rc #rlegend span{height:9px;width:9px;border-radius:50%}
+#app .rc #rlegend button[aria-pressed=true]{background:#edf3ff;font-weight:bold}
+#app .rc #rsummary .rgrid{gap:0 20px;margin-top:7px}
+#app .rc #rsummary .rgrid>div{border-top:1px solid #e8edf5;display:flex;flex-wrap:wrap;justify-content:space-between;padding:6px 0;gap:4px}
+#app .rc details{margin:0 16px 14px;padding:0;border:0}
+#app .rc summary{font-size:12px;color:#244b91;cursor:pointer}
+@container roi (max-width:1010px){
+ #app .rc aside{width:100%;padding:10px}
+ #app .rc .rbody{flex-basis:100%}
+ #app .rc .rgroup,#app .rc .rlogo{display:none}
+ #app .rc #rjobs{display:flex;overflow:auto}
+ #app .rc #rjobs button{flex-shrink:0;width:auto;padding:7px;font-size:12px}
+ #app .rc .rhint{margin:0;padding:5px;border:0;font-size:11px}
+ #app .rc .rwork{padding:10px;gap:10px}
+}
+@container roi (max-width:760px){
+ #app .rc .rwork{display:flex;flex-direction:column}
+ #app .rc .rhead{padding:10px}
+ #app .rc .rhead strong{font-size:15px}
+ #app .rc .rhead small{display:none}
+ #app .rc .rinputs,#app .rc .rresults{width:100%}
+ #app .rc .rinputs,#app .rc #rplot,#app .rc #rsummary{padding:12px}
+ #app .rc .rkpis .rcard{padding:9px 6px}
+ #app .rc .rkpis{gap:5px}
+ #app .rc .rkpis strong{font-size:15px}
+ #app .rc .rheading{flex-wrap:wrap}
+ #app .rc .rgrid{gap:8px;margin-top:9px}
+ #app .rc label input{font-size:16px}
+ #app .rc #rlegend button{padding:5px}
+ #app .rc .rseg button,#app .rc #rlegend button{min-height:34px}
+ #app .rc #rchart text{font-size:16px}
+ #app .rc #rsummary .rgrid{grid-template-columns:1fr}
+}
+#app .rc .rmath{padding:4px 18px 18px}
+#app .rc .rmath p{margin:4px 0 12px}
+#app .rc .rmath label{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:9px;cursor:pointer;font-size:13px}
+#app .rc #rcarry{width:17px;height:17px;min-height:0;margin:0;accent-color:#195aff}
+#app .rc #rnext{display:inline-block;background:#195aff;color:white;padding:9px 16px;border-radius:7px;margin-top:10px}
+#app .rc .rinputs .rgrid{gap:7px 11px;margin-top:8px}
+#app .rc .rinputs p{margin-top:9px}
+#app .rc .rinputs p+.rheading{margin-top:10px;padding-top:10px}
+#app .rc .rinputs label input{margin-top:2px}

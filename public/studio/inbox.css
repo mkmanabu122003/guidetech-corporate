@@ -1,0 +1,117 @@
+#app .ibox{display:grid;grid-template-columns:180px minmax(0,1fr);font:13px/1.55 Arial,"Noto Sans CJK JP",sans-serif;color:#142746;background:white;border-radius:12px;border:1px solid #dae4f1;overflow:hidden;--line:#dfe6f1;--b:#195aff;container-type:inline-size}
+#app .ibox *{box-sizing:border-box;min-width:0;overflow-wrap:anywhere}
+#app .ibox button,#app .ibox select,#app .ibox input,#app .ibox textarea{font:inherit;color:inherit;border:1px solid #d6dfef;background:white;border-radius:7px;padding:8px;max-width:100%}
+#app .ibox button{cursor:pointer;font-weight:500}
+#app .ibox button:hover{background:#eff5ff;color:#114fd2}
+#app .ibox button:disabled{opacity:.6;cursor:default}
+#app .ibox .iblue{background:var(--b);color:white;border-color:var(--b);font-weight:600}
+#app .ibox .iblue:hover{background:#123fc4}
+#app .ibox svg{vertical-align:middle;flex:none}
+#app .inav{background:#0e2241;color:white;padding:12px 10px;position:relative}
+#app .ibrand,#app .inav button{display:flex;align-items:center;gap:8px;width:100%;padding:12px 8px;text-align:left}
+#app .ibrand{font-weight:bold;font-size:15px;margin-bottom:20px}
+#app .inav button{background:none;color:#d5e2fa;border:0;margin-bottom:3px}
+#app .inav .iactive{background:#244679;color:white}
+#app .inav small{margin-left:auto;background:#2769ed;padding:0 4px;border-radius:4px}
+#app .ibar,#app .ih,#app .ipair,#app .ifilters,#app .ifrom,#app .imatch{display:flex;align-items:center;gap:8px;justify-content:space-between}
+#app .ibar{padding:12px 18px}
+#app .ibox h3{font-size:17px;line-height:1.55;margin:0}
+#app .ibox h4{margin:15px 0 10px;font-size:13px}
+#app .inote{background:#eef5ff;color:#184f99;padding:6px 18px;font-size:12px}
+#app .ifilters{padding:10px 15px}
+#app .ifilters input{flex:1}
+#app .ipanels{display:grid;grid-template-columns:30% 36% 34%;height:531px;border-top:1px solid var(--line)}
+#app .ipanels>div{overflow:auto;overscroll-behavior:contain}
+#app .ilist{position:relative}
+#app .ilist .imail{display:block;width:100%;padding:11px 15px;border:0;border-radius:0;border-bottom:1px solid var(--line);font-size:12px;text-align:left}
+#app .imail .ih{font-size:13px}
+#app .ilist .current{background:#edf4ff;box-shadow:inset 3px 0 var(--b)}
+#app .imatch,#app .ibox small{font-size:11px;color:#557094}
+#app .inav small{color:#fff}
+#app .isub{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:5px 0}
+#app .imatch{padding:4px 15px}
+#app .imatch button{border:none;font-size:12px}
+#app .ibadge{display:inline-block;border-radius:5px;color:#164fbe;background:#e0edff;padding:2px 7px;font-size:11px;font-weight:bold}
+#app .is2,#app .is3{color:#8e4d05;background:#ffebcb}
+#app .is4,#app .ibox strong{color:#b43b21;background:#ffebe5}
+#app .is5{color:#066350;background:#cff9ec}
+#app .imessage,#app .iassist{padding:16px;border-left:1px solid var(--line)}
+#app .imessage h3{margin:8px 0 14px}
+#app .ifrom{justify-content:flex-start}
+#app .ifrom b{padding:4px 10px;border-radius:50%;color:#1a53cc;background:#daecff}
+#app .ibox p{white-space:pre-line;font-size:13px;line-height:1.7;margin:14px 0;color:#344969}
+#app .ipair select{width:50%}
+#app .imessage button{display:block;width:100%;text-align:left;font-size:12px;margin:6px 0}
+#app .imessage .iwide{color:var(--b);font-weight:bold}
+#app .iwide svg{margin-right:8px}
+#app .iassist,#app .idash,#app .iflow{background:#f5f8fd}
+#app .iassist textarea{width:100%;height:130px;resize:vertical}
+#app .iacts{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+#app .iacts button{flex:auto;font-size:12px}
+#app .iresult,#app .icount>div,#app .icharts>div,#app .idet>div{padding:15px;background:white;border:1px solid var(--line);border-radius:10px}
+#app .iresult b,#app .icount b,#app .idet b{color:#154fce}
+#app .itabs{display:none}
+#app .idash,#app .iflow,#app .icustomers,#app .ilog{padding:22px;min-height:578px}
+#app .icount,#app .icharts,#app .idet,#app .inodes{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+#app .icount b{display:block;font-size:26px}
+#app .icharts{grid-template-columns:1fr 1fr;margin-top:20px}
+#app .icharts b{float:right}
+#app .icharts progress{display:block;margin:3px 0 14px;width:100%;accent-color:var(--b);height:12px}
+#app .icharts>div+div progress{accent-color:#0b9a86}
+#app .iflow{background-image:radial-gradient(#c5d7ee 1px,transparent 1px);background-size:16px 16px}
+#app .inodes{margin:25px 0;gap:20px}
+#app .inodes button{display:grid;gap:5px;text-align:left;position:relative;padding:12px;box-shadow:0 5px 10px #1235670b}
+#app .inodes button:not(:nth-child(4n)):after{content:"→";position:absolute;right:-18px;top:44%;color:#4772c0}
+#app .inodes svg{color:var(--b)}
+#app .inodes .ipass small{color:#00876e}
+#app .inodes .ialert{background:#fff4e0}
+#app .inodes .isel{border-color:var(--b);outline:2px solid #b7d8ff}
+#app .idet{grid-template-columns:repeat(3,1fr)}
+#app .ilog>div,#app .icustomers details{border-bottom:1px solid var(--line);padding:12px}
+#app .icustomers button{display:block;margin-top:8px}
+#app .icustomers summary{cursor:pointer}
+@media(max-width:1100px){#app .ibox{display:block}#app .inav{display:flex;gap:8px;overflow:auto;padding:6px}#app .inav button{width:auto;flex:none;white-space:nowrap;margin:0;padding:8px}#app .ibrand{display:none}}
+@container(max-width:810px){
+#app .itabs{display:flex;padding:6px;gap:5px}
+#app .itabs button{flex:1}
+#app .ipanels{height:auto;display:block}
+#app .ipanels>div{display:none;max-height:550px}
+#app .it0 .ilist,#app .it1 .imessage,#app .it2 .iassist{display:block}
+#app .ifilters{display:grid;grid-template-columns:repeat(3,1fr);padding:8px;gap:5px}
+#app .ifilters input{grid-column:1/-1}
+#app .ifilters select{width:100%;font-size:12px}
+#app .ibar{padding:10px}
+#app .ibar h3{font-size:14px}
+#app .ibar button{font-size:12px}
+#app .idash,#app .iflow,#app .icustomers,#app .ilog{padding:12px;min-height:420px}
+#app .inodes,#app .icount{grid-template-columns:repeat(2,1fr);gap:10px}
+#app .inodes button:after{display:none}
+#app .icharts,#app .idet{grid-template-columns:1fr;gap:8px}
+}
+#app .iways{display:flex;gap:10px;margin:0 0 18px}
+#app .iways b{flex:1;text-align:center;border:1px dashed #b2bdd1;color:#536887;padding:10px;border-radius:8px;background:white}
+#app .iways .iflag{border:1px solid #d8953d;background:#fff2e3;color:#8a4202}
+#app .iways .igood{border:1px solid #43ad96;background:#e2fbf4;color:#075c4c}
+#app .itools{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+#app .itools label{font-size:12px}
+#app .itools [data-op="nav:9"]{color:#124aba;background:#e9f2ff;border-color:#98b9f8;font-weight:bold}
+#app .inote{white-space:pre-wrap}
+#app .ilog>div{white-space:pre-wrap}
+#app .isandbox{padding:22px;background:#f5f8fd;min-height:570px}
+#app .iline{display:flex;gap:10px}
+#app .iline input{flex:1}
+#app .isandbox .ipred{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}
+#app .ipred>div{border:1px solid #dce4ef;padding:16px;background:white;border-radius:10px}
+#app .ipred>div+div{border-color:#98bbff;background:#edf5ff}
+#app .ipred b{display:block;font-size:19px;margin:8px 0}
+#app .isandbox table{width:100%;border-collapse:collapse}
+#app .isandbox summary{cursor:pointer;color:#124aba;font-weight:bold}
+#app .isandbox td,#app .isandbox th{padding:6px;border-bottom:1px solid #dbe5f0;text-align:left}
+@container(max-width:810px){
+#app .ibar{display:block}
+#app .itools{margin-top:8px}
+#app .itools label{width:100%}
+#app .isandbox{padding:14px}
+#app .isandbox table{table-layout:fixed;font-size:11px}
+#app .ipred b{font-size:15px}
+}

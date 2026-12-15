@@ -1,0 +1,55 @@
+.fastinbox{width:100%;text-align:left;line-height:1.55;color:#14274a;font-size:15px}
+.fastinbox .fi-shell{display:grid;grid-template-columns:1fr 1fr;border:1px solid #ccd9ee;border-radius:18px;overflow:hidden;box-shadow:0 14px 48px #103e890d;background:white}
+.fastinbox .fi-compose,.fastinbox .fi-review{min-width:0;overflow-wrap:anywhere;padding:clamp(19px,2.3vw,34px);scroll-margin-top:90px}
+.fastinbox .fi-title{display:flex;align-items:center;gap:10px;font-size:clamp(18px,2vw,22px);font-weight:700;letter-spacing:-.025em;line-height:1.35}
+.fastinbox svg{color:#195aff;flex:none}
+.fastinbox #fi-help{font-size:14px;color:#485f7a;margin:14px 0}
+.fastinbox .fi-samples,.fastinbox .fi-cta{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.fastinbox button{font-size:13px;line-height:1.4;font-weight:600;min-height:34px;padding:7px 12px;background:#fff;border:1px solid #cedaf0;color:#2e4669;border-radius:30px}
+.fastinbox .fi-samples button[aria-pressed=true],.fastinbox .fi-samples button:hover{background:#edf3ff;color:#1547cd;border-color:#7096ff}
+.fastinbox textarea{background:#fbfcff;outline-offset:2px;display:block;width:100%;min-height:106px;resize:vertical;font:inherit;line-height:1.6;font-size:16px;padding:13px;border:1px solid #bacbe5;border-radius:11px;margin:18px 0 11px;color:#0c2144}
+.fastinbox textarea:focus{border-color:#195aff;outline:2px solid #b0caff}
+.fastinbox textarea[aria-invalid=true]{border-color:#bd4325}
+.fastinbox .fi-cta{justify-content:space-between}
+.fastinbox .doit{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;background:#195aff;color:white;font-weight:700;border-radius:9px;border:none;font-size:15px;padding:13px 20px}
+.fastinbox .doit:hover{background:#0d3fd4}
+.fastinbox #fi-count,.fastinbox .fi-foot{font-size:12px;color:#4c617d}
+.fastinbox .fi-foot{margin-top:18px;display:flex;gap:8px}
+.fastinbox .fi-foot svg{width:16px}
+.fastinbox .fi-error:not(:empty){font-size:14px;color:#9f2e14;font-weight:600;margin-top:10px}
+.fastinbox .fi-review{background:#f0f5ff;border-left:1px solid #dbe6fa}
+.fastinbox .fi-output{margin:17px 0;min-height:200px}
+.fastinbox .fi-compare{display:grid;grid-template-columns:1fr 1fr;background:#fff;border:1px solid #d9e5fa;border-radius:11px;padding:15px 0}
+.fastinbox .fi-compare>div{padding:0 16px}
+.fastinbox .fi-compare>div+div{border-left:1px solid #dbe6fa;color:#194ed8}
+.fastinbox small{display:block;color:#4a607d;font-size:13px;font-weight:600;margin-bottom:4px}
+.fastinbox .fi-compare strong{font-weight:700;font-size:clamp(16px,1.6vw,20px)}
+.fastinbox .fi-warn{color:#24587e;font-size:14px;font-weight:600;padding:10px 0 12px}
+.fastinbox .fi-hold{color:#92410c}
+.fastinbox .fi-line{font-size:14px;padding:6px 0;display:grid;grid-template-columns:28% 1fr;gap:8px;border-top:1px solid #d5e2f6}
+.fastinbox .fi-line span{color:#445d81}
+.fastinbox .fi-line strong{font-weight:600}
+.fastinbox .fi-draft{margin-top:10px;background:#fff;padding:12px 16px;border-radius:2px 10px 10px 2px;border-left:3px solid #2966f8;font-size:14px}
+.fastinbox .fi-review a{color:#1249cb;font-weight:700;font-size:14px}
+.fastinbox .fi-review a:hover{text-decoration:underline}
+@media(max-width:790px){
+ .fastinbox .fi-shell{grid-template-columns:1fr}
+ .fastinbox .fi-review{border-left:none;border-top:1px solid #dbe6fa}
+ .fastinbox .fi-output{min-height:0}
+ .fastinbox textarea{margin:12px 0;min-height:88px}
+ .fastinbox .fi-compare>div{padding:0 9px}
+ .fastinbox .fi-foot{margin-top:11px}
+ .fastinbox button{padding:7px 10px}
+}
+@media(max-width:420px){
+ .fastinbox .fi-compose,.fastinbox .fi-review{padding:16px}
+ .fastinbox .doit{width:100%}
+ .fastinbox .fi-samples{gap:6px}
+ .fastinbox .fi-line{grid-template-columns:minmax(72px,28%) 1fr}
+ .fastinbox .fi-title{font-size:17px}
+ .fastinbox .fi-compare strong{font-size:15px}
+ .fastinbox #fi-help{font-size:13px}
+}
+.fastinbox .fi-status{font-size:13px;font-weight:600;color:#2350ac;margin-bottom:8px}
+@media(prefers-reduced-motion:no-preference){.fastinbox .fi-compare{animation:fi-enter .22s ease-out}}
+@keyframes fi-enter{from{opacity:.7;transform:translateY(4px)}to{opacity:1;transform:none}}

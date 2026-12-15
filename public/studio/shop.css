@@ -1,0 +1,94 @@
+#app .sshell{display:grid;grid-template-columns:174px minmax(0,1fr);width:100%;min-height:640px;border-radius:13px;overflow:hidden;background:#f3f6fb;font:14px/1.5 Inter,Arial,"Noto Sans CJK JP",sans-serif;color:#162f51;font-variant-numeric:tabular-nums;position:relative;container-type:inline-size}
+#app .sshell *{box-sizing:border-box}
+#app .sshell :is(input,select,button){background:white;color:#26405e;font:inherit;font-size:13px;border:1px solid #d9e4f1;border-radius:7px;padding:8px 12px;min-width:0}
+#app .sshell button{cursor:pointer;font-weight:550}
+#app .sshell button:hover{background:#e6efff;color:#164ccf}
+#app .sshell button:disabled{opacity:.5;cursor:auto}
+#app .sshell button.sprimary{background:#195aff;color:white;margin-left:8px;border-color:#195aff}
+#app .srail{background:linear-gradient(160deg,#132d54,#07192f);padding:24px 12px}
+#app .srail strong,#app .srail button{display:flex;align-items:center;gap:11px;padding:11px;color:white}
+#app .srail strong{font-size:18px;letter-spacing:-.5px;margin-bottom:26px}
+#app .srail strong svg{color:#86cfff;transform:scale(1.35)}
+#app .srail button{background:none;border:none;color:#bdd0ed;width:100%;margin:5px 0}
+#app .srail button[aria-pressed=true]{background:#195aff;color:white}
+#app .sdesk{min-width:0;padding:22px 24px}
+#app .sflex,#app .spair,#app .spages,#app .sfilters{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+#app .sdesk h2,#app .sdesk h3{font-size:22px;line-height:1.5;margin:0}
+#app .scards,#app .sbars{display:grid;gap:10px;grid-template-columns:repeat(4,1fr);margin:16px 0 11px}
+#app .scards>div,#app .stable,#app .sbars{background:white;border-radius:10px;border:1px solid #dce5f1}
+#app .scards>div{padding:9px 16px;color:#5f7290;font-size:13px}
+#app .scards strong{display:block;font-size:25px;color:#112a51;line-height:1.45}
+#app .scards div:nth-child(2) strong{color:#047761}
+#app .scards div:nth-child(3) strong{color:#c05710}
+#app .sbars{margin:0 0 14px;grid-template-columns:repeat(5,minmax(0,1fr));padding:7px;min-height:60px;align-items:center;gap:3px}
+#app .sbars>span{grid-column:1/-1;text-align:center;color:#335884}
+#app .sbars button{display:grid;grid-template-columns:1fr auto;gap:6px;text-align:left;border:none;font-weight:500;font-size:12px;padding:6px}
+#app .sbars button[aria-pressed=true]{background:#e9f2ff}
+#app .sbars progress{grid-column:1/-1;height:5px;border:0;width:100%;appearance:none;background:#edf2fa}
+#app .sbars progress::-webkit-progress-bar{background:#edf2fa}
+#app .sbars progress::-webkit-progress-value{background:#195aff}
+#app .sfilters input{margin-right:auto;flex:1;min-width:120px}
+#app .stable{overflow:hidden;margin-top:12px}
+#app .srow{display:grid;grid-template-columns:1.1fr 1.4fr .7fr 1fr 1fr 1.2fr 1.35fr;align-items:center;gap:6px;width:100%;font-size:13px;text-align:left}
+#app .srow.sh{background:#ecf1fa;padding:10px 12px;color:#536888;font-size:12px;font-weight:bold}
+#app .sshell button.srow{border:0;border-top:1px solid #e7edf6;border-radius:0;min-height:43px;font-weight:400}
+#app .srow strong{color:#1654d7}
+#app .srow em{display:inline-block;font-weight:600;line-height:1.6;font-style:normal;padding:2px 8px;border-radius:14px;background:#eff3f9;color:#556682;font-size:12px}
+#app .srow .warn,#app .snote{background:#fff1d8;color:#9f4600}
+#app .srow .good{background:#dff8ef;color:#007655}
+#app .spages{font-size:12px;margin-top:12px}
+#app .spages b{margin-right:auto}
+#app .spages button{padding:5px 10px}
+#app .sshade{position:absolute;inset:0;background:#08214766;z-index:3;display:flex;justify-content:flex-end}
+#app .sdrawer{background:white;padding:24px;width:min(420px,100%);box-shadow:-15px 0 40px #102a501a}
+#app .sdrawer .sflex{font-size:20px}
+#app .sdrawer p,#app .stable p{margin:18px 0;color:#58708f}
+#app .spair{padding:14px;border-bottom:1px solid #e5ebf4}
+#app .spair span{flex:1;text-align:right}
+#app .snote{padding:14px 16px;border-radius:8px;margin:20px 0;font-weight:700}
+#app .stable p{text-align:center}
+@media(max-width:1000px){
+#app .sshell{display:block}
+#app .srail{display:flex;flex-wrap:wrap;gap:5px;padding:10px}
+#app .srail button,#app .srail strong{width:auto;margin:0;padding:7px;gap:5px}
+#app .sdesk{padding:13px}
+}
+@media(max-width:740px){
+#app .srail strong{display:none}
+#app .srail button{font-size:12px}
+#app .srail button svg{display:none}
+#app .scards,#app .sbars{grid-template-columns:1fr 1fr}
+#app .sfilters input{flex-basis:100%}
+#app .srow.sh{display:none}
+#app .srow{grid-template-columns:1fr 1fr 1fr}
+#app .srow span:nth-child(4),#app .srow span:nth-child(5),#app .srow span:nth-child(6){display:none}
+#app .srow span:last-child{grid-area:1/3;text-align:right}
+#app .srow span:nth-child(3){grid-area:2/2}
+#app .sshell button.srow{font-size:12px;padding:10px}
+#app .sfilters select{flex:1;padding:8px 4px;font-size:12px}
+#app .sdrawer{padding:14px}
+#app .sshade{position:absolute}
+#app .sshell:has(.sshade){min-height:680px}
+#app .spair{padding:12px 5px;font-size:13px}
+}
+#app .sdrawer{position:sticky;top:0;max-height:100%;overflow:auto}
+#app .srail button:focus-visible,#app .sprimary:focus-visible{outline:2px solid #76e7ed;outline-offset:2px}
+@media(max-width:740px){
+#app .sdrawer{max-height:min(92svh,680px);top:8px}
+#app .srow span:nth-child(2){grid-column:2;overflow-wrap:anywhere}
+}
+#app .sbars{grid-template-columns:repeat(6,minmax(0,1fr))}
+#app .sproof label{display:block;padding:8px;border:1px solid #d2def0;border-radius:8px;margin:5px 0;font-size:13px;cursor:pointer}
+#app .sproof label:has(input:checked){background:#eaf2ff;border-color:#3475ed}
+#app .sproof small{display:block;margin:6px 0 10px;color:#445678}
+#app .sproof .sprimary{margin:0}
+#app #strack{display:block;width:100%;margin-top:5px}
+#app .sdrawer .spair{padding:7px 0}
+#app .sdrawer p,#app .sdrawer .snote{margin:9px 0}
+#app .sdrawer{max-height:670px;overflow:auto;overflow-wrap:anywhere}
+#app .slog{overflow-wrap:anywhere}
+@media(max-width:1030px){#app .sbars{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:740px){
+ #app .sbars{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #app .sdrawer{max-height:min(690px,91svh)}
+}

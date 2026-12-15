@@ -1,0 +1,29 @@
+.fastroi{box-sizing:border-box;width:100%;max-width:1120px;min-width:0;margin:clamp(36px,6vw,90px) auto;color:#102845}
+.fastroi h2{font-size:clamp(24px,3vw,38px);margin:0;text-wrap:balance;line-height:1.4;letter-spacing:-.025em}
+.fastroi p{margin:12px 0 20px;color:#3e5673}
+.fastroi .fr-layout,.fastroi .fr-fields,.fastroi dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.fastroi .fr-layout{border-radius:20px;overflow:hidden;background:#f0f5ff;gap:0}
+.fastroi .fr-input,.fastroi .fr-summary{padding:clamp(18px,3vw,36px)}
+.fastroi label{display:flex;flex-direction:column;justify-content:space-between;font-size:14px;font-weight:600;line-height:1.4}
+.fastroi input{min-width:0;width:100%;border:1px solid #aabfdc;background:white;color:#102845;font-size:20px;font-weight:600;line-height:1.5;border-radius:8px;padding:8px 10px;margin-top:7px}
+.fastroi input:invalid{border-color:#ad300d}
+.fastroi input:focus-visible{outline:3px solid #195aff;outline-offset:2px}
+.fastroi .fr-reset{margin-top:15px;background:transparent;border:none;padding:4px 0;color:#144ac0;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.fastroi #fr-error{display:block;color:#9e2307;font-size:14px}
+.fastroi .fr-summary{background:#0e2852;color:white;font-variant-numeric:tabular-nums;display:flex;flex-direction:column;justify-content:center}
+.fastroi dl{margin:0 0 22px}
+.fastroi dt{font-size:14px;line-height:1.3;color:#cde0ff}
+.fastroi dd{font-size:clamp(20px,2.2vw,31px);font-weight:700;line-height:1.3;margin:7px 0 0;letter-spacing:-.02em;overflow-wrap:anywhere}
+.fastroi dd.fr-long{font-size:18px}
+.fastroi dl div:first-child dd{color:#75f7e7}
+.fastroi .fr-hours{font-size:14px;line-height:1.5}
+.fastroi .fr-track{background:#59749c;border-radius:6px;height:8px;overflow:hidden;margin-top:10px}
+.fastroi .fr-track div{height:100%;background:#75f7e7}
+@media(prefers-reduced-motion:no-preference){.fastroi .fr-track div{transition:width .25s}}
+.fastroi .fr-note,.fastroi small{display:block;font-size:14px;line-height:1.65;color:#476080}
+.fastroi .fr-links{display:flex;gap:12px 24px;align-items:center;flex-wrap:wrap;margin-bottom:12px;font-weight:bold;color:#144ac0}
+.fastroi .fr-transfer{color:white;background:#154fd6;border-radius:10px;padding:13px 19px;line-height:1.5}
+.fastroi .fr-transfer:hover{background:#103fae}
+.fastroi .fr-transfer[aria-disabled=true]{background:#4d607a;cursor:not-allowed}
+@media(max-width:900px){.fastroi .fr-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:450px){.fastroi .fr-fields,.fastroi dl{gap:14px 10px}.fastroi label,.fastroi dt{font-size:13px}.fastroi input{font-size:16px;padding:8px 5px}.fastroi .fr-links{font-size:15px}.fastroi dd.fr-long{font-size:16px}}

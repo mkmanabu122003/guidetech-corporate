@@ -1,0 +1,64 @@
+.fasttravel{--blue:#134ed3;--ink:#0d2853;--muted:#476079;--rule:#dae4f1;color:var(--ink);background:#fff;border:1px solid var(--rule);border-radius:20px;overflow:hidden;text-align:left;line-height:1.45;box-shadow:0 16px 44px #0f427312;font-size:15px;font-variant-numeric:tabular-nums}
+.fasttravel *{box-sizing:border-box}
+.fasttravel .ft-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,56px);padding:clamp(20px,3vw,38px)}
+.fasttravel .ft-scene{border-radius:14px;overflow:hidden;position:relative;isolation:isolate;display:flex;align-items:center;color:white;background:#164474;min-height:154px;padding:20px}
+.fasttravel .ft-scene svg{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.fasttravel .ft-scene:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#072146a8,transparent);z-index:-1}
+.fasttravel .ft-scene span,.fasttravel .ft-scene strong,.fasttravel .ft-scene small{display:block;text-shadow:0 1px 3px #14345395;color:#fff}
+.fasttravel .ft-scene strong{font-size:clamp(19px,2.2vw,29px);margin:8px 0;font-weight:700}
+.fasttravel .ft-scene small{letter-spacing:.13em}
+.fasttravel .ft-line,.fasttravel .ft-tags{display:flex;gap:3px;text-align:center}
+.fasttravel .ft-line{margin-top:20px}
+.fasttravel .ft-line span{flex:1;background:#d8e8ff;color:#173563;padding:7px 0;border-radius:5px;font:600 15px/1.6 system-ui}
+.fasttravel .ft-line .porto{background:#e6f8f5}
+.fasttravel .ft-line .extra{color:white;background:#0e7770}
+.fasttravel .ft-line .end{color:white;background:var(--blue)}
+.fasttravel .ft-tags{justify-content:space-between;color:var(--muted);font-size:13px;margin-top:4px}
+.fasttravel .ft-hotel{margin:14px 0;color:var(--ink);font-weight:600;font-size:14px}
+.fasttravel .doit{display:block;border:0;border-radius:11px;font-size:18px;font-weight:700;cursor:pointer;background:var(--blue);color:white;padding:15px 12px;width:100%}
+.fasttravel .doit:hover{background:#093594}
+.fasttravel .ft-money{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.fasttravel .ft-money small,.fasttravel .ft-money span{color:var(--muted);font-weight:500;display:block;font-size:14px}
+.fasttravel .ft-money b{display:block;font-size:clamp(23px,3vw,36px);letter-spacing:-.028em;line-height:1.3;overflow-wrap:anywhere;margin:4px 0}
+.fasttravel .ft-now{background:#eff5ff;padding:12px 15px;border-radius:12px;color:var(--blue)}
+.fasttravel .ft-now span{color:var(--blue);font-weight:750;font-size:17px}
+.fasttravel .ft-stats{margin:14px 0}
+.fasttravel .ft-stats>div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--rule)}
+.fasttravel .ft-stats span,.fasttravel .ft-stats s{font-weight:500;color:var(--muted)}
+.fasttravel .ft-stats s{margin-right:8px;font-size:13px}
+.fasttravel .ft-stats strong{text-align:right;flex-shrink:0}
+.fasttravel .ft-stats em{font-style:normal;color:var(--blue)}
+.fasttravel .ft-status{padding:12px 15px;font-size:14px;font-weight:600;background:#e7f8f4;color:#075f4f;border-radius:9px}
+.fasttravel .ft-status.check{background:#fff5de;color:#804300}
+.fasttravel .ft-foot{padding:18px clamp(20px,3vw,38px);background:#f6f9fd;border-top:1px solid var(--rule)}
+.fasttravel .ft-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.fasttravel .ft-options label{display:flex;flex-direction:column;font-size:13px;font-weight:600;gap:5px}
+.fasttravel .ft-options select{cursor:pointer;border-radius:8px;border:1px solid #c4d4e7;color:var(--ink);background:white;width:100%;min-width:0;padding:8px 6px;font-size:16px}
+.fasttravel .ft-links{display:flex;align-items:center;gap:10px 28px;flex-wrap:wrap;margin-top:16px;font-size:14px}
+.fasttravel .ft-links button{margin-right:auto;background:none;border:0;cursor:pointer;color:var(--muted);padding:6px 0}
+.fasttravel .ft-links a{font-weight:650;color:var(--blue)}
+.fasttravel .ft-links :is(a,button):hover{text-decoration:underline}
+.fasttravel :focus-visible{outline:3px solid #d66a08;outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){.fasttravel .ft-stats em,.fasttravel .ft-line .extra,.fasttravel .ft-now b{animation:ftmark .85s ease-out}}
+@keyframes ftmark{from{background:#6db6ff88}to{background:transparent}}
+@media(max-width:820px){
+.fasttravel .ft-main{grid-template-columns:1fr;gap:16px}
+.fasttravel .ft-scene{min-height:100px;padding:10px 15px}
+.fasttravel .ft-scene strong{margin:2px 0}
+.fasttravel .ft-options{grid-template-columns:1fr 1fr}
+.fasttravel .ft-line{margin-top:10px}
+.fasttravel .ft-options select{font-size:16px}
+.fasttravel .ft-links{gap:10px 18px}
+.fasttravel .ft-hotel{margin:10px 0}
+}
+@media(max-width:540px){
+.fasttravel .ft-main,.fasttravel .ft-foot{padding:12px}
+.fasttravel .ft-line span{padding:3px 0;font-size:13px}
+.fasttravel .ft-tags,.fasttravel .ft-hotel,.fasttravel .ft-money small,.fasttravel .ft-money span{font-size:12px}
+.fasttravel .ft-money .ft-now span{font-size:15px}
+.fasttravel .ft-now{padding:7px}
+.fasttravel .ft-stats>div,.fasttravel .ft-status{font-size:13px}
+.fasttravel .ft-stats s{margin-right:3px;font-size:11px}
+.fasttravel .ft-options{gap:10px}
+.fasttravel .ft-links{font-size:13px}
+}
