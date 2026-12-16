@@ -32,7 +32,7 @@ window.fasttravel=function(host,lab,lang){
   const flags=s.issues.length?t('料金の有効期限外。見積金額は保留中です。|Outside the rate period. Total on hold.|Tarifa caducada. Importe pendiente.'):amount>4500?t('予算超過|Over budget|Fuera de presupuesto'):s.ratio<15?t('粗利率が15％未満です|Margin under 15%|Margen inferior al 15 %'):''
   el('.ft-right').innerHTML='<div class="ft-money"><div><small>'+t('当初の見積もり|Original quote|Presupuesto inicial')+'</small><b>'+m(base.total)+'</b><span>'+itinerary(6,2)+'</span></div><div class="ft-now"><small>'+t('現在の見積もり|New quote|Presupuesto actual')+'</small><b>'+m(amount)+'</b><span>'+(delta===null?t('保留|On hold|Pendiente'):delta===0?t('差額なし|No change|Sin cambios'):(delta>0?'+':'−')+m(Math.abs(delta)))+'</span></div></div><div class="ft-stats">'+vals(s).map((v,i)=>'<div><span>'+labels[i]+'</span><strong>'+(before[i]===v?v:'<s>'+before[i]+'</s> <em>'+v+'</em>')+'</strong></div>').join('')+'</div><div class="ft-status '+(s.pending.length||flags?'check':'')+'">'+(flags?flags+'<br>':'')+(s.pending.length?t('要再確認|Recheck|Revisar')+' ('+s.pending.length+') · '+s.pending.map(supplier).join(' / '):t('仕入先への再確認なし|No supplier changes|Sin cambios de proveedor'))+'</div>'
  }
- el('.doit').onclick=()=>{values.n=values.n===6?7:6;paint()}
+ el('.doit').onclick=()=>{values.n=values.n===6?7:6;paint();window.track?.('demo_start');window.track?.('demo_complete')}
  el('.ft-options').onchange=e=>{values[e.target.dataset.ft]=+e.target.value;paint()}
  el('[data-ft=reset]').onclick=()=>{values=seed();paint()}
  el('[data-ft=details]').onclick=()=>lab.quick(values,4)

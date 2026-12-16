@@ -49,5 +49,5 @@ window.fastbatch=function(host,lab,lang,key){
  <a href="#free">${example?prompt:t('一覧を見る','View results','Ver resultados')} <span aria-hidden="true">→</span></a></div>
  <div class="fbnote">${limits}</div></div>`;
  host.querySelector('.fbcase a').addEventListener('click',()=>result.open());
- return result;
+ window.track?.('demo_start');window.track?.('demo_complete');return result;
 };

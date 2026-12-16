@@ -36,6 +36,7 @@ window.fastinbox=(host,lab,lang)=>{
   const x=lab.quick(input.value,preview);error.textContent=x.error||'';
   if(x.error){input.setAttribute('aria-invalid','true');output.textContent='';input.focus();return}
   input.removeAttribute('aria-invalid');
+  if(!preview){window.track?.('demo_start'); window.track?.('demo_complete')}
   const key=esc(x.rule),label=esc(x.model);
   const compare=x.different?t('判定が異なるため保留。原文を確認してください。|Different predictions. Pause and check the original.|Hay discrepancias. Revisa el mensaje antes de actuar.'):t('判定は参考です。対応前に人が確認します。|Predictions only. Review before acting.|Resultado orientativo. Revisa antes de actuar.');
   const line=(caption,value)=>'<div class="fi-line"><span>'+t(caption)+'</span><strong>'+esc(value)+'</strong></div>';

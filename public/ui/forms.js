@@ -229,6 +229,7 @@
           message:q('message').value.trim()+'\n\n'+Array.from(q('check').querySelectorAll('dd')).slice(q('company').value.trim()?4:3).map(el=>(el.previousElementSibling?.tagName==='DT'?el.previousElementSibling.textContent+' — ':'')+el.textContent).join('\n')});
         const response=await fetch('/',{method:'POST',body,signal:controller.signal});
         if(!response.ok)throw Error('submission');
+        window.track?.('generate_lead');
         q('check').hidden=true;q('check').querySelector('dl').replaceChildren();form.reset();
         q('again').hidden=false;
         status.textContent=t('ご相談を送信しました。ありがとうございます。','Thank you. Your enquiry has been sent.','Gracias. Tu consulta se ha enviado.');
