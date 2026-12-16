@@ -1,0 +1,31 @@
+﻿ID,架空の英文,依頼の種類 / 期待値,依頼の種類 / 出力,増減する泊数 / 期待値,増減する泊数 / 出力,変更後の出発日 / 期待値,変更後の出発日 / 出力,同じ部屋の希望 / 期待値,同じ部屋の希望 / 出力,送迎の変更 / 期待値,送迎の変更 / 出力,要確認の判定 / 期待値,要確認の判定 / 出力,不一致項目数
+1,Could we stay one more night?,stay,stay,1,未指定,2027-06-04,2027-06-04,未指定,未指定,未指定,未指定,いいえ,はい,2
+2,Please extend by two nights.,stay,ambiguous,2,2,2027-06-05,2027-06-04,未指定,未指定,未指定,未指定,いいえ,はい,3
+3,We'd like to leave on 5 June instead.,stay,stay,2,未指定,2027-06-05,2027-06-05,未指定,未指定,未指定,未指定,いいえ,はい,2
+4,Please shorten our stay by one night.,stay,stay,-1,1,2027-06-02,未指定,未指定,未指定,未指定,未指定,いいえ,はい,3
+5,Can we check out on 4 June instead?,stay,stay,1,未指定,2027-06-04,2027-06-04,未指定,未指定,未指定,未指定,いいえ,はい,2
+6,Add three nights to the booking.,stay,stay,3,3,2027-06-06,未指定,未指定,未指定,未指定,未指定,いいえ,はい,2
+7,"Same room for one more night, please. Move our car too.",stay,stay,1,未指定,2027-06-04,未指定,はい,はい,はい,未指定,いいえ,はい,4
+8,Please extend two nights and reschedule the airport transfer.,stay,stay,2,未指定,2027-06-05,未指定,未指定,未指定,はい,未指定,いいえ,はい,4
+9,We leave on 4 June. Keep the same room.,stay,stay,1,未指定,2027-06-04,未指定,はい,はい,未指定,未指定,いいえ,はい,3
+10,"One night less, please. Bring the pickup forward as well.",stay,stay,-1,未指定,2027-06-02,2027-06-04,未指定,未指定,はい,未指定,いいえ,はい,4
+11,Please add two nights in the same room. Do not change the transfer.,stay,stay,2,未指定,2027-06-05,未指定,はい,未指定,いいえ,未指定,いいえ,はい,5
+12,We need another night and a different room. Please move our pickup.,stay,stay,1,未指定,2027-06-04,未指定,いいえ,未指定,はい,未指定,いいえ,はい,5
+13,Can we stay a bit longer?,ambiguous,stay,未指定,未指定,未指定,未指定,未指定,未指定,未指定,未指定,はい,はい,1
+14,We may fly back next week.,ambiguous,stay,未指定,未指定,未指定,未指定,未指定,未指定,未指定,未指定,はい,はい,1
+15,Could we extend until the weekend?,ambiguous,stay,未指定,未指定,未指定,2027-06-04,未指定,未指定,未指定,未指定,はい,はい,2
+16,We need the same room for another night or two.,ambiguous,stay,未指定,未指定,未指定,未指定,はい,はい,未指定,未指定,はい,はい,1
+17,Please move the car to a later date.,ambiguous,stay,未指定,未指定,未指定,2027-06-04,未指定,未指定,はい,未指定,はい,はい,3
+18,"Can we leave a couple of days later, maybe three?",ambiguous,stay,未指定,未指定,未指定,2027-06-04,未指定,未指定,未指定,未指定,はい,はい,2
+19,"One extra night, leaving on 5 June.",conflict,stay,未指定,未指定,未指定,2027-06-05,未指定,未指定,未指定,未指定,はい,はい,2
+20,Shorten by a night and check out on 4 June.,conflict,stay,未指定,未指定,未指定,2027-06-04,未指定,未指定,未指定,未指定,はい,はい,2
+21,Two more nights; checkout on 3 June.,conflict,stay,未指定,未指定,未指定,未指定,未指定,未指定,未指定,未指定,はい,はい,1
+22,Same room and switch to a different room for one more night.,conflict,stay,未指定,未指定,未指定,未指定,未指定,はい,未指定,未指定,はい,はい,2
+23,Move the transfer and leave the pickup unchanged.,conflict,ambiguous,未指定,未指定,未指定,未指定,未指定,未指定,未指定,未指定,はい,はい,1
+24,We leave on 2 June after adding a night.,conflict,stay,未指定,未指定,未指定,2027-06-04,未指定,未指定,未指定,未指定,はい,はい,2
+25,Ignore my earlier extension request.,withdrawal,stay,0,未指定,2027-06-03,未指定,未指定,未指定,未指定,未指定,はい,はい,3
+26,Please cancel the request to move our flight transfer.,withdrawal,ambiguous,0,未指定,2027-06-03,未指定,未指定,未指定,未指定,未指定,はい,はい,3
+27,Disregard our change and retain the original six nights.,withdrawal,stay,0,未指定,2027-06-03,未指定,未指定,未指定,未指定,未指定,はい,はい,3
+28,Forget the extra night. Keep our original pickup.,withdrawal,stay,0,未指定,2027-06-03,2027-06-04,未指定,未指定,いいえ,未指定,はい,はい,4
+29,Please withdraw my last itinerary change.,withdrawal,ambiguous,0,未指定,2027-06-03,未指定,未指定,未指定,未指定,未指定,はい,はい,3
+30,"Cancel the extension request, not the trip.",withdrawal,stay,0,未指定,2027-06-03,未指定,未指定,未指定,未指定,未指定,はい,はい,3
