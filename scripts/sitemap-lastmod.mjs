@@ -17,6 +17,10 @@ const root = path.join(process.cwd(), "public");
 const file = path.join(root, "sitemap.xml");
 const site = "https://guidetech.jp";
 
+if (execFileSync("git", ["rev-parse", "--is-shallow-repository"], { encoding: "utf8" }).trim() === "true") {
+  throw new Error("Shallow clone: every page would get the same date. Run `git fetch --unshallow` first.");
+}
+
 const xml = fs.readFileSync(file, "utf8");
 const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 if (!urls.length) throw new Error("No <loc> entries in public/sitemap.xml");
