@@ -23,6 +23,11 @@ node scripts/apply-analytics.mjs              # GA4 + consent block into every p
 node scripts/check-site.mjs                   # pre-deploy checks
 ```
 
+After committing page edits under `public/`, run
+`node scripts/sitemap-lastmod.mjs` and commit `public/sitemap.xml`. It dates
+each URL from the last commit that changed its page, so `<lastmod>` stays
+accurate. It needs full git history, not a shallow clone.
+
 `scripts/generate-japan-partner-pages.mjs` is the retired original generator and
 refuses to run. It would overwrite newer pages with placeholder content.
 
