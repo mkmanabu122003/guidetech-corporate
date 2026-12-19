@@ -8,8 +8,10 @@
 //                  noindex), at its public/ path or at the same path in the repo
 //                  root (the site was published from the root until 2026-12-16).
 //                  Draft versions that carried noindex do not count.
-//   dateModified:  the last commit that changed the page under public/, which is
-//                  the same date public/sitemap.xml gives as <lastmod>.
+//   dateModified:  the last commit that changed the page under public/ when the
+//                  script runs. Adding the dates is itself a commit, so a later
+//                  run of sitemap-lastmod.mjs may give a newer <lastmod> than
+//                  dateModified; that is expected for a structured-data-only edit.
 // When you later edit an article's content, update its dateModified by hand.
 // It needs full git history, not a shallow clone.
 
