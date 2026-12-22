@@ -66,9 +66,11 @@ if (files.has("_redirects")) {
     redirects.push({ from, to, forced: (status || "").endsWith("!") });
   }
 }
+// Netlify matches a rule with or without the trailing slash.
+const noSlash = (p) => (p.length > 1 ? p.replace(/\/$/, "") : p);
 function redirectFor(urlPath) {
   for (const r of redirects) {
-    if (r.from.endsWith("*") ? urlPath.startsWith(r.from.slice(0, -1)) : urlPath === r.from) {
+    if (r.from.endsWith("*") ? urlPath.startsWith(r.from.slice(0, -1)) : noSlash(urlPath) === noSlash(r.from)) {
       return r;
     }
   }
@@ -124,7 +126,8 @@ for (const f of htmlFiles) {
     noindex: robots.some((c) => /noindex/i.test(c)),
     canonicals: links.filter((a) => rels(a).includes("canonical")).map((a) => a.href),
     alternates: links.filter((a) => rels(a).includes("alternate") && a.hreflang).map((a) => a.href),
-    titles: [...html.matchAll(/<title>([\s\S]*?)<\/title>/gi)].map((m) => m[1].trim()),
+    // Only the head counts: an inline <svg><title> in the body is not a page title.
+    titles: [...html.split(/<\/head>/i)[0].matchAll(/<title>([\s\S]*?)<\/title>/gi)].map((m) => m[1].trim()),
     desc: desc ? desc.content || "" : null
   });
 }
@@ -145,6 +148,8 @@ else {
     const file = fileFor(u);
     if (r && (r.forced || !file)) { fail("sitemap-redirected", `${u} -> ${r.to}`); continue; }
     if (!file) { fail("sitemap-not-found", u); continue; }
+    // Netlify 301s /pricing to /pricing/ and /x.html to /x, so only the final URL is 200.
+    if (u !== urlFor(file)) fail("sitemap-not-final-url", `${u} is served at ${urlFor(file)}`);
     const p = pages.get(file);
     if (!p) continue;
     if (p.noindex) fail("sitemap-noindex", u);
@@ -165,6 +170,7 @@ for (const [f, p] of indexable) {
   const u = c.slice(base.length);
   if (u.endsWith(".html")) fail("canonical-extension", `${f} -> ${c}`);
   if (fileFor(u) !== f) fail("canonical-not-self", `${f} -> ${c}`);
+  else if (u !== urlFor(f)) fail("canonical-not-final-url", `${f} -> ${c} (served at ${urlFor(f)})`);
   else if (!sitemapPaths.has(u)) fail("not-in-sitemap", u);
 }
 notes.push(`${indexable.length} indexable pages, ${pages.size - indexable.length} noindex or 404`);
@@ -194,8 +200,12 @@ for (const [f, p] of pages) {
   }
   for (const href of p.alternates) {
     if (!href.startsWith(base + "/")) { fail("hreflang-foreign", `${f} -> ${href}`); continue; }
-    const target = fileFor(href.slice(base.length));
-    if (!target) fail("hreflang-not-found", `${f} -> ${href}`);
+    const u = href.slice(base.length);
+    const r = redirectFor(u);
+    const target = fileFor(u);
+    if (r && (r.forced || !target)) fail("hreflang-redirected", `${f} -> ${href}`);
+    else if (!target) fail("hreflang-not-found", `${f} -> ${href}`);
+    else if (u !== urlFor(target)) fail("hreflang-not-final-url", `${f} -> ${href} (served at ${urlFor(target)})`);
     else if (pages.get(target)?.noindex) fail("hreflang-noindex", `${f} -> ${href}`);
   }
 }
