@@ -20,7 +20,8 @@ a plain static server returns 404 for every page and the redirects in
 ```bash
 node scripts/generate-sourcing-articles.mjs   # guides, blog indexes, sitemap, feed, _redirects
 node scripts/apply-analytics.mjs              # GA4 + consent block into every page
-node scripts/check-site.mjs                   # pre-deploy checks
+node scripts/check-site.mjs                   # pre-deploy checks (legacy root pages)
+node scripts/check-public.mjs                 # pre-deploy checks for public/, the published site
 ```
 
 After committing page edits under `public/`, run
@@ -44,6 +45,12 @@ refuses to run. It would overwrite newer pages with placeholder content.
 | Not served publicly | `scripts/`, `docs/`, `image-src/` (404'd in `netlify.toml`) |
 
 ## Checks
+
+`scripts/check-public.mjs` checks `public/`, which is what Netlify publishes:
+every sitemap URL is served, indexable and self-canonical; every indexable page
+has a title, description and canonical and is in the sitemap; titles are unique;
+internal links and hreflang alternates resolve; JSON-LD parses. Known findings
+left for the owner to decide sit in its `KNOWN` list and print as warnings.
 
 `scripts/check-site.mjs` runs in CI on every push. Each rule exists because the
 bug shipped once: template placeholders reaching production, internal links

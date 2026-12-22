@@ -29,3 +29,8 @@ jobs:
 
       - name: Check the published site
         run: node scripts/check-site.mjs
+
+      # public/ is what Netlify publishes. The step above reads the legacy
+      # pages at the repo root, so this one checks what search engines see.
+      - name: Check the pages Netlify publishes (public/)
+        run: node scripts/check-public.mjs

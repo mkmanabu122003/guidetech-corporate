@@ -1,0 +1,244 @@
+// Checks for the site Netlify actually publishes: public/ and public/sitemap.xml.
+//
+//   node scripts/check-public.mjs
+//
+// scripts/check-site.mjs predates the move to public/ and still reads the
+// legacy pages at the repo root, so nothing checked what search engines see.
+// These rules cover what decides whether a page can be found and indexed:
+//
+//   1. every sitemap URL is served (not 404, not a forced redirect), is listed
+//      once, is not noindex, and its canonical points back at itself
+//   2. every indexable page has one title, a meta description and one canonical
+//      on https://guidetech.jp, and is in the sitemap
+//   3. no two indexable pages share a title
+//   4. internal links and hreflang alternates resolve to a page that exists
+//   5. JSON-LD parses
+//
+// Exits non-zero on any failure so CI blocks the change.
+
+import fs from "node:fs";
+import path from "node:path";
+
+const root = path.join(process.cwd(), "public");
+const base = "https://guidetech.jp";
+const failures = [];
+const notes = [];
+const warnings = [];
+
+// Findings already known and left for the site owner to decide. They print as
+// warnings on every run so they stay visible, but do not block a change.
+// Remove an entry once the page is fixed; a stale entry is reported.
+const KNOWN = {
+  // Utility pages that are served with 200 and carry no noindex. Whether to
+  // add noindex is the owner's call; until then they stay out of the sitemap.
+  "not-in-sitemap": ["/japan-partner/en/404", "/japan-partner/en/thanks", "/japan-partner/es/thanks"],
+  // The English 404 page lists a Spanish 404 that does not exist.
+  "hreflang-not-found": ["japan-partner/en/404.html -> https://guidetech.jp/japan-partner/es/404"]
+};
+const known = new Set(Object.entries(KNOWN).flatMap(([rule, list]) => list.map((d) => rule + "|" + d)));
+const seenKnown = new Set();
+const fail = (rule, detail) => {
+  const key = rule + "|" + detail;
+  if (known.has(key)) { seenKnown.add(key); warnings.push({ rule, detail }); }
+  else failures.push({ rule, detail });
+};
+
+function walk(dir, out = []) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name.startsWith(".")) continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walk(full, out);
+    else out.push(path.relative(root, full).split(path.sep).join("/"));
+  }
+  return out;
+}
+
+const files = new Set(walk(root));
+const htmlFiles = [...files].filter((f) => f.endsWith(".html"));
+const read = (f) => fs.readFileSync(path.join(root, f), "utf8");
+
+/* --- _redirects: every rule here is forced (301!), so it wins over files -- */
+const redirects = [];
+if (files.has("_redirects")) {
+  for (const line of read("_redirects").split("\n")) {
+    const [from, to, status] = line.trim().split(/\s+/);
+    if (!from || from.startsWith("#") || !to) continue;
+    redirects.push({ from, to, forced: (status || "").endsWith("!") });
+  }
+}
+function redirectFor(urlPath) {
+  for (const r of redirects) {
+    if (r.from.endsWith("*") ? urlPath.startsWith(r.from.slice(0, -1)) : urlPath === r.from) {
+      return r;
+    }
+  }
+  return null;
+}
+
+/** The file Netlify serves for a site path, or null. */
+function fileFor(urlPath) {
+  const rel = decodeURI(urlPath.split("#")[0].split("?")[0]).slice(1);
+  const candidates = rel === "" || rel.endsWith("/")
+    ? [rel + "index.html"]
+    : [rel, rel + ".html", rel + "/index.html"];
+  return candidates.find((c) => files.has(c)) || null;
+}
+
+/** Does a site path reach a page, either directly or through a redirect? */
+function reachable(urlPath, hops = 0) {
+  const clean = urlPath.split("#")[0].split("?")[0];
+  const r = redirectFor(clean);
+  if (r && (r.forced || !fileFor(clean))) {
+    if (/^https?:/.test(r.to)) return true;
+    return hops < 5 && reachable(r.to.replace(/:splat$/, ""), hops + 1);
+  }
+  return Boolean(fileFor(clean));
+}
+
+/** The site path a page is served at, matching how the sitemap writes it. */
+function urlFor(file) {
+  if (file === "index.html") return "/";
+  if (file.endsWith("/index.html")) return "/" + file.slice(0, -"index.html".length);
+  return "/" + file.slice(0, -".html".length);
+}
+
+/* --- read every page once ---------------------------------------------- */
+// Attribute order differs between generators, so read tags attribute by attribute.
+function attrs(tag) {
+  const out = {};
+  for (const m of tag.matchAll(/([a-zA-Z:-]+)\s*=\s*"([^"]*)"/g)) out[m[1].toLowerCase()] = m[2];
+  return out;
+}
+const tags = (html, name) => [...html.matchAll(new RegExp(`<${name}\\b[^>]*>`, "gi"))].map((m) => attrs(m[0]));
+
+const pages = new Map();
+for (const f of htmlFiles) {
+  const html = read(f);
+  const metas = tags(html, "meta");
+  const links = tags(html, "link");
+  const rels = (a) => (a.rel || "").toLowerCase().split(/\s+/);
+  const robots = metas.filter((a) => (a.name || "").toLowerCase() === "robots").map((a) => a.content || "");
+  const desc = metas.find((a) => (a.name || "").toLowerCase() === "description");
+  pages.set(f, {
+    html,
+    noindex: robots.some((c) => /noindex/i.test(c)),
+    canonicals: links.filter((a) => rels(a).includes("canonical")).map((a) => a.href),
+    alternates: links.filter((a) => rels(a).includes("alternate") && a.hreflang).map((a) => a.href),
+    titles: [...html.matchAll(/<title>([\s\S]*?)<\/title>/gi)].map((m) => m[1].trim()),
+    desc: desc ? desc.content || "" : null
+  });
+}
+const indexable = [...pages].filter(([f, p]) => !p.noindex && f !== "404.html");
+
+/* --- 1. sitemap -------------------------------------------------------- */
+const sitemapPaths = new Set();
+if (!files.has("sitemap.xml")) fail("sitemap-missing", "public/sitemap.xml");
+else {
+  const locs = [...read("sitemap.xml").matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1].trim());
+  for (const loc of locs) {
+    if (!loc.startsWith(base + "/")) { fail("sitemap-foreign-url", loc); continue; }
+    const u = loc.slice(base.length);
+    if (sitemapPaths.has(u)) fail("sitemap-duplicate", u);
+    sitemapPaths.add(u);
+    if (u.endsWith(".html")) fail("sitemap-extension", u);
+    const r = redirectFor(u);
+    const file = fileFor(u);
+    if (r && (r.forced || !file)) { fail("sitemap-redirected", `${u} -> ${r.to}`); continue; }
+    if (!file) { fail("sitemap-not-found", u); continue; }
+    const p = pages.get(file);
+    if (!p) continue;
+    if (p.noindex) fail("sitemap-noindex", u);
+    if (p.canonicals.length === 1 && p.canonicals[0] !== loc) {
+      fail("sitemap-canonical-mismatch", `${u} declares ${p.canonicals[0]}`);
+    }
+  }
+  notes.push(`${locs.length} sitemap URLs checked`);
+}
+
+/* --- 2. head tags on indexable pages ------------------------------------ */
+for (const [f, p] of indexable) {
+  if (p.titles.length !== 1 || !p.titles[0]) fail("title", `${f} has ${p.titles.length} title(s)`);
+  if (!p.desc || !p.desc.trim()) fail("description-missing", f);
+  if (p.canonicals.length !== 1) { fail("canonical-count", `${f} has ${p.canonicals.length}`); continue; }
+  const c = p.canonicals[0];
+  if (!c.startsWith(base + "/")) { fail("canonical-foreign", `${f} -> ${c}`); continue; }
+  const u = c.slice(base.length);
+  if (u.endsWith(".html")) fail("canonical-extension", `${f} -> ${c}`);
+  if (fileFor(u) !== f) fail("canonical-not-self", `${f} -> ${c}`);
+  else if (!sitemapPaths.has(u)) fail("not-in-sitemap", u);
+}
+notes.push(`${indexable.length} indexable pages, ${pages.size - indexable.length} noindex or 404`);
+
+/* --- 3. titles are unique among indexable pages ------------------------ */
+const seenTitles = new Map();
+for (const [f, p] of indexable) {
+  const t = p.titles[0];
+  if (!t) continue;
+  if (seenTitles.has(t)) fail("duplicate-title", `${f} and ${seenTitles.get(t)}: ${t}`);
+  else seenTitles.set(t, f);
+}
+
+/* --- 4. internal links and hreflang alternates resolve ----------------- */
+let linkCount = 0;
+for (const [f, p] of pages) {
+  // Canonical and hreflang links are checked on their own below.
+  const html = p.html
+    .replace(/<script[\s\S]*?<\/script>/gi, "")
+    .replace(/<link\b[^>]*\brel="(?:canonical|alternate)"[^>]*>/gi, "");
+  for (const m of html.matchAll(/\s(?:href|src)="([^"]*)"/g)) {
+    let v = m[1];
+    if (v.startsWith(base + "/")) v = v.slice(base.length);
+    if (!v.startsWith("/") || v.startsWith("//")) continue;
+    linkCount += 1;
+    if (!reachable(v)) fail("broken-link", `${f} -> ${m[1]}`);
+  }
+  for (const href of p.alternates) {
+    if (!href.startsWith(base + "/")) { fail("hreflang-foreign", `${f} -> ${href}`); continue; }
+    const target = fileFor(href.slice(base.length));
+    if (!target) fail("hreflang-not-found", `${f} -> ${href}`);
+    else if (pages.get(target)?.noindex) fail("hreflang-noindex", `${f} -> ${href}`);
+  }
+}
+notes.push(`${linkCount} internal links checked`);
+
+/* --- 5. JSON-LD parses ------------------------------------------------- */
+let ldCount = 0;
+for (const [f, p] of pages) {
+  for (const m of p.html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    ldCount += 1;
+    try { JSON.parse(m[1]); } catch (e) { fail("invalid-json-ld", `${f}: ${e.message}`); }
+  }
+}
+notes.push(`${ldCount} JSON-LD blocks parsed`);
+
+/* ---------------------------------------------------------------------- */
+
+for (const key of known) {
+  if (!seenKnown.has(key)) failures.push({ rule: "stale-known-entry", detail: key.replace("|", ": ") });
+}
+
+const grouped = new Map();
+for (const { rule, detail } of failures) {
+  if (!grouped.has(rule)) grouped.set(rule, []);
+  grouped.get(rule).push(detail);
+}
+
+console.log(`Checked ${pages.size} pages under public/.`);
+for (const n of notes) console.log(`  ${n}`);
+if (warnings.length) {
+  console.log(`\n${warnings.length} known finding(s), not blocking:`);
+  for (const { rule, detail } of warnings) console.log(`  ${rule}: ${detail}`);
+}
+
+if (!failures.length) {
+  console.log("\nAll checks passed.");
+  process.exit(0);
+}
+
+console.error(`\n${failures.length} failure(s):\n`);
+for (const [rule, details] of grouped) {
+  console.error(`  ${rule} (${details.length})`);
+  for (const d of details.slice(0, 10)) console.error(`     ${d}`);
+  if (details.length > 10) console.error(`     ...and ${details.length - 10} more`);
+}
+process.exit(1);
