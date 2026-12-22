@@ -11,7 +11,8 @@
 //   2. every indexable page has one title, a meta description and one canonical
 //      on https://guidetech.jp, and is in the sitemap
 //   3. no two indexable pages share a title
-//   4. internal links and hreflang alternates resolve to a page that exists
+//   4. internal links resolve, and hreflang alternates on indexable pages
+//      point at an indexable page
 //   5. JSON-LD parses
 //
 // Exits non-zero on any failure so CI blocks the change.
@@ -25,16 +26,11 @@ const failures = [];
 const notes = [];
 const warnings = [];
 
-// Findings already known and left for the site owner to decide. They print as
-// warnings on every run so they stay visible, but do not block a change.
-// Remove an entry once the page is fixed; a stale entry is reported.
-const KNOWN = {
-  // Utility pages that are served with 200 and carry no noindex. Whether to
-  // add noindex is the owner's call; until then they stay out of the sitemap.
-  "not-in-sitemap": ["/japan-partner/en/404", "/japan-partner/en/thanks", "/japan-partner/es/thanks"],
-  // The English 404 page lists a Spanish 404 that does not exist.
-  "hreflang-not-found": ["japan-partner/en/404.html -> https://guidetech.jp/japan-partner/es/404"]
-};
+// Findings already known and left for the site owner to decide, as
+// { rule: ["exact detail", ...] }. They print as warnings on every run so they
+// stay visible, but do not block a change. Remove an entry once the page is
+// fixed; a stale entry is reported.
+const KNOWN = {};
 const known = new Set(Object.entries(KNOWN).flatMap(([rule, list]) => list.map((d) => rule + "|" + d)));
 const seenKnown = new Set();
 const fail = (rule, detail) => {
@@ -198,6 +194,8 @@ for (const [f, p] of pages) {
     linkCount += 1;
     if (!reachable(v)) fail("broken-link", `${f} -> ${m[1]}`);
   }
+  // Search engines ignore hreflang on a noindex page, so only indexable pages count.
+  if (p.noindex) continue;
   for (const href of p.alternates) {
     if (!href.startsWith(base + "/")) { fail("hreflang-foreign", `${f} -> ${href}`); continue; }
     const u = href.slice(base.length);
