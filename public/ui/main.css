@@ -43,3 +43,4 @@ main .tile:not(:has(img,svg)){border-top:3px solid #2564eb}
 .gt-extra #demo{margin:0 auto}
 .intro h1{overflow-wrap:anywhere;word-break:normal}
 html:not([lang=ja]) .intro h1{text-wrap:balance}
+.intro p.dates{font-size:14px;line-height:1.6;color:#436086;margin:18px 0 0}

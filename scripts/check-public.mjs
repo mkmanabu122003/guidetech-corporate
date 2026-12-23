@@ -14,6 +14,8 @@
 //   4. internal links resolve, and hreflang alternates on indexable pages
 //      point at an indexable page
 //   5. JSON-LD parses
+//   6. a date shown on the page (<p class="dates">) matches the Article's
+//      datePublished and dateModified, and every column article shows one
 //
 // Exits non-zero on any failure so CI blocks the change.
 
@@ -218,6 +220,41 @@ for (const [f, p] of pages) {
   }
 }
 notes.push(`${ldCount} JSON-LD blocks parsed`);
+
+/* --- 6. visible article dates match the structured data --------------- */
+let datedCount = 0;
+for (const [f, p] of pages) {
+  // Read the dates from the parsed JSON-LD, so key order does not matter.
+  let ld = null;
+  for (const m of p.html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    let data;
+    try { data = JSON.parse(m[1]); } catch { continue; } // reported by rule 5
+    const items = [data].flat().flatMap((d) => (d && d["@graph"] ? d["@graph"] : [d]));
+    const a = items.find((d) => d && d["@type"] === "Article" && d.datePublished);
+    if (a) { ld = [null, a.datePublished, a.dateModified || a.datePublished]; break; }
+  }
+  const shown = p.html.match(/<p class="dates">([\s\S]*?)<\/p>/);
+  if (!shown) {
+    // scripts/article-visible-dates.mjs adds the line to column articles.
+    if (ld && f.startsWith("column/") && !p.noindex) fail("article-date-not-shown", f);
+    continue;
+  }
+  if (!ld) { fail("article-date-without-structured-data", f); continue; }
+  datedCount += 1;
+  const shownTimes = [...shown[1].matchAll(/<time datetime="([^"]+)">([^<]*)<\/time>/g)];
+  const times = shownTimes.map((m) => m[1]);
+  // The text a reader sees must say the same date as the datetime attribute.
+  for (const [, iso, text] of shownTimes) {
+    const [y, mo, d] = iso.split("-").map(Number);
+    if (text !== `${y}年${mo}月${d}日`) fail("article-date-text-mismatch", `${f}: datetime ${iso}, text ${text}`);
+  }
+  const [published, modified] = ld.slice(1);
+  const expected = modified > published ? [published, modified] : [published];
+  if (times.join(" ") !== expected.join(" ")) {
+    fail("article-date-mismatch", `${f}: shows ${times.join(" / ") || "none"}, structured data ${expected.join(" / ")}`);
+  }
+}
+notes.push(`${datedCount} visible article dates match their structured data`);
 
 /* ---------------------------------------------------------------------- */
 
