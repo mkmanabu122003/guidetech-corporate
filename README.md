@@ -29,6 +29,12 @@ After committing page edits under `public/`, run
 each URL from the last commit that changed its page, so `<lastmod>` stays
 accurate. It needs full git history, not a shallow clone.
 
+A new column article under `public/column/` needs its dates: run
+`node scripts/article-dates.mjs` (structured data) and then
+`node scripts/article-visible-dates.mjs` (the 公開日／更新日 line under the lede).
+`check-public.mjs` fails if a column article shows no date or a date that
+differs from its structured data.
+
 `scripts/generate-japan-partner-pages.mjs` is the retired original generator and
 refuses to run. It would overwrite newer pages with placeholder content.
 

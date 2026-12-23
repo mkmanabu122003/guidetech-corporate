@@ -14,6 +14,8 @@
 //   4. internal links resolve, and hreflang alternates on indexable pages
 //      point at an indexable page
 //   5. JSON-LD parses
+//   6. a date shown on the page (<p class="dates">) matches the Article's
+//      datePublished and dateModified, and every column article shows one
 //
 // Exits non-zero on any failure so CI blocks the change.
 
@@ -218,6 +220,27 @@ for (const [f, p] of pages) {
   }
 }
 notes.push(`${ldCount} JSON-LD blocks parsed`);
+
+/* --- 6. visible article dates match the structured data --------------- */
+let datedCount = 0;
+for (const [f, p] of pages) {
+  const ld = p.html.match(/"@type": "Article", "datePublished": "([^"]+)", "dateModified": "([^"]+)"/);
+  const shown = p.html.match(/<p class="dates">([\s\S]*?)<\/p>/);
+  if (!shown) {
+    // scripts/article-visible-dates.mjs adds the line to column articles.
+    if (ld && f.startsWith("column/") && !p.noindex) fail("article-date-not-shown", f);
+    continue;
+  }
+  if (!ld) { fail("article-date-without-structured-data", f); continue; }
+  datedCount += 1;
+  const times = [...shown[1].matchAll(/<time datetime="([^"]+)">/g)].map((m) => m[1]);
+  const [published, modified] = ld.slice(1);
+  const expected = modified > published ? [published, modified] : [published];
+  if (times.join(" ") !== expected.join(" ")) {
+    fail("article-date-mismatch", `${f}: shows ${times.join(" / ") || "none"}, structured data ${expected.join(" / ")}`);
+  }
+}
+notes.push(`${datedCount} visible article dates match their structured data`);
 
 /* ---------------------------------------------------------------------- */
 
