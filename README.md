@@ -34,6 +34,9 @@ A new column article under `public/column/` needs its dates: run
 `node scripts/article-visible-dates.mjs` (the 公開日／更新日 line under the lede).
 `check-public.mjs` fails if a column article shows no date or a date that
 differs from its structured data.
+Then add it to the map in `scripts/column-related.mjs` and run that script. It
+writes the 関連コラム links at the end of every column article, and stops if an
+article is missing from the map or is linked from fewer than two other columns.
 
 `scripts/generate-japan-partner-pages.mjs` is the retired original generator and
 refuses to run. It would overwrite newer pages with placeholder content.
