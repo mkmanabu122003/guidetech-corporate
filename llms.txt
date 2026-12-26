@@ -1,10 +1,10 @@
 # GuideTech
 
-> GuideTech is the trade name of a sole proprietor in Japan. The Japanese site covers AI implementation, workflow automation and custom software for businesses.
+> GuideTech is the trade name of a sole proprietor in Japan. The Japanese site covers SEO, sales support, AI implementation, workflow automation and custom software for businesses.
 
 - [GuideTech](https://guidetech.jp/): Japanese service overview.
 - [Operator profile](https://guidetech.jp/profile/): Business details.
-- [Development examples](https://guidetech.jp/works/): Examples of automation projects.
+- [First-hand business notes and development examples](https://guidetech.jp/works/): Examples of automation projects.
 - [Contact](https://guidetech.jp/contact): Inquiries about Japanese IT services.
 
 ## GuideTech Japan Partner

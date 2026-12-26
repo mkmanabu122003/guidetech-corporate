@@ -10,13 +10,15 @@
 <meta property="og:title" content="GoogleスプレッドシートとAIを連携して問い合わせを分類する方法 | GuideTech">
 <meta property="og:description" content="GASで未処理の行を取得し、AIの分類候補を別列に書き戻す例です。入力範囲と再実行の条件を整理します。">
 <meta property="og:url" content="https://guidetech.jp/column/sheets-ai-classification/">
-<meta property="og:image" content="https://guidetech.jp/assets/gt/coast-share.jpg">
+<meta property="og:image" content="https://guidetech.jp/assets/gt/cover-11.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://guidetech.jp/column/sheets-ai-classification/","name":"GoogleスプレッドシートとAIを連携して問い合わせを分類する方法","description":"GASで未処理の行を取得し、AIの分類候補を別列に書き戻す例です。入力範囲と再実行の条件を整理します。","image":"https://guidetech.jp/assets/gt/coast-share.jpg","headline":"GoogleスプレッドシートとAIを連携して問い合わせを分類する方法","author":{"@type":"Organization","name":"GuideTech","url":"https://guidetech.jp/","description":"個人事業の屋号 GuideTech"},"publisher":{"@type":"Organization","name":"GuideTech","url":"https://guidetech.jp/","description":"個人事業の屋号 GuideTech"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://guidetech.jp/"},{"@type":"ListItem","position":2,"name":"コラム","item":"https://guidetech.jp/column/"},{"@type":"ListItem","position":3,"name":"GoogleスプレッドシートとAIを連携して問い合わせを分類する方法","item":"https://guidetech.jp/column/sheets-ai-classification/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://guidetech.jp/column/sheets-ai-classification/","name":"GoogleスプレッドシートとAIを連携して問い合わせを分類する方法","description":"GASで未処理の行を取得し、AIの分類候補を別列に書き戻す例です。入力範囲と再実行の条件を整理します。","image":"https://guidetech.jp/assets/gt/cover-11.jpg","headline":"GoogleスプレッドシートとAIを連携して問い合わせを分類する方法","author":{"@type":"Organization","name":"GuideTech","url":"https://guidetech.jp/","description":"個人事業の屋号 GuideTech"},"publisher":{"@type":"Organization","name":"GuideTech","url":"https://guidetech.jp/","description":"個人事業の屋号 GuideTech"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://guidetech.jp/"},{"@type":"ListItem","position":2,"name":"コラム","item":"https://guidetech.jp/column/"},{"@type":"ListItem","position":3,"name":"GoogleスプレッドシートとAIを連携して問い合わせを分類する方法","item":"https://guidetech.jp/column/sheets-ai-classification/"}]}]}</script>
 <link rel="stylesheet" href="/assets/gt/site.css">
-
 <link rel="stylesheet" href="/assets/gt/studio.css">
+<link rel="stylesheet" href="/assets/gt/desk.css">
 <script defer src="/assets/gt/app.js"></script>
+<link rel="stylesheet" href="/assets/gt/strategy.css">
+<link rel="stylesheet" href="/assets/gt/results.css">
   <!-- analytics:start -->
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -54,10 +56,10 @@
         <span class="brand-wordmark">Guide<span>Tech</span></span>
       </a>
 
-      <nav class="header-nav" aria-label="メインナビゲーション" id="navigation"><a href="/service/">サービス</a>
-<a href="/works/">開発事例</a>
+      <nav class="header-nav" aria-label="メインナビゲーション" id="navigation"><a href="/solutions/">課題から探す</a>
+<a href="/service/">サービス</a>
+<a href="/works/">実践記録</a>
 <a href="/pricing/">料金</a>
-<a href="/demo/">デモ</a>
 <a href="/column/">コラム</a>
 <a href="/profile/">運営者情報</a></nav>
 
@@ -79,23 +81,25 @@
       <button class="menu" aria-label="メニュー" aria-expanded="false" aria-controls="navigation">☰</button></div>
     </div>
   </header>
-<main id="top"><div class="intro"><div class="container"><nav aria-label="パンくず"><a href="/">ホーム</a> ／ <a href="/column/">コラム</a> ／ AI導入</nav>
- <div class="intro-line"><div><div class="cap">AI導入</div><h1>GoogleスプレッドシートとAIを連携して問い合わせを分類する方法</h1><p>GASで未処理の行を取得し、AIの分類候補を別列に書き戻す例です。入力範囲と再実行の条件を整理します。</p></div></div></div></div><div class="detail"><small class="draft">プレビュー用原稿・公開前確認中</small><article><p>問い合わせ一覧にAIの提案を追加するには、スプレッドシートに「本文」「AI候補」「確定分類」を別々に用意します。担当者が直した答えが次回の処理で消えず、どの分類が苦手かも調べられます。</p>
-<h2>試験用のシートを作る</h2>
+<main id="top"><div class="intro"><div class="container"><nav aria-label="パンくず"><a href="/">ホーム</a> ／ <a href="/column/">コラム</a> ／ 日々の業務改善</nav>
+ <div class="intro-line"><div><div class="cap">日々の業務改善</div><h1>GoogleスプレッドシートとAIを連携して問い合わせを分類する方法</h1><p>GASで未処理の行を取得し、AIの分類候補を別列に書き戻す例です。入力範囲と再実行の条件を整理します。</p></div></div></div></div><div class="detail"><article><small class="draft">プレビュー用原稿・公開前確認中</small><nav class="contents"><b>この記事の内容</b><a href="#part0">試験用のシートを作る</a><a href="#part1">Apps Scriptから処理する流れ</a><a href="#part2">具体例で動作を確かめる</a><a href="#part3">よくある質問</a><a href="#part4">参考資料</a></nav><p>問い合わせ一覧にAIの提案を追加するには、スプレッドシートに「本文」「AI候補」「確定分類」を別々に用意します。担当者が直した答えが次回の処理で消えず、どの分類が苦手かも調べられます。</p>
+<h2 id="part0">試験用のシートを作る</h2>
 <p>例として、A列に受付番号、B列に個人情報を取り除いた要旨、C列にAI候補、D列に担当者の確定分類を置きます。分類は「見積」「サポート」「その他」「要確認」の4種類に絞ります。</p>
-<h2>Apps Scriptから処理する流れ</h2>
+<h2 id="part1">Apps Scriptから処理する流れ</h2>
 <ol><li>最初はメニューから手動実行します。対象範囲を <code>getValues()</code> で読み、B列に内容がありC・D列が空の行を選びます。</li>
 <li>承認済みのAIサービスに要旨のみを渡します。分類名を選択肢から1つ返すよう指定し、判断できない場合は「要確認」とします。</li>
 <li>出力が許可した4種類のどれかを確認します。受付番号と要旨が変わっていないか再確認し、C列だけを更新します。複数行に <code>setValues()</code> を使う場合は範囲と配列の行列数を合わせます。</li></ol>
-<h2>具体例で動作を確かめる</h2>
+<h2 id="part2">具体例で動作を確かめる</h2>
 <p>「10名で使う場合の費用は？」は見積、「昨日からログインできない」はサポートです。「見積書が開けない」は単語だけなら見積に見えます。こうした境界例を用意し、担当者の判断と比べてから自動実行へ進みます。</p>
-<h2>よくある質問</h2><h3>APIキーを非表示のセルに置いてもよいですか？</h3><p>非表示は閲覧制限になりません。キーをシートに書かず、実行環境の権限を絞ってください。スクリプトプロパティも同じスクリプトの利用者で共有されるため、編集者が多い場合は別の管理環境を検討します。</p>
-<h2>参考資料</h2><ul><li><a href="https://developers.google.com/apps-script/reference/spreadsheet/range">Google公式｜Range ↗</a></li><li><a href="https://developers.google.com/apps-script/reference/properties/properties-service">Google公式｜PropertiesService ↗</a></li><li><a href="https://platform.openai.com/docs/guides/structured-outputs">OpenAI公式｜構造化出力 ↗</a></li></ul></article><p>執筆　GuideTech</p><a class="go" href="/service/ai/">AI導入・AIエージェント開発 <span aria-hidden="true">↗</span></a><h2>関連する記事</h2><a  class="row" href="/column/ai-agent-cost/"><div><strong>AIエージェント開発の費用と導入例。問い合わせ対応をどこまで任せるか</strong><p>AIエージェントの費用は、参照できる情報、実行を許す操作、結果の検証方法で変わります。返品相談を扱う想定で、三つの開発範囲を比較します。</p></div><span aria-hidden="true">↗</span></a><a  class="row" href="/column/chatgpt-internal-system/"><div><strong>ChatGPTを使った社内システムの作り方。規程検索から始める手順</strong><p>社内規程の検索なら、まず社員が何を知りたいかを集めます。既存のChatGPT環境で試せる範囲と、社内アプリからOpenAI APIを利用する範囲を分けて検討します。</p></div><span aria-hidden="true">↗</span></a></div><section id="contact" class="band night"><div class="container"><div class="cap">CONTACT</div><h2 class="section-title">どの作業に、時間がかかっていますか？</h2><p>普段使っているツールと、手間に感じることを教えてください。開発者が直接お答えします。</p><a class="go" href="/contact?topic=ai">業務自動化を相談する <span aria-hidden="true">↗</span></a></div></section></main><footer class="end"><div class="container"><div><a href="/" class="word">GuideTech</a><p>AI導入と業務自動化の開発パートナー</p></div><nav aria-label="サイトマップ"><a href="/service/">サービス</a>
-<a href="/works/">開発事例</a>
+<h2 id="part3">よくある質問</h2><h3>APIキーを非表示のセルに置いてもよいですか？</h3><p>非表示は閲覧制限になりません。キーをシートに書かず、実行環境の権限を絞ってください。スクリプトプロパティも同じスクリプトの利用者で共有されるため、編集者が多い場合は別の管理環境を検討します。</p>
+<h2 id="part4">参考資料</h2><ul><li><a href="https://developers.google.com/apps-script/reference/spreadsheet/range">Google公式｜Range ↗</a></li><li><a href="https://developers.google.com/apps-script/reference/properties/properties-service">Google公式｜PropertiesService ↗</a></li><li><a href="https://platform.openai.com/docs/guides/structured-outputs">OpenAI公式｜構造化出力 ↗</a></li></ul><aside class="takeaway"><small>開発者の視点</small><strong>担当者が直した理由を残す</strong><p>分類を変更できる列と、理由を一言残す列を設けます。誤りが集中した分類だけを見直せば、判断条件が変わった際にも検証しやすくなります。</p><a href="/demo/workflow/">分類の変化を試す　→</a></aside><p>執筆　GuideTech</p><a class="go" href="/service/ai/">関連サービスを見る <span aria-hidden="true">↗</span></a></article><h2>同じテーマの記事</h2><a  class="row" href="/column/excel-automation/"><div><strong>Excel業務の自動化を依頼する方法。月次集計で選ぶ三つの手段</strong><p>複数のCSVをまとめるならPower Query、既存のデスクトップ操作を再現するならVBA、クラウド上の連携ならOffice スクリプトが候補です。実際にファイルを扱う人と場所から選びます。</p></div><span aria-hidden="true">↗</span></a><a  class="row" href="/column/invoice-automation/"><div><strong>請求書作成を自動化する方法。Excelの書式を残して転記を減らす</strong><p>現在の書式を維持したい場合は、入力用の売上表と出力用の請求書を分けます。月末にまとめて処理するときの集計、照合、再発行の手順を紹介します。</p></div><span aria-hidden="true">↗</span></a></div><section id="contact" class="band night"><div class="container"><div class="cap">CONTACT</div><h2 class="section-title">今、事業で変えたいことは何ですか？</h2><p>集客を増やしたい、営業を続けたい、作業を減らしたい。いまの状況から開発者と一緒に整理できます。</p><a class="go" href="/contact?topic=ai">事業の課題を相談する <span aria-hidden="true">↗</span></a></div></section></main><footer class="end"><div class="container"><div><a href="/" class="word">GuideTech</a><p>集客・営業・業務改善を支えるAIとシステム開発</p></div><nav aria-label="サイトマップ"><a href="/solutions/">課題から探す</a>
+<a href="/service/">サービス</a>
+<a href="/works/">実践記録</a>
 <a href="/pricing/">料金</a>
-<a href="/demo/">デモ</a>
 <a href="/column/">コラム</a>
 <a href="/profile/">運営者情報</a>
+<a href="/industry/">業界別のご提案</a>
+<a href="/demo/">体験デモ</a>
 <a href="/tools/">無料ツール</a>
 <a href="/flow/">ご依頼の流れ</a>
 <a href="/faq/">よくある質問</a>

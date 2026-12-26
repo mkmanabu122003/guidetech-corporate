@@ -1,37 +1,8 @@
+import {download,zip} from './files.js';
 (() => {
  const root = document.querySelector('.gt-demo');
  const el = selector => root.querySelector(selector);
  const save = el('[data-save]');
- function download(name,blob){
-   const a=document.createElement('a');
-   a.href=URL.createObjectURL(blob);
-   a.download=name;
-   a.click();
-   setTimeout(()=>URL.revokeObjectURL(a.href),30000);
- }
-
- // OOXML package, stored ZIP entries (no external scripts or network).
- function zip(files){
-   const parts=[], directory=[];
-   const le=(n,size=4)=>Uint8Array.from({length:size},(_,i)=>n>>>(8*i));
-   const u16=n=>le(n,2);
-   const bytes=s=>new TextEncoder().encode(s);
-   let offset=0;
-   for(const [path,content] of Object.entries(files)){
-     const name=bytes(path), data=bytes(content);
-     let crc=-1;
-     for(const byte of data){
-       crc ^= byte;
-       for(let i=0;i<8;i++) crc=(crc>>>1)^((crc&1)?0xedb88320:0);
-     }
-     const info=[u16(20),u16(0),u16(0),u16(0),u16(33),le(~crc),le(data.length),le(data.length),u16(name.length),u16(0)];
-     parts.push(le(0x04034b50),...info,name,data);
-     directory.push(le(0x02014b50),u16(20),...info,u16(0),u16(0),u16(0),le(0),le(offset),name);
-     offset+=30+name.length+data.length;
-   }
-   const count=Object.keys(files).length;
-   return new Blob([...parts,...directory,le(0x06054b50),le(0),u16(count),u16(count),le(directory.reduce((s,b)=>s+b.length,0)),le(offset),u16(0)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
- }
  function excel(values){
    const rows=[['請求書（見本）'],...['取引先','品目','数量','税抜単価（円）','小計（円）','消費税（10%）','合計（円）'].map((label,i)=>[label,values[i]])];
    const escape=s=>s.replace(/[\x00-\x08\x0B-\x1F]/g,'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -135,28 +106,39 @@
    update();
  }
  if(root.dataset.demo==='workflow'){
-   const cases=[
-     ['開発相談','お使いの請求書の書式と月間の発行件数をお知らせください。','開発担当'],
-     ['注文変更','変更が可能か確認します。ご注文番号をお知らせください。','受注担当'],
-     ['操作サポート','ご利用の端末と表示されたエラーを教えてください。パスワードは不要です。','サポート担当']
+   const rules=[
+     [/自動化|転記|開発|効率化|導入/, '開発相談','自動化したい作業と、毎月のおおよその処理件数をお知らせください。','開発担当'],
+     [/注文|配送|納期|キャンセル/, '注文・配送','ご注文内容と対応状況を確認します。注文番号をお知らせください。','受注担当'],
+     [/ログイン|エラー|パスワード|不具合/, '操作サポート','ご利用の端末と表示されたエラーを教えてください。パスワードは不要です。','サポート担当'],
+     [/請求書|振込|領収書|支払/, '請求・支払い','対象のお取引を確認します。請求番号または取引日をお知らせください。','経理担当']
    ];
-   const run=el('[data-run]'),select=el('select'),steps=Array.from(root.querySelectorAll('li'));
+   const run=el('[data-run]'),select=el('select'),input=el('textarea'),steps=Array.from(root.querySelectorAll('li'));
    let timer;
    function reset(){
      clearTimeout(timer);
-     run.disabled=false;
+     run.disabled=!input.value.trim();
      steps.forEach(li=>{li.classList.remove('ready');li.lastElementChild.textContent='待機中';});
    }
-   el('[data-reset]').onclick=select.onchange=reset;
+   input.oninput=reset;
+   el('[data-reset]').onclick=select.onchange=()=>{input.value=select.value;reset();};
+   select.onchange();
    run.onclick=()=>{
      reset();
+     if(run.disabled) return;
      run.disabled=true;
-     const [kind,reply,team]=cases[select.selectedIndex];
-     const flow=[select.value,kind,'受付番号 DEMO-00'+(select.selectedIndex+1)+' を作成',reply,team+'に返信前の確認を依頼'];
+     const msg=input.value.trim();
+     const hits=rules.filter(([pattern])=>pattern.test(msg));
+     if(hits[0]===rules[0] && !/支払|振込|領収書/.test(msg) && hits.includes(rules[3])) hits.pop();
+     const priority=/至急|急ぎ|緊急|本日中/.test(msg)?'優先':'通常';
+     const single=hits.length===1;
+     const kind=hits.map(r=>r[1]).join(' ＋ ')||'分類できません';
+     const reply=single?hits[0][2]:'文案の作成を保留。'+(hits.length?'複数の用件があります。':'担当者が内容を確認します。');
+     const team=single?hits[0][3]+'に返信前の確認を依頼':'受付担当が内容を確認して振り分け';
+     const flow=[msg,kind,'受付番号 DEMO-001 ／ '+priority,reply,team];
      function advance(i){
        steps[i].classList.add('ready');
        steps[i].lastElementChild.textContent=flow[i];
-       if(i+1<steps.length) timer=setTimeout(()=>advance(i+1),750);
+       if(i+1<steps.length) timer=setTimeout(()=>advance(i+1),matchMedia('(prefers-reduced-motion: reduce)').matches?0:420);
        else run.disabled=false;
      }
      advance(0);
