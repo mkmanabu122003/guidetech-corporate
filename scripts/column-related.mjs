@@ -2,7 +2,7 @@
 //
 //   node scripts/column-related.mjs
 //
-// The 24 column articles (public/column/*/) linked only to a demo and the
+// The first 24 column articles (public/column/*/) linked only to a demo and the
 // contact form, so each was reachable from the column index and one service or
 // industry page. This adds, at the end of every article:
 //
@@ -22,7 +22,8 @@ import path from "node:path";
 // slug: [two or three related columns, most relevant first], service or industry page
 const RELATED = {
   "ai-agent-cost": [["human-review-ai", "independent-ai-consultant", "chatgpt-internal-system"], "service/ai-agents"],
-  "ai-pilot": [["small-business-ai-use", "chatgpt-claude-business", "human-review-ai"], "service/ai-integration"],
+  "ai-introduction-cost": [["ai-pilot", "ai-agent-cost", "small-system-budget"], "service/ai-integration"],
+  "ai-pilot": [["ai-introduction-cost", "small-business-ai-use", "chatgpt-claude-business", "human-review-ai"], "service/ai-integration"],
   "automation-outsourcing-cost": [["small-system-budget", "gas-outsourcing", "back-office-workflow"], "service/workflow-automation"],
   "back-office-workflow": [["invoice-automation", "automation-outsourcing-cost", "notion-api-workflow"], "service/workflow-automation"],
   "chatgpt-claude-business": [["ai-pilot", "chatgpt-internal-system", "small-business-ai-use"], "service/ai-integration"],
@@ -32,7 +33,7 @@ const RELATED = {
   "excel-automation": [["invoice-automation", "gas-outsourcing", "sales-list-workflow"], "service/data-analytics"],
   "gas-outsourcing": [["sheets-ai-classification", "excel-automation", "automation-outsourcing-cost"], "service/custom-software"],
   "human-review-ai": [["email-draft-review", "ai-agent-cost", "ai-pilot"], "service/ai-agents"],
-  "independent-ai-consultant": [["ai-pilot", "ai-agent-cost", "small-system-budget"], "service/ai-integration"],
+  "independent-ai-consultant": [["ai-introduction-cost", "ai-pilot", "ai-agent-cost"], "service/ai-integration"],
   "invoice-automation": [["solo-business-automation", "excel-automation", "back-office-workflow"], "service/system-integration"],
   "line-ai-handoff": [["line-bot-development", "email-draft-review", "human-review-ai"], "service/ai-agents"],
   "line-bot-development": [["line-ai-handoff", "small-system-budget", "notion-api-workflow"], "service/custom-software"],
@@ -41,7 +42,7 @@ const RELATED = {
   "sales-list-workflow": [["small-business-ai-use", "excel-automation", "seo-leads"], "service/data-analytics"],
   "seo-leads": [["renewal", "editorial", "sales-list-workflow"], "service/data-analytics"],
   "sheets-ai-classification": [["gas-outsourcing", "email-draft-review", "notion-api-workflow"], "service/data-analytics"],
-  "small-business-ai-use": [["ai-pilot", "solo-business-automation", "sales-list-workflow"], "service/ai-integration"],
+  "small-business-ai-use": [["ai-introduction-cost", "ai-pilot", "solo-business-automation"], "service/ai-integration"],
   "small-system-budget": [["automation-outsourcing-cost", "line-bot-development", "independent-ai-consultant"], "service/custom-software"],
   "solo-business-automation": [["invoice-automation", "small-business-ai-use", "automation-outsourcing-cost"], "service/workflow-automation"],
   "website-change-alerts": [["notion-api-workflow", "gas-outsourcing", "editorial"], "service/system-integration"],
