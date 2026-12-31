@@ -1,0 +1,16 @@
+<div class="planner">
+<form id="planform">
+<label for="routine">どんな作業を繰り返していますか？</label>
+<textarea id="routine" rows="3" maxlength="400" required>メールで届く注文内容をExcelに転記し、担当者にSlackで連絡しています。</textarea>
+<div class="presets"><button type="button">受注処理</button><button type="button">請求書</button><button type="button">問い合わせ</button><button type="button">集計</button><button type="button">議事録</button></div>
+<div class="factors">
+<label>月の件数<input id="amount" type="number" min="1" max="100000" required value="200"></label>
+<label>1件の時間（分）<input id="minutes" type="number" min="1" max="1440" required value="10"></label>
+<label>時間単価（円）<input id="rate" type="number" min="1" max="100000" required value="2500"></label>
+<label>削減想定（%）<input id="saving" type="number" min="1" max="100" required value="60"></label>
+</div>
+<small>ブラウザ内でキーワードを照合する簡易診断です。個人情報や機密情報は入力しないでください。</small>
+<button class="planbtn">自動化の流れと費用を試算する　→</button>
+</form>
+<div id="planresult" tabindex="-1" aria-live="polite"></div>
+</div>

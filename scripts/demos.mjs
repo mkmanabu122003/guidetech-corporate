@@ -4,7 +4,7 @@ function demo(id,title,desc,content){
 <small>入力内容はこのブラウザ内で処理します。実在する個人や取引先の情報は入力しないでください。</small>
 ${content}
 </div>
-<script src="/assets/gt/demos.js" defer></script>`};
+<script src="/assets/gt/demos.js?v=3" type="module"></script>`};
 }
 
 export const demos = {
@@ -45,15 +45,17 @@ export const demos = {
 <small>カンマ区切り、見出しを含め1万行まで。表計算ソフトで数式になる可能性のある値には、保存時に先頭に「'」を付けます。</small>
 <div class="gd-status" role="status"></div>
 <div class="gd-actions"><button data-save>整形したCSVを保存</button></div>`),
- workflow:demo('workflow','問い合わせ対応の自動化','サンプルの問い合わせを選び、受付から担当者への通知までの流れを再生できます。',`
+ workflow:demo('workflow','問い合わせ対応の自動化','問い合わせ文を書き換えると、担当者・優先度・返信案が変わります。複数の用件が混ざった場合も試せます。',`
 <div class="gd-tools">
 <label>問い合わせの例<select>
 <option>請求書の転記を減らしたいです。</option>
 <option>注文内容を変更できますか？</option>
-<option>ログインできません。</option>
+<option>至急、ログインできません。</option>
+<option>注文を変更したいのですが、ログインもできません。</option>
 </select></label>
-<small>固定のサンプルを使ったシミュレーションです。AIの呼び出しや実際の登録・通知・メール送信は行いません。</small>
+<label>問い合わせ本文（編集できます）<textarea rows="3" maxlength="500"></textarea></label>
+<small>キーワードと定型文を使うデモです。AIの呼び出しや実際の登録・通知・メール送信は行いません。</small>
 </div>
-<div class="gd-actions"><button data-run>フローを再生</button><button data-reset>リセット</button></div>
+<div class="gd-actions"><button data-run>仕分けて返信案を作成</button><button data-reset>リセット</button></div>
 <ol aria-live="polite">${['問い合わせ受付','内容の分類','顧客管理システムへの登録','返信文案の作成','担当者への通知'].map((name,i)=>`<li><b>0${i+1}　${name}</b><div>待機中</div></li>`).join('')}</ol>`)
 };

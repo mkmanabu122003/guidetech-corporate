@@ -1,12 +1,72 @@
 [
   {
+    "url": "/solutions/",
+    "title": "課題から探す",
+    "hide": false
+  },
+  {
+    "url": "/industry/",
+    "title": "業界別のご提案",
+    "hide": false
+  },
+  {
     "url": "/service/",
     "title": "サービス",
     "hide": false
   },
   {
     "url": "/works/",
-    "title": "開発事例",
+    "title": "実践記録と開発事例",
+    "hide": false
+  },
+  {
+    "url": "/works/ai-operations/",
+    "title": "問い合わせが届いたら。AIエージェントで自動返信と見積もり作成",
+    "hide": false
+  },
+  {
+    "url": "/works/organic-search/",
+    "title": "広告費ゼロで多言語記事を運営。Claudeと人の役割分担",
+    "hide": false
+  },
+  {
+    "url": "/works/sales-writing/",
+    "title": "海外法人への初回メールから2日で見積もり依頼が届くまで",
+    "hide": false
+  },
+  {
+    "url": "/works/social-b2b/",
+    "title": "小さなSNSアカウントから、法人案件を2件受注",
+    "hide": false
+  },
+  {
+    "url": "/works/proposal-review/",
+    "title": "AIで提案文を作成・分析し、30万円の案件を受注",
+    "hide": false
+  },
+  {
+    "url": "/service/seo/",
+    "title": "AIコンテンツ制作・SEO集客支援",
+    "hide": false
+  },
+  {
+    "url": "/service/sales/",
+    "title": "AI営業・新規顧客獲得支援",
+    "hide": false
+  },
+  {
+    "url": "/industry/tourism/",
+    "title": "観光・インバウンドの業務改善",
+    "hide": false
+  },
+  {
+    "url": "/industry/commerce/",
+    "title": "EC・ネットショップの業務改善",
+    "hide": false
+  },
+  {
+    "url": "/industry/business/",
+    "title": "中小企業・BtoBの業務改善",
     "hide": false
   },
   {
@@ -27,6 +87,11 @@
   {
     "url": "/demo/",
     "title": "自動化を体験する",
+    "hide": false
+  },
+  {
+    "url": "/demo/orders/",
+    "title": "注文メール120通から受注台帳を作成",
     "hide": false
   },
   {
@@ -66,7 +131,7 @@
   },
   {
     "url": "/contact",
-    "title": "業務自動化を相談する",
+    "title": "事業の課題を相談する",
     "hide": false
   },
   {
@@ -132,11 +197,6 @@
   {
     "url": "/works/email/",
     "title": "営業メールの宛先管理から送信までを一元化",
-    "hide": false
-  },
-  {
-    "url": "/service/seo/",
-    "title": "検索流入と業務改善",
     "hide": false
   },
   {
@@ -271,7 +331,7 @@
   },
   {
     "url": "/",
-    "title": "AI導入・業務自動化の開発支援",
+    "title": "集客・営業・業務改善を支えるAI導入とシステム開発",
     "hide": false
   }
 ]

@@ -42,7 +42,7 @@ function walk(dir, out = []) {
 const pages = walk(path.join(root, "japan-partner"));
 const rootPages = ["index.html", "404.html", "contact.html", "thanks.html"]
   .filter((f) => fs.existsSync(path.join(root, f)));
-const corporate = ["column", "service", "privacy", "profile", "flow", "faq", "pricing", "tools", "demo", "works"].flatMap(dir => walk(path.join(root, dir)));
+const corporate = ["column", "service", "privacy", "profile", "flow", "faq", "pricing", "tools", "demo", "works", "industry", "solutions"].flatMap(dir => walk(path.join(root, dir)));
 const allPages = [...corporate, ...pages, ...rootPages].filter((f) => !BLOCKED.has(path.basename(f)));
 
 const read = (f) => fs.readFileSync(path.join(root, f), "utf8");

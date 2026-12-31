@@ -3,20 +3,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>問い合わせ対応の自動化 | GuideTech ガイドテック</title>
-<meta name="description" content="サンプルの問い合わせを選び、受付から担当者への通知までの流れを再生できます。">
+<meta name="description" content="問い合わせ文を書き換えると、担当者・優先度・返信案が変わります。複数の用件が混ざった場合も試せます。">
 
 <link rel="canonical" href="https://guidetech.jp/demo/workflow/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="問い合わせ対応の自動化 | GuideTech">
-<meta property="og:description" content="サンプルの問い合わせを選び、受付から担当者への通知までの流れを再生できます。">
+<meta property="og:description" content="問い合わせ文を書き換えると、担当者・優先度・返信案が変わります。複数の用件が混ざった場合も試せます。">
 <meta property="og:url" content="https://guidetech.jp/demo/workflow/">
-<meta property="og:image" content="https://guidetech.jp/assets/gt/coast-share.jpg">
+<meta property="og:image" content="https://guidetech.jp/assets/gt/cover-24.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","url":"https://guidetech.jp/demo/workflow/","name":"問い合わせ対応の自動化","description":"サンプルの問い合わせを選び、受付から担当者への通知までの流れを再生できます。","image":"https://guidetech.jp/assets/gt/coast-share.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://guidetech.jp/"},{"@type":"ListItem","position":2,"name":"体験デモ","item":"https://guidetech.jp/demo/"},{"@type":"ListItem","position":3,"name":"問い合わせ対応の自動化","item":"https://guidetech.jp/demo/workflow/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","url":"https://guidetech.jp/demo/workflow/","name":"問い合わせ対応の自動化","description":"問い合わせ文を書き換えると、担当者・優先度・返信案が変わります。複数の用件が混ざった場合も試せます。","image":"https://guidetech.jp/assets/gt/cover-24.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://guidetech.jp/"},{"@type":"ListItem","position":2,"name":"体験デモ","item":"https://guidetech.jp/demo/"},{"@type":"ListItem","position":3,"name":"問い合わせ対応の自動化","item":"https://guidetech.jp/demo/workflow/"}]}]}</script>
 <link rel="stylesheet" href="/assets/gt/site.css">
-
 <link rel="stylesheet" href="/assets/gt/studio.css">
+<link rel="stylesheet" href="/assets/gt/desk.css">
 <script defer src="/assets/gt/app.js"></script>
+<link rel="stylesheet" href="/assets/gt/strategy.css">
+<link rel="stylesheet" href="/assets/gt/results.css">
   <!-- analytics:start -->
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -54,10 +56,10 @@
         <span class="brand-wordmark">Guide<span>Tech</span></span>
       </a>
 
-      <nav class="header-nav" aria-label="メインナビゲーション" id="navigation"><a href="/service/">サービス</a>
-<a href="/works/">開発事例</a>
+      <nav class="header-nav" aria-label="メインナビゲーション" id="navigation"><a href="/solutions/">課題から探す</a>
+<a href="/service/">サービス</a>
+<a href="/works/">実践記録</a>
 <a href="/pricing/">料金</a>
-<a href="/demo/">デモ</a>
 <a href="/column/">コラム</a>
 <a href="/profile/">運営者情報</a></nav>
 
@@ -80,7 +82,7 @@
     </div>
   </header>
 <main id="top"><div class="intro"><div class="container"><nav aria-label="パンくず"><a href="/">ホーム</a> ／ <a href="/demo/">体験デモ</a> ／ DEMO</nav>
- <div class="intro-line"><div><div class="cap">DEMO</div><h1>問い合わせ対応の自動化</h1><p>サンプルの問い合わせを選び、受付から担当者への通知までの流れを再生できます。</p></div></div></div></div><div class="detail"><link rel="stylesheet" href="/assets/gt/demos.css">
+ <div class="intro-line"><div><div class="cap">DEMO</div><h1>問い合わせ対応の自動化</h1><p>問い合わせ文を書き換えると、担当者・優先度・返信案が変わります。複数の用件が混ざった場合も試せます。</p></div></div></div></div><div class="detail"><link rel="stylesheet" href="/assets/gt/demos.css">
 <div class="gt-demo" data-demo="workflow">
 <small>入力内容はこのブラウザ内で処理します。実在する個人や取引先の情報は入力しないでください。</small>
 
@@ -88,19 +90,23 @@
 <label>問い合わせの例<select>
 <option>請求書の転記を減らしたいです。</option>
 <option>注文内容を変更できますか？</option>
-<option>ログインできません。</option>
+<option>至急、ログインできません。</option>
+<option>注文を変更したいのですが、ログインもできません。</option>
 </select></label>
-<small>固定のサンプルを使ったシミュレーションです。AIの呼び出しや実際の登録・通知・メール送信は行いません。</small>
+<label>問い合わせ本文（編集できます）<textarea rows="3" maxlength="500"></textarea></label>
+<small>キーワードと定型文を使うデモです。AIの呼び出しや実際の登録・通知・メール送信は行いません。</small>
 </div>
-<div class="gd-actions"><button data-run>フローを再生</button><button data-reset>リセット</button></div>
+<div class="gd-actions"><button data-run>仕分けて返信案を作成</button><button data-reset>リセット</button></div>
 <ol aria-live="polite"><li><b>01　問い合わせ受付</b><div>待機中</div></li><li><b>02　内容の分類</b><div>待機中</div></li><li><b>03　顧客管理システムへの登録</b><div>待機中</div></li><li><b>04　返信文案の作成</b><div>待機中</div></li><li><b>05　担当者への通知</b><div>待機中</div></li></ol>
 </div>
-<script src="/assets/gt/demos.js" defer></script><a class="go" href="/contact?topic=automation">自社の業務に合わせて開発を相談する <span aria-hidden="true">↗</span></a><a class="go" href="/demo/">ほかのデモ <span aria-hidden="true">↗</span></a></div></main><footer class="end"><div class="container"><div><a href="/" class="word">GuideTech</a><p>AI導入と業務自動化の開発パートナー</p></div><nav aria-label="サイトマップ"><a href="/service/">サービス</a>
-<a href="/works/">開発事例</a>
+<script src="/assets/gt/demos.js?v=3" type="module"></script><a class="go" href="/contact?topic=automation">自社の業務に合わせて開発を相談する <span aria-hidden="true">↗</span></a><a class="go" href="/demo/">ほかのデモ <span aria-hidden="true">↗</span></a></div></main><footer class="end"><div class="container"><div><a href="/" class="word">GuideTech</a><p>集客・営業・業務改善を支えるAIとシステム開発</p></div><nav aria-label="サイトマップ"><a href="/solutions/">課題から探す</a>
+<a href="/service/">サービス</a>
+<a href="/works/">実践記録</a>
 <a href="/pricing/">料金</a>
-<a href="/demo/">デモ</a>
 <a href="/column/">コラム</a>
 <a href="/profile/">運営者情報</a>
+<a href="/industry/">業界別のご提案</a>
+<a href="/demo/">体験デモ</a>
 <a href="/tools/">無料ツール</a>
 <a href="/flow/">ご依頼の流れ</a>
 <a href="/faq/">よくある質問</a>
