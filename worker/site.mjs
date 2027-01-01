@@ -1,6 +1,6 @@
 /**
  * guidetech.jp on Cloudflare Workers: serves public/ and replaces what Netlify
- * used to do (canonical host, public/_redirects, the enquiry forms).
+ * used to do (canonical host, worker/redirects.txt, the enquiry forms).
  */
 import { FORM_PATHS, handleForm, retryFailed } from "./forms.mjs";
 
@@ -15,7 +15,7 @@ const HEADERS = {
 
 const noSlash = (path) => path.replace(/(.)\/+$/, "$1");
 
-/** Reads public/_redirects. Every rule there is a forced 301. */
+/** Reads worker/redirects.txt: one "from to" pair per line. */
 export function parseRedirects(text) {
   const table = new Map();
   for (const line of text.split("\n")) {

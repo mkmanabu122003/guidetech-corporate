@@ -2,7 +2,7 @@
 
 Static site on Cloudflare Workers, deployed from `main`.
 
-`public/` is the site. `worker/` serves it, applies `public/_redirects` and handles the
+`public/` is the site. `worker/` serves it, applies `worker/redirects.txt` and handles the
 enquiry forms: each submission is stored in the D1 database `guidetech-inquiries`, then
 emailed to the owner. A failed email is retried every 30 minutes for a day.
 
@@ -16,8 +16,7 @@ node --test worker/site.test.mjs                  # tests
 ```
 
 Public URLs are extensionless (`/japan-partner/en/pricing`, not `pricing.html`), so use
-`wrangler dev`, not a plain static server. Wrangler warns that `301!` in `_redirects` is not
-a valid status: that is expected, the Worker reads that file itself.
+`wrangler dev`, not a plain static server.
 
 ## Deploy
 
