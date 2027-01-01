@@ -30,8 +30,12 @@ jobs:
       - name: Check the published site
         run: node scripts/check-site.mjs
 
-      # public/ is what Netlify publishes. The step above reads the legacy
+      # public/ is what is published. The step above reads the legacy
       # pages at the repo root, so this one checks what search engines see.
-      - name: Check the pages Netlify publishes (public/)
+      - name: Check the published pages (public/)
         if: success() || failure()
         run: node scripts/check-public.mjs
+
+      - name: Test the Worker (redirects and forms)
+        if: success() || failure()
+        run: node --test worker/site.test.mjs

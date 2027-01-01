@@ -1,0 +1,35 @@
+{
+  // Cloudflare Workers: the static site (public/) + the enquiry forms.
+  // Deploy steps: README.md. DNS records: docs/dns-records.md
+  "name": "guidetech",
+  "main": "worker/index.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    // Static files skip the Worker; public/_headers covers them.
+    "run_worker_first": ["/*", "!/assets/*", "!/media/*", "!/ui/*"]
+  },
+  // worker/index.mjs imports public/_redirects as text.
+  "rules": [{ "type": "Text", "globs": ["**/_redirects"], "fallthrough": true }],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "guidetech-inquiries",
+      "database_id": "74d0af93-71f5-49f8-8b5c-9807e8e06d1f",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // On the free plan the recipient must be a verified destination address of the account.
+  "send_email": [{ "name": "EMAIL" }],
+  "ratelimits": [
+    { "name": "FORM_LIMITER", "namespace_id": "43001", "simple": { "limit": 10, "period": 60 } }
+  ],
+  // This repository is public. NOTIFY_TO (the owner's address) is a Secret in the Cloudflare dashboard.
+  "vars": { "NOTIFY_FROM": "noreply@guidetech.jp" },
+  "triggers": { "crons": ["*/30 * * * *"] },
+  "observability": { "enabled": true }
+}
