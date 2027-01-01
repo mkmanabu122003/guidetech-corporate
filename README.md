@@ -1,19 +1,39 @@
 # guidetech.jp
 
-Static site on Netlify, deployed from `main`.
+Static site on Cloudflare Workers, deployed from `main`.
+
+`public/` is the site. `worker/` serves it, applies `public/_redirects` and handles the
+enquiry forms: each submission is stored in the D1 database `guidetech-inquiries`, then
+emailed to the owner. A failed email is retried every 30 minutes for a day.
 
 ## Local preview
 
-Use `netlify dev`, not a plain static server.
-
 ```bash
-netlify dev
+echo 'NOTIFY_TO=you@example.com' > .dev.vars      # once; not committed
+npx wrangler@4 d1 migrations apply DB --local     # once
+npx wrangler@4 dev
+node --test worker/site.test.mjs                  # tests
 ```
 
-Public URLs are extensionless (`/japan-partner/en/pricing`, not `pricing.html`).
-Netlify resolves those to the `.html` file; `python -m http.server` does not, so
-a plain static server returns 404 for every page and the redirects in
-`_redirects` never run.
+Public URLs are extensionless (`/japan-partner/en/pricing`, not `pricing.html`), so use
+`wrangler dev`, not a plain static server. Wrangler warns that `301!` in `_redirects` is not
+a valid status: that is expected, the Worker reads that file itself.
+
+## Deploy
+
+Pushing to `main` deploys. Workers Builds (Cloudflare → Workers → `guidetech` → Settings →
+Build) runs, without a build command:
+
+```bash
+npx wrangler@4 d1 migrations apply DB --remote && npx wrangler@4 deploy
+```
+
+- Secret: `NOTIFY_TO`, the owner's address. It must be a verified destination of the account.
+- DNS and mail records: `docs/dns-records.md`
+- Enquiries: Cloudflare → D1 → `guidetech-inquiries` → table `inquiries`. A row with
+  `reject_reason` was not sent; `notify_status` shows what happened to the email.
+
+`netlify.toml` is no longer used. It stays for reference until the Netlify account is settled.
 
 ## Regenerating pages
 
@@ -51,11 +71,11 @@ refuses to run. It would overwrite newer pages with placeholder content.
 | Homepage component styles | inline in `japan-partner/en/index.html` |
 | Cookie consent banner | `assets/japan-partner/consent.js` |
 | Guide content | `scripts/generate-sourcing-articles.mjs` |
-| Not served publicly | `scripts/`, `docs/`, `image-src/` (404'd in `netlify.toml`) |
+| Not served publicly | `scripts/`, `docs/`, `image-src/` (outside `public/`) |
 
 ## Checks
 
-`scripts/check-public.mjs` checks `public/`, which is what Netlify publishes:
+`scripts/check-public.mjs` checks `public/`, which is what is published:
 every sitemap URL is served, indexable and self-canonical; every indexable page
 has a title, description and canonical and is in the sitemap; titles are unique;
 internal links and hreflang alternates resolve; JSON-LD parses. Known findings
