@@ -1,4 +1,4 @@
-// Checks for the site Netlify actually publishes: public/ and public/sitemap.xml.
+// Checks for the site that is actually published: public/ and public/sitemap.xml.
 //
 //   node scripts/check-public.mjs
 //
@@ -55,16 +55,14 @@ const files = new Set(walk(root));
 const htmlFiles = [...files].filter((f) => f.endsWith(".html"));
 const read = (f) => fs.readFileSync(path.join(root, f), "utf8");
 
-/* --- _redirects: every rule here is forced (301!), so it wins over files -- */
+/* --- worker/redirects.txt: every rule is a 301 that wins over files ------- */
 const redirects = [];
-if (files.has("_redirects")) {
-  for (const line of read("_redirects").split("\n")) {
-    const [from, to, status] = line.trim().split(/\s+/);
-    if (!from || from.startsWith("#") || !to) continue;
-    redirects.push({ from, to, forced: (status || "").endsWith("!") });
-  }
+for (const line of fs.readFileSync("worker/redirects.txt", "utf8").split("\n")) {
+  const [from, to] = line.trim().split(/\s+/);
+  if (!from || from.startsWith("#") || !to) continue;
+  redirects.push({ from, to, forced: true });
 }
-// Netlify matches a rule with or without the trailing slash.
+// The Worker matches a rule with or without the trailing slash.
 const noSlash = (p) => (p.length > 1 ? p.replace(/\/$/, "") : p);
 function redirectFor(urlPath) {
   for (const r of redirects) {
@@ -75,7 +73,7 @@ function redirectFor(urlPath) {
   return null;
 }
 
-/** The file Netlify serves for a site path, or null. */
+/** The file served for a site path, or null. */
 function fileFor(urlPath) {
   const rel = decodeURI(urlPath.split("#")[0].split("?")[0]).slice(1);
   const candidates = rel === "" || rel.endsWith("/")
@@ -146,7 +144,7 @@ else {
     const file = fileFor(u);
     if (r && (r.forced || !file)) { fail("sitemap-redirected", `${u} -> ${r.to}`); continue; }
     if (!file) { fail("sitemap-not-found", u); continue; }
-    // Netlify 301s /pricing to /pricing/ and /x.html to /x, so only the final URL is 200.
+    // The Worker 301s /pricing to /pricing/ and /x.html to /x, so only the final URL is 200.
     if (u !== urlFor(file)) fail("sitemap-not-final-url", `${u} is served at ${urlFor(file)}`);
     const p = pages.get(file);
     if (!p) continue;

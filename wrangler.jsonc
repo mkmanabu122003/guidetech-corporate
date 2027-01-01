@@ -13,8 +13,6 @@
     // Static files skip the Worker; public/_headers covers them.
     "run_worker_first": ["/*", "!/assets/*", "!/media/*", "!/ui/*"]
   },
-  // worker/index.mjs imports public/_redirects as text.
-  "rules": [{ "type": "Text", "globs": ["**/_redirects"], "fallthrough": true }],
   "d1_databases": [
     {
       "binding": "DB",

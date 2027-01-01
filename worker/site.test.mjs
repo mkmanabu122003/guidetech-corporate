@@ -7,7 +7,7 @@ import { retryFailed } from "./forms.mjs";
 import { createWorker, parseRedirects } from "./site.mjs";
 
 const SITE = "https://guidetech.jp";
-const redirectsText = readFileSync("public/_redirects", "utf8");
+const redirectsText = readFileSync("worker/redirects.txt", "utf8");
 const worker = createWorker(redirectsText);
 
 /** Public files the way Workers static assets serves them (auto-trailing-slash). */
