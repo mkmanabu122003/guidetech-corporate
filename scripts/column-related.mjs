@@ -9,8 +9,8 @@
 //   <h2>関連コラム</h2><ul><li><a href="/column/…/">見出し</a></li>…</ul>
 //   <p>関連ページ：<a href="/service/…/">ページ名</a></p>
 //
-// Link text is the target page's own <h1> (columns) or <title> (service and industry pages), so it
-// always matches the page it opens. The block is rewritten on every run: change
+// Link text is the target page's own <h1> (columns) or the part of its <title> before "｜" (service
+// and industry pages), so it always matches the page it opens. The block is rewritten on every run: change
 // the map below, or a heading, and run it again. dateModified is left alone,
 // because the article text itself does not change.
 // It stops if an article is missing from the map or is linked from fewer than
@@ -85,7 +85,7 @@ for (const slug of slugs) {
   const items = columns
     .map((c) => `<li><a href="/column/${c}/">${first(page("column", c), /<h1>([^<]+)<\/h1>/, c)}</a></li>`)
     .join("");
-  const name = first(page(...target.split("/")), /<title>([^<|]+?) \| GuideTech<\/title>/, target);
+  const name = first(page(...target.split("/")), /<title>([^<|]+?) \| GuideTech<\/title>/, target).split("｜")[0];
   const block = `<h2>関連コラム</h2><ul>${items}</ul><p>関連ページ：<a href="/${target}/">${name}</a></p>`;
   const html = page("column", slug);
   if (!END.test(html)) throw new Error(`${slug}: end of article not found`);
