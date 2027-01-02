@@ -16,6 +16,9 @@
 //   5. JSON-LD parses
 //   6. a date shown on the page (<p class="dates">) matches the Article's
 //      datePublished and dateModified, and every column article shows one
+//   7. a visible breadcrumb trail (<div class="crumbs">) matches the page's
+//      BreadcrumbList where it has one, and every column, service and
+//      industry page has one
 //
 // Exits non-zero on any failure so CI blocks the change.
 
@@ -32,7 +35,7 @@ const warnings = [];
 // { rule: ["exact detail", ...] }. They print as warnings on every run so they
 // stay visible, but do not block a change. Remove an entry once the page is
 // fixed; a stale entry is reported.
-const KNOWN = {};
+const KNOWN = { "breadcrumb-missing": ["column/line-bot-development/index.html: shows a trail, 0 BreadcrumbList(s)", "service/custom-software/index.html: shows a trail, 0 BreadcrumbList(s)"] };
 const known = new Set(Object.entries(KNOWN).flatMap(([rule, list]) => list.map((d) => rule + "|" + d)));
 const seenKnown = new Set();
 const fail = (rule, detail) => {
@@ -253,6 +256,48 @@ for (const [f, p] of pages) {
   }
 }
 notes.push(`${datedCount} visible article dates match their structured data`);
+
+/* --- 7. breadcrumb trails match the structured data ------------------- */
+const plain = (html) => html.replace(/<[^>]*>/g, "")
+  .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&").trim();
+// Same list as scripts/breadcrumbs.mjs, which adds the list to these pages.
+const TRAIL_SECTIONS = ["column", "service", "industry", "en/services", "en/industries", "es/servicios", "es/sectores"];
+let trailCount = 0;
+for (const [f, p] of pages) {
+  const lists = [];
+  for (const m of p.html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    let data;
+    try { data = JSON.parse(m[1]); } catch { continue; } // reported by rule 5
+    const items = [data].flat().flatMap((d) => (d && d["@graph"] ? d["@graph"] : [d]));
+    const context = [data].flat()[0]?.["@context"];
+    lists.push(...items.filter((d) => d && d["@type"] === "BreadcrumbList").map((d) => ({ context, ...d })));
+  }
+  const shown = p.html.match(/<div class="crumbs">([\s\S]*?)<\/div>/);
+  if (TRAIL_SECTIONS.some((s) => f.startsWith(s + "/")) && !p.noindex && (!shown || lists.length !== 1)) {
+    fail("breadcrumb-missing", `${f}: ${shown ? "shows" : "does not show"} a trail, ${lists.length} BreadcrumbList(s)`);
+    continue;
+  }
+  if (!shown || !lists.length) continue;
+  trailCount += 1;
+  const links = [...shown[1].matchAll(/<a\b[^>]*\bhref="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g)];
+  const current = plain(shown[1].slice(shown[1].lastIndexOf("</a>") + 4)).replace(/^\/\s*/, "");
+  const expected = [...links.map((m) => [plain(m[2]), base + m[1]]), [current, base + urlFor(f)]];
+  const show = (rows) => rows.map(([name, item]) => `${name} <${item}>`).join(" / ");
+  const heading = p.html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/);
+  if (f.startsWith("column/") && (!heading || plain(heading[1]) !== current)) {
+    fail("breadcrumb-heading", `${f}: trail ends with "${current}"`);
+  }
+  for (const list of lists) {
+    const got = (list.itemListElement || []).map((i) => [i.name, i.item]);
+    const wellFormed = /^https?:\/\/schema\.org\/?$/.test(list.context || "")
+      && (list.itemListElement || []).every((i, n) => i["@type"] === "ListItem" && i.position === n + 1);
+    if (!wellFormed) fail("breadcrumb-structure", `${f}: needs the schema.org @context and ListItem positions 1, 2, 3...`);
+    if (JSON.stringify(got) !== JSON.stringify(expected)) {
+      fail("breadcrumb-mismatch", `${f}: shows ${show(expected)}, structured data ${show(got)}`);
+    }
+  }
+}
+notes.push(`${trailCount} breadcrumb trails match their structured data`);
 
 /* ---------------------------------------------------------------------- */
 

@@ -56,6 +56,10 @@ differs from its structured data.
 Then add it to the map in `scripts/column-related.mjs` and run that script. It
 writes the 関連コラム links at the end of every column article, and stops if an
 article is missing from the map or is linked from fewer than two other columns.
+Last, run `node scripts/breadcrumbs.mjs`, which describes the visible
+breadcrumb trail as structured data. Run it too after adding a service or
+industry page or changing a trail. `check-public.mjs` fails if one of these
+pages lacks it.
 
 `scripts/generate-japan-partner-pages.mjs` is the retired original generator and
 refuses to run. It would overwrite newer pages with placeholder content.
